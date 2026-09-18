@@ -175,3 +175,31 @@ Theoretical abstractions: point LIF units, sparse graph and pair kernels.
 Engineering simplifications: imposed feature populations, common parameters,
 discrete event grid, hard bounds, fixed trial resets and externally chosen phases.
 None of these distinctions should disappear in interpreting a positive result.
+
+## What “LIF” means
+
+**LIF** means **Leaky Integrate-and-Fire**, a deliberately simple model of a
+spiking neuron. Each neuron accumulates its numeric input as a membrane voltage
+(integrate). In the absence of input, that voltage relaxes towards a resting value
+(leaky). When it reaches a threshold, the neuron emits a discrete spike (fire),
+then resets and is briefly clamped during a refractory period.
+
+Here LIF provides the minimum event-based dynamics needed to study sparse
+recurrence and future local synaptic learning. It does not model an action
+potential waveform, dendrites, conductances, adaptive thresholds, or the full
+biophysics of a biological neuron. The implemented equations, units and event
+timing are documented in [theory](docs/theory.md#1-units-and-subthreshold-dynamics).
+
+## What “E” and “I” mean
+
+**E** and **I** label fixed excitatory and inhibitory source neurons. An E neuron
+adds positive recurrent drive through every outgoing synapse when it spikes,
+making target firing more likely. An I neuron adds negative drive through every
+outgoing synapse, making target firing less likely. The source identity fixes this
+sign: E→E and E→I weights are nonnegative; I→E and I→I weights are nonpositive.
+
+This is a current-like engineering abstraction, not a conductance or
+neurotransmitter model. The initial sparse graph assigns E/I identities by index;
+it does not infer them from data. Only E→E weights are plastic in M2/M3. All
+other weights remain fixed, so inhibition provides activity competition without a
+label-aware winner-selection mechanism.
