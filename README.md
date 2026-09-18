@@ -12,15 +12,6 @@ This is not a production simulator, an SNN framework, a semantic model, or evide
 of intelligence or biological memory. The initial encoder supplies representations;
 experiment 001 tests associations between them, not representation learning.
 
-## Current status
-
-**M3:** CPU tensor LIF mechanics, fixed sparse E/I recurrence, local bounded E→E
-plasticity, plus the experiment 001 harness — a fixed anonymous feature encoder,
-numeric Poisson stimuli, training/recall orchestration, paired control arms, an
-external decoder/metrics module and small plots. The implemented rules are fixed
-weights, symmetric trace-Hebbian learning and pair STDP; each can be frozen
-exactly. There is still no learned-memory result: the full 20-seed evaluation and
-decision analysis have not been run, and a negative outcome is a valid result.
 
 ## Design
 
