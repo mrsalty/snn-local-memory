@@ -155,3 +155,13 @@ the project measured on data matched to nothing, it is more stable across store
 size than either earlier model, and it exceeds experiment 007's matched-data
 results (0.475/0.200/0.056). Recorded in
 [docs/experiments/011_bcpnn_sparse.md](docs/experiments/011_bcpnn_sparse.md).
+
+Experiment 012 screens the parameters that 011 inherited from prototyping (one
+factor at a time, development seeds) and freezes a reproducible baseline. Only
+`n_hidden` moved: 32/64/128/256 give pooled exact completion 0.543/0.780/0.896/0.946,
+while `sparsity=0.04`, `alpha=0.01` and `beta=0.01` were confirmed as the optima.
+The homeostatic rate is the delicate one — `beta=0.002` collapses to 0.183 because
+the code is no longer held sparse. The frozen setting (`n_hidden=256`) confirms on
+fresh seeds 400–419 at pooled 0.942 against 0.720 for the 011 default, and is the
+baseline future work must beat. Recorded in
+[docs/experiments/012_bcpnn_sparse_screen.md](docs/experiments/012_bcpnn_sparse_screen.md).
