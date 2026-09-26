@@ -176,3 +176,22 @@ drives less hidden activity than a full pattern, which is what the negative
 threshold repairs. Part of the residual gap is the all-or-nothing metric rewarding
 a fixed output cardinality. Recorded in
 [docs/experiments/013_k_free_readout.md](docs/experiments/013_k_free_readout.md).
+
+Experiment 014 separates the two error types that exact-set scoring hides.
+`src/snn/bcpnn_eval.py` now reports precision, recall and F1 alongside exact match,
+and a joint `sparsity` × `n_hidden` screen shows no material interaction: the 012
+freeze `(0.04, 256)` is still the best cell at 0.953 exact. Under the rank read-out
+precision and recall come out equal in every cell, confirming that a fixed output
+cardinality forces extras and misses to cancel. Recorded in
+[docs/experiments/014_bcpnn_metric_and_interaction.md](docs/experiments/014_bcpnn_metric_and_interaction.md).
+
+Experiment 015 tests the last two open items and returns a mixed result. Recurrent
+hidden coupling is a **negative result** in both forms (recall-time recurrence 0.872
+→ 0.706 exact; training-time recurrence collapses to 0.064) and was deliberately not
+productionized. A structured glyph-occlusion benchmark (ten digits on a 5×5 pixel
+grid) shows the sparse model recovering more pixels exactly than the feature-unit
+model (0.44 versus 0.34 at 80% kept) but losing badly at **glyph identification** to
+a trivial nearest-stored-glyph lookup (0.50 versus 0.90). The model is better at
+reconstructing a pattern than at naming a class, and closing that gap is the specific
+prerequisite before any real application. Recorded in
+[docs/experiments/015_bcpnn_recurrence_and_glyphs.md](docs/experiments/015_bcpnn_recurrence_and_glyphs.md).

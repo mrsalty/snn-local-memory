@@ -91,6 +91,8 @@ M3 experiment-harness checks are recorded in [docs/m3-validation.md](docs/m3-val
 - [Experiment 011 sparse multi-winner code](docs/experiments/011_bcpnn_sparse.md)
 - [Experiment 012 sparse-code screen and freeze](docs/experiments/012_bcpnn_sparse_screen.md)
 - [Experiment 013 cardinality-free read-out](docs/experiments/013_k_free_readout.md)
+- [Experiment 014 shared metrics and interaction](docs/experiments/014_bcpnn_metric_and_interaction.md)
+- [Experiment 015 recurrence and glyph benchmark](docs/experiments/015_bcpnn_recurrence_and_glyphs.md)
 - [Spiking BCPNN design note](docs/spiking-bcpnn-design.md)
 - [M3 experiment-harness validation](docs/m3-validation.md)
 - [Roadmap](ROADMAP.md)

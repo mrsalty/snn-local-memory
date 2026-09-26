@@ -143,10 +143,35 @@ def fit(
     """
     parameters = BCPNNSparseParameters() if parameters is None else parameters
     _validate_patterns(patterns, parameters.n_features)
+    activity = torch.zeros((patterns.shape[0], parameters.n_features), dtype=torch.float64)
+    activity.scatter_(1, patterns, 1.0)
+    return fit_binary(activity, parameters=parameters, seed=seed)
+
+
+def fit_binary(
+    activity: Tensor,
+    *,
+    parameters: BCPNNSparseParameters | None = None,
+    seed: int = 0,
+) -> BCPNNSparseMemory:
+    """Learn from a ``[patterns, features]`` 0/1 activity matrix.
+
+    Use this instead of :func:`fit` when stored patterns have different numbers of
+    active features and so cannot share a single index tensor.
+    """
+    parameters = BCPNNSparseParameters() if parameters is None else parameters
+    if (
+        activity.ndim != 2
+        or activity.shape[0] == 0
+        or activity.shape[1] != parameters.n_features
+        or activity.dtype != torch.float64
+        or activity.device.type != "cpu"
+    ):
+        raise ValueError("activity must be a CPU float64 [patterns, n_features] tensor")
+    if torch.any((activity < 0.0) | (activity > 1.0)):
+        raise ValueError("activity entries must lie in [0, 1]")
     epsilon = parameters.epsilon
     generator = torch.Generator(device="cpu").manual_seed(seed)
-    active = torch.zeros((patterns.shape[0], parameters.n_features), dtype=torch.float64)
-    active.scatter_(1, patterns, 1.0)
     p_input = torch.full((parameters.n_features,), 0.5, dtype=torch.float64)
     p_hidden = torch.full((parameters.n_hidden,), parameters.sparsity, dtype=torch.float64)
     w_init = 0.5 * torch.randn(
@@ -155,17 +180,17 @@ def fit(
     p_joint = (p_hidden[:, None] * p_input[None, :]).clamp_min(epsilon) * torch.exp(w_init)
     theta = torch.zeros(parameters.n_hidden, dtype=torch.float64)
     for _ in range(parameters.presentations):
-        activity = active[int(torch.randint(patterns.shape[0], (1,), generator=generator))]
+        sample = activity[int(torch.randint(activity.shape[0], (1,), generator=generator))]
         w_in = torch.log(p_joint / (p_hidden[:, None] * p_input[None, :]))
-        support = torch.log(p_hidden / (1.0 - p_hidden)) + w_in @ activity - theta
+        support = torch.log(p_hidden / (1.0 - p_hidden)) + w_in @ sample - theta
         probability = torch.sigmoid(support / parameters.temperature)
         spikes = (torch.poisson(probability * parameters.spike_rate, generator=generator) > 0).to(
             torch.float64
         )
         p_hidden = (p_hidden + parameters.alpha * (spikes - p_hidden)).clamp(epsilon, 1.0 - epsilon)
-        joint_update = spikes[:, None] * activity[None, :] - p_joint
+        joint_update = spikes[:, None] * sample[None, :] - p_joint
         p_joint = (p_joint + parameters.alpha * joint_update).clamp_min(epsilon)
-        p_input = (p_input + parameters.alpha * (activity - p_input)).clamp(epsilon, 1.0 - epsilon)
+        p_input = (p_input + parameters.alpha * (sample - p_input)).clamp(epsilon, 1.0 - epsilon)
         theta = theta + parameters.beta * (spikes - parameters.sparsity)
     return BCPNNSparseMemory(p_input, p_hidden, p_joint, theta)
 

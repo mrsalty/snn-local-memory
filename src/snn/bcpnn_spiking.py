@@ -147,10 +147,41 @@ def fit(
     """
     parameters = BCPNNParameters() if parameters is None else parameters
     _validate_patterns(patterns, parameters.n_features)
-    generator = torch.Generator(device="cpu").manual_seed(seed)
     active = torch.zeros((patterns.shape[0], parameters.n_features), dtype=torch.bool)
     active.scatter_(1, patterns, True)
-    order = torch.randint(patterns.shape[0], (parameters.presentations,), generator=generator)
+    return _fit_activity(active, parameters, seed)
+
+
+def fit_binary(
+    activity: Tensor,
+    *,
+    parameters: BCPNNParameters | None = None,
+    seed: int = 0,
+) -> BCPNNSpikingMemory:
+    """Estimate the same probabilities from a ``[patterns, features]`` 0/1 matrix.
+
+    Use this instead of :func:`fit` when stored patterns have different numbers of
+    active features and so cannot share a single index tensor.
+    """
+    parameters = BCPNNParameters() if parameters is None else parameters
+    if (
+        activity.ndim != 2
+        or activity.shape[0] == 0
+        or activity.shape[1] != parameters.n_features
+        or activity.device.type != "cpu"
+    ):
+        raise ValueError("activity must be a CPU [patterns, n_features] tensor")
+    if torch.any((activity < 0.0) | (activity > 1.0)):
+        raise ValueError("activity entries must lie in [0, 1]")
+    return _fit_activity(activity.to(torch.bool), parameters, seed)
+
+
+def _fit_activity(
+    active: Tensor, parameters: BCPNNParameters, seed: int
+) -> BCPNNSpikingMemory:
+    """Shared estimator; ``active`` is a boolean ``[patterns, features]`` matrix."""
+    generator = torch.Generator(device="cpu").manual_seed(seed)
+    order = torch.randint(active.shape[0], (parameters.presentations,), generator=generator)
     rate = active[order].to(torch.float64) * parameters.spike_rate
     spikes = (torch.poisson(rate, generator=generator) > 0).to(torch.float64)
     marginal = spikes.mean(dim=0).clamp(parameters.epsilon, 1.0 - parameters.epsilon)
