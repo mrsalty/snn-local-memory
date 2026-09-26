@@ -75,6 +75,10 @@ than one unit per module, plus a general (reconstruction-style) read-out instead
 of a forced one-per-module selection. Until then the model is structurally unable
 to represent arbitrary sparse patterns, which is the regime a real task lives in.
 
+That change is implemented and measured in
+[experiment 011](011_bcpnn_sparse.md), where exact completion on the same arbitrary
+data rises from 0.09–0.12 to **0.77–0.81** on fresh seeds.
+
 ## References
 
 - [Experiment 009 — modular hidden population](009_bcpnn_hidden.md)

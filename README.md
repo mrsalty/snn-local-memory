@@ -88,6 +88,7 @@ M3 experiment-harness checks are recorded in [docs/m3-validation.md](docs/m3-val
 - [Experiment 008 spiking BCPNN capacity](docs/experiments/008_bcpnn_capacity.md)
 - [Experiment 009 modular hidden population](docs/experiments/009_bcpnn_hidden.md)
 - [Experiment 010 hidden-population task-shaping check](docs/experiments/010_bcpnn_partition.md)
+- [Experiment 011 sparse multi-winner code](docs/experiments/011_bcpnn_sparse.md)
 - [Spiking BCPNN design note](docs/spiking-bcpnn-design.md)
 - [M3 experiment-harness validation](docs/m3-validation.md)
 - [Roadmap](ROADMAP.md)

@@ -143,3 +143,15 @@ matched-assumption result, and the change required before any real-task work is 
 sparse multi-winner code with a general reconstruction read-out, not a different
 partition. Recorded in
 [docs/experiments/010_bcpnn_partition.md](docs/experiments/010_bcpnn_partition.md).
+
+Experiment 011 implements that prerequisite. Replacing the per-module
+winner-take-all with a sparse multi-winner code (independent units held at a target
+sparsity by a local homeostatic threshold) and a general read-out removes the
+task-shaping blocker. On arbitrary 4-subsets, confirmed on fresh seeds 300–319,
+exact completion on the withheld features is 0.778/0.810/0.767 at 16/32/64 stored
+patterns, against 0.116/0.100/0.012 for the forced one-winner model and
+0.031/0.004/0.000 for the feature-unit baseline. This is the first BCPNN variant in
+the project measured on data matched to nothing, it is more stable across store
+size than either earlier model, and it exceeds experiment 007's matched-data
+results (0.475/0.200/0.056). Recorded in
+[docs/experiments/011_bcpnn_sparse.md](docs/experiments/011_bcpnn_sparse.md).
