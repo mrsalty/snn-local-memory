@@ -127,6 +127,21 @@ def _module_softmax(
     return probability
 
 
+def _validate_partition(modules: Tensor, n_features: int) -> None:
+    if (
+        modules.ndim != 2
+        or modules.numel() != n_features
+        or modules.dtype != torch.int64
+        or modules.device.type != "cpu"
+    ):
+        raise ValueError("modules must be a CPU int64 [modules, module_size] cover of all features")
+    flat = modules.flatten()
+    if torch.unique(flat).numel() != flat.numel():
+        raise ValueError("modules must be disjoint")
+    if torch.any((flat < 0) | (flat >= n_features)):
+        raise ValueError("module feature index outside the population")
+
+
 def _weights(memory: BCPNNHiddenMemory) -> Tensor:
     """Input->hidden effective weights ``log(p_joint / (p_input p_hidden))``."""
     return torch.log(memory.p_joint / (memory.p_hidden[:, None] * memory.p_input[None, :]))
@@ -136,6 +151,7 @@ def fit(
     patterns: Tensor,
     *,
     parameters: BCPNNHiddenParameters | None = None,
+    modules: Tensor | None = None,
     seed: int = 0,
 ) -> BCPNNHiddenMemory:
     """Learn a modular hidden code online from full-pattern presentations.
@@ -145,10 +161,16 @@ def fit(
     winner-take-all, samples Poisson spikes and updates the local input, hidden
     and joint traces.  No label, target answer or global activity measure enters
     the update.  The traces are clamped to keep the log-ratio weights finite.
+
+    ``modules`` overrides the default grid-diagonal partition so the competition
+    structure can be a fixed cover that is not derived from the task.  It must be
+    a disjoint ``[modules, module_size]`` cover of every feature index.
     """
     parameters = BCPNNHiddenParameters() if parameters is None else parameters
     _validate_patterns(patterns, parameters.n_features)
-    modules = grid_module_partition(parameters.n_features)
+    if modules is None:
+        modules = grid_module_partition(parameters.n_features)
+    _validate_partition(modules, parameters.n_features)
     n_modules = modules.shape[0]
     hidden = parameters.hidden_per_module
     n_hidden = n_modules * hidden

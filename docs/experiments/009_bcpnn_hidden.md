@@ -132,6 +132,10 @@ tuning artifact, and it is worth a dedicated stability mechanism
 
 ## Next
 
+- **Remove the code-shape assumption.** [Experiment 010](010_bcpnn_partition.md)
+  shows the forced one-winner-per-module code cannot represent arbitrary sparse
+  patterns, so 009's result only holds on matched data. A sparse multi-winner code
+  plus a general reconstruction read-out is the prerequisite for any real task.
 - Add the recurrent hidden connections and a learned reconstruction layer, then
   re-run this protocol, to approach the published architecture.
 - Remove the low-load regression by blending the direct feature read-out with the

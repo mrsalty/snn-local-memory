@@ -43,6 +43,26 @@ def test_recall_recovers_all_grid_patterns_from_two_feature_cues():
         assert torch.equal(recall(memory, cue), patterns[pattern_id])
 
 
+def test_custom_partition_is_accepted_and_used():
+    patterns = grid_patterns()
+    generator = torch.Generator().manual_seed(7)
+    partition = torch.randperm(16, generator=generator).reshape(4, 4).sort(dim=1).values
+    memory = fit(patterns, parameters=FAST, modules=partition, seed=0)
+    assert torch.equal(memory.modules, partition)
+    cue = patterns[0][:2].clone()
+    selected = recall(memory, cue, parameters=FAST, seed=0)
+    for module in partition:
+        assert int(torch.isin(module, selected).sum()) == 1
+
+
+def test_invalid_partition_is_rejected():
+    patterns = grid_patterns()
+    with pytest.raises(ValueError):
+        fit(patterns, parameters=FAST, modules=torch.zeros((4, 4), dtype=torch.int64))  # repeats
+    with pytest.raises(ValueError):
+        fit(patterns, parameters=FAST, modules=torch.arange(15, dtype=torch.int64).reshape(3, 5))
+
+
 def test_invalid_inputs_are_rejected():
     patterns = grid_patterns()
     memory = fit(patterns, parameters=FAST, seed=0)

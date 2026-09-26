@@ -132,3 +132,14 @@ also showed the code collapses onto one winner per module for small H through th
 standard BCPNN bias term, which is why the benefit appears only at H ≥ 16 and
 argues for a homeostatic sparsity mechanism. Recorded in
 [docs/experiments/009_bcpnn_hidden.md](docs/experiments/009_bcpnn_hidden.md).
+
+Experiment 010 tests whether 009's capacity gain was an artifact of its module
+partition, by making the partition injectable. The diagonal choice is not special:
+a fixed random cover performs the same on matched data (0.67–0.80 versus
+0.73–0.76). The blocker is instead the "one active feature per module" code shape —
+on arbitrary 4-subsets only 10–17% of patterns are representable by the forced code
+and exact completion collapses to 0.09–0.12 for both partitions. So 009 is a
+matched-assumption result, and the change required before any real-task work is a
+sparse multi-winner code with a general reconstruction read-out, not a different
+partition. Recorded in
+[docs/experiments/010_bcpnn_partition.md](docs/experiments/010_bcpnn_partition.md).
