@@ -7,6 +7,7 @@ from .plasticity import (
     PlasticityState,
     initial_plasticity_state,
     reset_traces,
+    synaptic_scaling_ee,
     update,
 )
 
@@ -23,5 +24,6 @@ __all__ = [
     "random_synapses",
     "reset_traces",
     "step",
+    "synaptic_scaling_ee",
     "update",
 ]

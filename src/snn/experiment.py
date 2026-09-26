@@ -15,12 +15,14 @@ from torch import Tensor
 
 from .encoding import FeatureEncoding, grid_patterns, random_encoding, two_feature_cues
 from .evaluation import RecallMetrics, population_rates, score_reconstruction
+from .lif import LIFParameters
 from .network import Network, random_synapses
 from .plasticity import (
     PlasticityParameters,
     PlasticityState,
     initial_plasticity_state,
     reset_traces,
+    synaptic_scaling_ee,
 )
 
 RetrievalMode = Literal["normal", "no_recurrence", "recurrence_cut"]
@@ -51,12 +53,23 @@ class ExperimentConfig:
     input_rate_hz: float = 100.0
     input_event_area_mv_ms: float = 250.0
     rate_threshold_hz: float = 5.0
+    ei_weight_mv: float = 2.0
+    ei_weight_max_mv: float = 16.0
+    inhibitory_weight_mv: float = -4.0
     eta_hebb_mv: float = 0.01
     eta_plus_mv: float = 0.01
     eta_minus_mv: float = 0.0105
+    eta_covariance_mv: float = 0.01
+    eta_ei_mv: float = 0.01
+    eta_ie_release_mv: float = 0.01
+    covariance_rate_tau_ms: float = 100.0
     trace_tau_ms: float = 20.0
     weight_min_mv: float = 0.0
     weight_max_mv: float = 8.0
+    homeostatic_scaling: bool = False
+    covariance_learning: bool = False
+    selective_inhibition_learning: bool = False
+    ee_l1_target_mv: float = 20.0
     scramble_proposals: int = 10_000
 
     def __post_init__(self) -> None:
@@ -92,6 +105,29 @@ class ExperimentConfig:
             raise ValueError("retrieval_ms must exceed cue_ms")
         if self.input_rate_hz < 0 or self.input_event_area_mv_ms < 0 or self.rate_threshold_hz < 0:
             raise ValueError("input and threshold settings must be nonnegative")
+        if not math.isfinite(self.ei_weight_mv) or self.ei_weight_mv < 0:
+            raise ValueError("ei_weight_mv must be finite and nonnegative")
+        if not math.isfinite(self.ei_weight_max_mv) or self.ei_weight_max_mv < self.ei_weight_mv:
+            raise ValueError("ei_weight_max_mv must be finite and at least ei_weight_mv")
+        if not math.isfinite(self.inhibitory_weight_mv) or self.inhibitory_weight_mv > 0:
+            raise ValueError("inhibitory_weight_mv must be finite and nonpositive")
+        if self.homeostatic_scaling:
+            if not math.isfinite(self.ee_l1_target_mv) or self.ee_l1_target_mv <= 0:
+                raise ValueError("ee_l1_target_mv must be finite and positive")
+            if self.ee_l1_target_mv > self.fan_in_exc * self.weight_max_mv:
+                raise ValueError("ee_l1_target_mv exceeds the achievable E->E L1 budget per cell")
+        if self.covariance_learning:
+            if not math.isfinite(self.eta_covariance_mv) or self.eta_covariance_mv < 0:
+                raise ValueError("eta_covariance_mv must be finite and nonnegative")
+            if not math.isfinite(self.covariance_rate_tau_ms) or self.covariance_rate_tau_ms <= 0:
+                raise ValueError("covariance_rate_tau_ms must be finite and positive")
+        if self.selective_inhibition_learning:
+            if not math.isfinite(self.eta_ei_mv) or self.eta_ei_mv < 0:
+                raise ValueError("eta_ei_mv must be finite and nonnegative")
+            if not math.isfinite(self.eta_ie_release_mv) or self.eta_ie_release_mv < 0:
+                raise ValueError("eta_ie_release_mv must be finite and nonnegative")
+        if self.homeostatic_scaling and self.covariance_learning:
+            raise ValueError("homeostatic and covariance experiments are separate mechanisms")
 
     @property
     def train_steps(self) -> int:
@@ -117,7 +153,9 @@ class ExperimentConfig:
     def secondary_window(self) -> tuple[int, int]:
         return round(200 / self.dt_ms), self.retrieval_steps
 
-    def plasticity(self, rule: Literal["fixed", "hebbian", "stdp"]) -> PlasticityParameters:
+    def plasticity(
+        self, rule: Literal["fixed", "hebbian", "stdp", "covariance", "selective_inhibition"]
+    ) -> PlasticityParameters:
         return PlasticityParameters(
             rule=rule,
             tau_pre_ms=self.trace_tau_ms,
@@ -125,8 +163,13 @@ class ExperimentConfig:
             eta_hebb_mv=self.eta_hebb_mv,
             eta_plus_mv=self.eta_plus_mv,
             eta_minus_mv=self.eta_minus_mv,
+            eta_covariance_mv=self.eta_covariance_mv,
+            eta_ei_mv=self.eta_ei_mv,
+            eta_ie_release_mv=self.eta_ie_release_mv,
+            tau_rate_ms=self.covariance_rate_tau_ms,
             weight_min_mv=self.weight_min_mv,
             weight_max_mv=self.weight_max_mv,
+            ei_weight_max_mv=self.ei_weight_max_mv,
         )
 
 
@@ -146,6 +189,8 @@ class TrainingResult:
     max_exc_rate_hz: float
     max_exc_window_rate_hz: float
     ee_weight_at_upper_fraction: float
+    mean_ei_weight_mv: float
+    mean_ie_weight_mv: float
 
 
 @dataclass(frozen=True)
@@ -193,6 +238,8 @@ class SeedResult:
                 "max_exc_rate_hz": result.max_exc_rate_hz,
                 "max_exc_window_rate_hz": result.max_exc_window_rate_hz,
                 "ee_weight_at_upper_fraction": result.ee_weight_at_upper_fraction,
+                "mean_ei_weight_mv": result.mean_ei_weight_mv,
+                "mean_ie_weight_mv": result.mean_ie_weight_mv,
             }
             for name, result in self.training.items()
         }
@@ -295,6 +342,8 @@ def train(
     schedule: TrainingSchedule,
     parameters: PlasticityParameters,
     config: ExperimentConfig,
+    *,
+    homeostatic: bool = False,
 ) -> TrainingResult:
     """Train with full externally supplied patterns, retaining only synaptic weights."""
     plasticity = initial_plasticity_state(network.synapses)
@@ -331,7 +380,24 @@ def train(
             spikes[:, network.synapses.n_exc :].sum().item() / (network.synapses.n_inh * duration_s)
         )
         exc_windows.append(_max_window_exc_rate_hz(spikes, network.synapses.n_exc, config.dt_ms))
+        if homeostatic:
+            plasticity = replace(
+                plasticity,
+                weight_mv=synaptic_scaling_ee(
+                    network.synapses,
+                    plasticity.weight_mv,
+                    target_mv=config.ee_l1_target_mv,
+                    min_mv=config.weight_min_mv,
+                    max_mv=config.weight_max_mv,
+                ),
+            )
     ee_mask = (network.synapses.source < network.synapses.n_exc) & (
+        network.synapses.target < network.synapses.n_exc
+    )
+    ei_mask = (network.synapses.source < network.synapses.n_exc) & (
+        network.synapses.target >= network.synapses.n_exc
+    )
+    ie_mask = (network.synapses.source >= network.synapses.n_exc) & (
         network.synapses.target < network.synapses.n_exc
     )
     ee_weights = plasticity.weight_mv[ee_mask]
@@ -347,6 +413,8 @@ def train(
         float(max(exc_rates)),
         float(max(exc_windows)),
         float(at_upper),
+        float(plasticity.weight_mv[ei_mask].mean()),
+        float(plasticity.weight_mv[ie_mask].mean()),
     )
 
 
@@ -362,6 +430,34 @@ def shuffled_ee_weights(network: Network, state: PlasticityState, *, seed: int) 
             weights[positions] = weights[positions][
                 torch.randperm(positions.numel(), generator=generator)
             ]
+    return replace(state, weight_mv=weights)
+
+
+def shuffled_selective_inhibition_weights(
+    network: Network, state: PlasticityState, *, seed: int
+) -> PlasticityState:
+    """Destroy learned placement while retaining each target's class-specific weights.
+
+    E→E, E→I, and I→E contacts were all plastic in this arm.  We therefore
+    shuffle each plastic source class separately within every target.  This
+    preserves the target's number and multiset of learned excitatory or
+    inhibitory weights, while removing which presynaptic cells recruited or
+    were spared by that target.
+    """
+    weights = state.weight_mv.clone()
+    generator = _generator(seed)
+    for target in range(network.synapses.n_neurons):
+        for source_is_exc in (True, False):
+            positions = torch.nonzero(
+                (network.synapses.target == target)
+                & ((network.synapses.source < network.synapses.n_exc) == source_is_exc)
+            ).flatten()
+            target_is_exc = target < network.synapses.n_exc
+            plastic_class = source_is_exc or target_is_exc
+            if plastic_class and positions.numel() > 1:
+                weights[positions] = weights[positions][
+                    torch.randperm(positions.numel(), generator=generator)
+                ]
     return replace(state, weight_mv=weights)
 
 
@@ -569,7 +665,10 @@ def run_seed(root_seed: int, config: ExperimentConfig | None = None) -> SeedResu
             n_inh=config.n_inh,
             fan_in_exc=config.fan_in_exc,
             fan_in_inh=config.fan_in_inh,
-        )
+            ei_weight_mv=config.ei_weight_mv,
+            inhibitory_weight_mv=config.inhibitory_weight_mv,
+        ),
+        neurons=LIFParameters(dt_ms=config.dt_ms),
     )
     encoding = random_encoding(
         seed=10 * root_seed + 1, n_exc=config.n_exc, n_features=config.n_features
@@ -577,28 +676,102 @@ def run_seed(root_seed: int, config: ExperimentConfig | None = None) -> SeedResu
     patterns = grid_patterns()
     schedule = make_training_schedule(config, root_seed=root_seed, scrambled=False)
     scrambled_schedule = make_training_schedule(config, root_seed=root_seed, scrambled=True)
+    training_arms: list[
+        tuple[str, Literal["fixed", "hebbian", "stdp", "covariance", "selective_inhibition"], bool]
+    ] = [
+        ("no_update", "fixed", False),
+        ("hebbian", "hebbian", False),
+    ]
+    if config.homeostatic_scaling:
+        training_arms.append(("hebbian_scaled", "hebbian", True))
+    if config.covariance_learning:
+        training_arms.extend(
+            (("covariance", "covariance", False), ("covariance_scrambled", "covariance", False))
+        )
+    if config.selective_inhibition_learning:
+        training_arms.extend(
+            (
+                ("selective_inhibition", "selective_inhibition", False),
+                ("selective_inhibition_scrambled", "selective_inhibition", False),
+            )
+        )
+    training_arms.extend(
+        (
+            ("stdp", "stdp", False),
+            ("scrambled", "hebbian", False),
+        )
+    )
     training = {}
-    for name, parameters in (
-        ("no_update", config.plasticity("fixed")),
-        ("hebbian", config.plasticity("hebbian")),
-        ("stdp", config.plasticity("stdp")),
-        ("scrambled", config.plasticity("hebbian")),
-    ):
-        used_schedule = scrambled_schedule if name == "scrambled" else schedule
+    for name, rule, homeostatic in training_arms:
+        used_schedule = (
+            scrambled_schedule
+            if name in ("scrambled", "covariance_scrambled", "selective_inhibition_scrambled")
+            else schedule
+        )
         _progress(f"seed {root_seed}: training {name}")
-        training[name] = train(network, encoding, used_schedule, parameters, config)
-    arms: tuple[tuple[str, PlasticityState, RetrievalMode], ...] = (
+        training[name] = train(
+            network,
+            encoding,
+            used_schedule,
+            config.plasticity(rule),
+            config,
+            homeostatic=homeostatic,
+        )
+    arms: list[tuple[str, PlasticityState, RetrievalMode]] = [
         ("no_update", training["no_update"].plasticity, "normal"),
         ("hebbian", training["hebbian"].plasticity, "normal"),
-        ("stdp", training["stdp"].plasticity, "normal"),
-        ("scrambled", training["scrambled"].plasticity, "normal"),
+    ]
+    if config.homeostatic_scaling:
+        arms.append(("hebbian_scaled", training["hebbian_scaled"].plasticity, "normal"))
+    if config.covariance_learning:
+        covariance_weights = training["covariance"].plasticity
+        arms.extend(
+            (
+                ("covariance", covariance_weights, "normal"),
+                ("covariance_scrambled", training["covariance_scrambled"].plasticity, "normal"),
+                (
+                    "covariance_shuffled_weights",
+                    shuffled_ee_weights(network, covariance_weights, seed=10 * root_seed + 6),
+                    "normal",
+                ),
+                ("covariance_no_recurrence", covariance_weights, "no_recurrence"),
+            )
+        )
+    if config.selective_inhibition_learning:
+        selective_weights = training["selective_inhibition"].plasticity
+        arms.extend(
+            (
+                ("selective_inhibition", selective_weights, "normal"),
+                (
+                    "selective_inhibition_scrambled",
+                    training["selective_inhibition_scrambled"].plasticity,
+                    "normal",
+                ),
+                (
+                    "selective_inhibition_shuffled_weights",
+                    shuffled_selective_inhibition_weights(
+                        network, selective_weights, seed=10 * root_seed + 6
+                    ),
+                    "normal",
+                ),
+                ("selective_inhibition_no_recurrence", selective_weights, "no_recurrence"),
+                ("selective_inhibition_recurrence_cut", selective_weights, "recurrence_cut"),
+            )
+        )
+    arms.extend(
         (
-            "shuffled_weights",
-            shuffled_ee_weights(network, training["hebbian"].plasticity, seed=10 * root_seed + 6),
-            "normal",
-        ),
-        ("no_recurrence", training["hebbian"].plasticity, "no_recurrence"),
-        ("recurrence_cut", training["hebbian"].plasticity, "recurrence_cut"),
+            ("stdp", training["stdp"].plasticity, "normal"),
+            ("scrambled", training["scrambled"].plasticity, "normal"),
+            (
+                "shuffled_weights",
+                shuffled_ee_weights(
+                    network, training["hebbian"].plasticity, seed=10 * root_seed + 6
+                ),
+                "normal",
+            ),
+            ("no_recurrence", training["hebbian"].plasticity, "no_recurrence"),
+            ("recurrence_cut", training["hebbian"].plasticity, "recurrence_cut"),
+        )
     )
     records, summaries, representative = [], {}, None
     for name, weights, mode in arms:
@@ -672,12 +845,82 @@ def main() -> None:
         action="store_true",
         help="save the representative retrieval plot (requires .[viz])",
     )
-    args = parser.parse_args()
-    config = (
-        ExperimentConfig(train_epochs=1, retrieval_trials=1, scramble_proposals=20)
-        if args.smoke
-        else ExperimentConfig()
+    parser.add_argument("--dt-ms", type=float, default=None, help="override integration dt (ms)")
+    parser.add_argument(
+        "--homeostatic-scaling",
+        action="store_true",
+        help="add the homeostatic-scaled v2 arm alongside the v1 arms",
     )
+    parser.add_argument(
+        "--ee-l1-target-mv", type=float, default=None, help="E->E L1 target per exc cell"
+    )
+    parser.add_argument(
+        "--covariance-learning",
+        action="store_true",
+        help="add the exploratory covariance-learning v3 arms",
+    )
+    parser.add_argument(
+        "--eta-covariance-mv", type=float, default=None, help="covariance update size (mV)"
+    )
+    parser.add_argument(
+        "--selective-inhibition-learning",
+        action="store_true",
+        help="add exploratory local E→I/I→E selective-inhibition arms",
+    )
+    parser.add_argument(
+        "--eta-ei-mv", type=float, default=None, help="E→I association update size (mV)"
+    )
+    parser.add_argument(
+        "--eta-ie-release-mv",
+        type=float,
+        default=None,
+        help="co-active I→E release-from-inhibition update size (mV)",
+    )
+    parser.add_argument(
+        "--ei-weight-mv",
+        type=float,
+        default=None,
+        help="initial fixed E→I weight (mV); use only in a versioned exploratory circuit run",
+    )
+    parser.add_argument(
+        "--ei-weight-max-mv",
+        type=float,
+        default=None,
+        help="upper bound for plastic E→I weights (mV)",
+    )
+    parser.add_argument("--train-epochs", type=int, default=None, help="override training epochs")
+    parser.add_argument(
+        "--retrieval-trials", type=int, default=None, help="override retrieval realizations"
+    )
+    args = parser.parse_args()
+    overrides: dict[str, object] = {}
+    if args.smoke:
+        overrides.update(train_epochs=1, retrieval_trials=1, scramble_proposals=20)
+    if args.dt_ms is not None:
+        overrides["dt_ms"] = args.dt_ms
+    if args.homeostatic_scaling:
+        overrides["homeostatic_scaling"] = True
+        if args.ee_l1_target_mv is not None:
+            overrides["ee_l1_target_mv"] = args.ee_l1_target_mv
+    if args.covariance_learning:
+        overrides["covariance_learning"] = True
+        if args.eta_covariance_mv is not None:
+            overrides["eta_covariance_mv"] = args.eta_covariance_mv
+    if args.selective_inhibition_learning:
+        overrides["selective_inhibition_learning"] = True
+        if args.eta_ei_mv is not None:
+            overrides["eta_ei_mv"] = args.eta_ei_mv
+        if args.eta_ie_release_mv is not None:
+            overrides["eta_ie_release_mv"] = args.eta_ie_release_mv
+    if args.ei_weight_mv is not None:
+        overrides["ei_weight_mv"] = args.ei_weight_mv
+    if args.ei_weight_max_mv is not None:
+        overrides["ei_weight_max_mv"] = args.ei_weight_max_mv
+    if args.train_epochs is not None:
+        overrides["train_epochs"] = args.train_epochs
+    if args.retrieval_trials is not None:
+        overrides["retrieval_trials"] = args.retrieval_trials
+    config = ExperimentConfig(**overrides)
     result = run_seed(args.seed, config)
     save_seed_result(result, config, args.output)
     _progress(f"seed {args.seed}: done")

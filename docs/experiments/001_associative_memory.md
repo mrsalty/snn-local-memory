@@ -1,9 +1,11 @@
 # Experiment 001 — partial-cue association retrieval
 
-Status: **protocol implemented in M3; full evaluation not yet executed**. Version 0
-is a declared starting experiment, not a report of successful memory. The harness,
+Status: **full 20-seed evaluation executed; negative result recorded**. Version 0
+is a declared starting experiment, not a report of successful memory; a failed
+hypothesis is useful. The trained Hebbian arm saturated (see
+[002](002_homeostatic_scaling.md) for the diagnosis and follow-up). The harness,
 encoder, metrics, controls and decision criteria are in `src/snn/` (including
-`decision.py`); the full 20-seed evaluation has not yet been run to a decision.
+`decision.py`).
 
 ## Question and hypotheses
 

@@ -148,12 +148,23 @@ provide experimental evidence for timing-dependent changes in a specific culture
 preparation; that does not validate our entire model. Rate and cooperativity also
 matter experimentally ([Sjöström, Turrigiano & Nelson, 2001](https://plasticity.muhc.mcgill.ca/DataPage/PDFs/Sjostrom_Neuron_2001.pdf)).
 
+Experiment 004 adds an exploratory covariance rule. In addition to the fast
+traces, each neuron holds a slow local event-rate estimate \(r\), updated as
+an exponential moving average of only that neuron's own arrivals or spikes.
+For a time constant \(\tau_r\), \(r\) moves toward 1 on an event and toward 0
+otherwise. It persists across training presentations, while fast pair traces are
+reset. The rule subtracts the expected fast trace, \(r\tau/\Delta t\), from
+the observed fast trace before an event-driven update. Thus it rewards pairs
+whose recent coactivity exceeds their endpoint-local usual level, and depresses
+pairs below it. This is a deliberately simplified covariance approximation, not
+a literal description of a neuron's biochemical state.
+
 Local means a rule sees the synapse's weight and activity available at its two
 endpoints, not an answer, loss or population reconstruction score. Trace and
 weight clipping require no optimizer. Training phase boundaries are externally
 scheduled; they are not outcome-dependent reward signals. `learning_enabled=False`
-freezes weights and traces exactly; `reset_traces` preserves weights while clearing
-traces for a new presentation.
+freezes weights and all plasticity state exactly; `reset_traces` preserves weights
+and slow rate estimates while clearing fast traces for a new presentation.
 
 ## 6. What would count as memory? (planned M3)
 

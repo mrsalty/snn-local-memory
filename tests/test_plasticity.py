@@ -34,11 +34,13 @@ def _events(*active: int) -> torch.Tensor:
     return events
 
 
-def _state(*, weights=None, pre=None, post=None) -> PlasticityState:
+def _state(*, weights=None, pre=None, post=None, pre_rate=None, post_rate=None) -> PlasticityState:
     return PlasticityState(
         torch.tensor([0.5, -4.0, 0.5, 2.0] if weights is None else weights, dtype=torch.float64),
         torch.tensor([0.0, 0.0, 0.0] if pre is None else pre, dtype=torch.float64),
         torch.tensor([0.0, 0.0, 0.0] if post is None else post, dtype=torch.float64),
+        torch.tensor([0.0, 0.0, 0.0] if pre_rate is None else pre_rate, dtype=torch.float64),
+        torch.tensor([0.0, 0.0, 0.0] if post_rate is None else post_rate, dtype=torch.float64),
     )
 
 
@@ -48,6 +50,7 @@ def test_initial_state_copies_weights_and_reset_traces_preserves_them():
     assert torch.equal(state.weight_mv, synapses.weight_mv)
     assert state.weight_mv.data_ptr() != synapses.weight_mv.data_ptr()
     assert not state.pre_trace.any() and not state.post_trace.any()
+    assert not state.pre_rate.any() and not state.post_rate.any()
     learned = replace(
         state, weight_mv=state.weight_mv + 0.25, pre_trace=torch.ones(3), post_trace=torch.ones(3)
     )
@@ -55,6 +58,46 @@ def test_initial_state_copies_weights_and_reset_traces_preserves_them():
     assert torch.equal(reset.weight_mv, learned.weight_mv)
     assert reset.weight_mv.data_ptr() != learned.weight_mv.data_ptr()
     assert not reset.pre_trace.any() and not reset.post_trace.any()
+    assert torch.equal(reset.pre_rate, learned.pre_rate)
+    assert torch.equal(reset.post_rate, learned.post_rate)
+
+
+def test_covariance_rule_strengthens_unusually_correlated_activity_and_weakens_mismatch():
+    synapses = _mixed_synapses()
+    params = PlasticityParameters(
+        rule="covariance",
+        eta_covariance_mv=0.1,
+        tau_pre_ms=1,
+        tau_post_ms=1,
+        tau_rate_ms=100,
+    )
+    correlated = update(
+        synapses,
+        _state(pre=[0, 2, 0], pre_rate=[0, 0.1, 0]),
+        _events(),
+        _events(0),
+        params,
+        dt_ms=1,
+    )
+    mismatch = update(
+        synapses,
+        _state(pre=[0, 0.01, 0], pre_rate=[0, 0.1, 0]),
+        _events(),
+        _events(0),
+        params,
+        dt_ms=1,
+    )
+    assert correlated.weight_mv[0].item() > _state().weight_mv[0].item()
+    assert mismatch.weight_mv[0].item() < _state().weight_mv[0].item()
+    assert torch.equal(correlated.weight_mv[1:], _state().weight_mv[1:])
+
+
+def test_covariance_rate_is_persistent_but_short_traces_reset_between_presentations():
+    state = _state(pre=[0, 2, 0], post=[3, 0, 0], pre_rate=[0, 0.2, 0], post_rate=[0.3, 0, 0])
+    reset = reset_traces(state)
+    assert not reset.pre_trace.any() and not reset.post_trace.any()
+    assert torch.equal(reset.pre_rate, state.pre_rate)
+    assert torch.equal(reset.post_rate, state.post_rate)
 
 
 def test_hebbian_rule_potentiates_from_either_prior_pre_or_prior_post_activity():
@@ -80,6 +123,57 @@ def test_stdp_potentiates_causal_order_and_depresses_anti_causal_order():
     anti_causal = update(synapses, _state(post=[3, 0, 0]), _events(1), _events(), params, dt_ms=1)
     assert causal.weight_mv[0].item() == pytest.approx(0.7)
     assert anti_causal.weight_mv[0].item() == pytest.approx(0.0)
+
+
+def test_selective_inhibition_locally_recruits_and_then_spares_an_assembly():
+    synapses = _mixed_synapses()
+    params = PlasticityParameters(
+        rule="selective_inhibition",
+        eta_hebb_mv=0.1,
+        eta_ei_mv=0.2,
+        eta_ie_release_mv=0.3,
+        tau_pre_ms=1e12,
+        tau_post_ms=1e12,
+    )
+    # E1's earlier activity with an E0 and I2 spike strengthens the E1→E0
+    # association. I2's earlier activity with E0 releases inhibition on E0,
+    # while E0's earlier activity with I2 strengthens E0→I2.
+    learned = update(
+        synapses,
+        _state(pre=[2, 2, 3]),
+        _events(),
+        _events(0, 2),
+        params,
+        dt_ms=1,
+    )
+    assert learned.weight_mv[0].item() == pytest.approx(0.7)  # E1 → E0
+    assert learned.weight_mv[1].item() == pytest.approx(-3.1)  # I2 → E0, less inhibition
+    assert learned.weight_mv[3].item() == pytest.approx(2.4)  # E0 → I2
+    # The unavailable I→E target has no plastic edge in this tiny graph; no
+    # labels, patterns, or non-local values were supplied to the update.
+
+
+def test_selective_inhibition_uses_separate_ei_and_ie_bounds():
+    synapses = _mixed_synapses()
+    learned = update(
+        synapses,
+        _state(pre=[10, 0, 10]),
+        _events(),
+        _events(0, 2),
+        PlasticityParameters(
+            rule="selective_inhibition",
+            eta_ei_mv=1,
+            eta_ie_release_mv=1,
+            tau_pre_ms=1e12,
+            tau_post_ms=1e12,
+            weight_max_mv=2.1,
+            ei_weight_max_mv=2.1,
+            inhibitory_weight_max_mv=-3.5,
+        ),
+        dt_ms=1,
+    )
+    assert learned.weight_mv[3].item() == pytest.approx(2.1)
+    assert learned.weight_mv[1].item() == pytest.approx(-3.5)
 
 
 @pytest.mark.parametrize("rule", ["hebbian", "stdp"])
