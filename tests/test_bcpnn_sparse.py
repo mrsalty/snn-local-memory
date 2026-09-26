@@ -1,3 +1,5 @@
+from itertools import combinations
+
 import pytest
 import torch
 
@@ -61,6 +63,44 @@ def test_recall_recovers_arbitrary_patterns_well_above_chance():
     assert hits / total > 0.5
 
 
+def unambiguous_cues(patterns: torch.Tensor) -> list[tuple[int, torch.Tensor]]:
+    owners: dict[tuple[int, ...], list[int]] = {}
+    for pattern_id, pattern in enumerate(patterns):
+        for pair in combinations(pattern.tolist(), 2):
+            owners.setdefault(pair, []).append(pattern_id)
+    return [
+        (pattern_id, torch.tensor(list(pair), dtype=torch.int64))
+        for pair, ids in owners.items()
+        if len(ids) == 1
+        for pattern_id in ids
+    ]
+
+
+def test_threshold_readout_has_a_network_decided_size():
+    patterns = arbitrary(16, 0)
+    parameters = BCPNNSparseParameters(n_hidden=32, presentations=2000, readout_mode="threshold")
+    memory = fit(patterns, parameters=parameters, seed=0)
+    cue = patterns[0][:2].clone()
+    selected = recall(memory, cue, parameters=parameters, seed=0)
+    # The cardinality is the network's decision, not a supplied constant.
+    assert 0 < selected.numel() <= parameters.n_features
+    assert torch.unique(selected).numel() == selected.numel()
+
+
+def test_threshold_readout_recovers_patterns_above_chance():
+    patterns = arbitrary(32, 0)
+    parameters = BCPNNSparseParameters(n_hidden=256, readout_mode="threshold")
+    memory = fit(patterns, parameters=parameters, seed=0)
+    hits = total = 0
+    for pattern_id, cue in unambiguous_cues(patterns):
+        withheld = set(cue.tolist())
+        predicted = set(recall(memory, cue, parameters=parameters, seed=0).tolist())
+        expected = set(patterns[pattern_id].tolist())
+        hits += int((predicted - withheld) == (expected - withheld))
+        total += 1
+    assert hits / total > 0.5
+
+
 def test_invalid_inputs_are_rejected():
     patterns = arbitrary(16, 0)
     memory = fit(patterns, parameters=FAST, seed=0)
@@ -78,5 +118,9 @@ def test_invalid_inputs_are_rejected():
         BCPNNSparseParameters(beta=-1.0)
     with pytest.raises(ValueError):
         BCPNNSparseParameters(readout_k=17)
+    with pytest.raises(ValueError):
+        BCPNNSparseParameters(readout_mode="nonsense")
+    with pytest.raises(ValueError):
+        BCPNNSparseParameters(readout_threshold=float("inf"))
     with pytest.raises(ValueError):
         recall(memory, torch.tensor([1, 2, 3, 4, 5], dtype=torch.int64), parameters=FAST)

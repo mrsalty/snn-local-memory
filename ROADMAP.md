@@ -165,3 +165,14 @@ the code is no longer held sparse. The frozen setting (`n_hidden=256`) confirms 
 fresh seeds 400–419 at pooled 0.942 against 0.720 for the 011 default, and is the
 baseline future work must beat. Recorded in
 [docs/experiments/012_bcpnn_sparse_screen.md](docs/experiments/012_bcpnn_sparse_screen.md).
+
+Experiment 013 removes the last task-shaped assumption in the model: the supplied
+pattern cardinality `readout_k`. A cardinality-free threshold read-out, frozen at
+`readout_threshold = -1.0` (the point where its mean set size equals the true
+withheld-feature count), scores 0.868 on fresh seeds 500–519 against 0.950 for the
+rank read-out — a measured cost of 0.082 for dropping `k`. The read-out
+under-activates at recall (1.75 features where 2 are withheld) because the cue
+drives less hidden activity than a full pattern, which is what the negative
+threshold repairs. Part of the residual gap is the all-or-nothing metric rewarding
+a fixed output cardinality. Recorded in
+[docs/experiments/013_k_free_readout.md](docs/experiments/013_k_free_readout.md).

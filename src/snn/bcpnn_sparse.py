@@ -18,6 +18,7 @@ It is a different model class from the LIF circuit in :mod:`snn.lif` and
 
 import math
 from dataclasses import dataclass
+from typing import Literal
 
 import torch
 from torch import Tensor
@@ -30,8 +31,11 @@ class BCPNNSparseParameters:
     ``n_hidden`` independent units are held at ``sparsity`` mean activity by a
     per-unit homeostatic threshold ``theta``; ``presentations`` online
     presentations drive the local traces with rate ``alpha`` and homeostatic rate
-    ``beta``.  ``readout_k`` is the declared pattern sparsity used by the read-out
-    to complete a cue; ``readout_trials`` Poisson samples are averaged.
+    ``beta``.  ``readout_mode`` selects the read-out: ``"rank"`` keeps the cue and
+    fills in the ``readout_k - |cue|`` highest-scoring features, which *supplies*
+    the pattern cardinality; ``"threshold"`` is cardinality-free and simply calls
+    every feature above ``readout_threshold`` active.  ``readout_trials`` Poisson
+    samples are averaged.
     """
 
     n_features: int = 16
@@ -42,7 +46,9 @@ class BCPNNSparseParameters:
     beta: float = 0.01
     spike_rate: float = 10.0
     temperature: float = 1.0
+    readout_mode: Literal["rank", "threshold"] = "rank"
     readout_k: int = 4
+    readout_threshold: float = -1.0
     readout_trials: int = 8
     epsilon: float = 1e-6
 
@@ -53,6 +59,10 @@ class BCPNNSparseParameters:
                 raise ValueError(f"{name} must be a positive integer")
         if self.readout_k > self.n_features:
             raise ValueError("readout_k cannot exceed n_features")
+        if self.readout_mode not in ("rank", "threshold"):
+            raise ValueError("readout_mode must be 'rank' or 'threshold'")
+        if not math.isfinite(self.readout_threshold):
+            raise ValueError("readout_threshold must be finite")
         if not math.isfinite(self.sparsity) or not 0.0 < self.sparsity < 1.0:
             raise ValueError("sparsity must be finite and in (0, 1)")
         if not math.isfinite(self.alpha) or not 0.0 < self.alpha <= 1.0:
@@ -171,14 +181,16 @@ def recall(
 
     The cue drives the hidden code; ``readout_trials`` Poisson samples give a mean
     hidden activity; every feature then scores its BCPNN log-odds given that
-    activity.  The read-out keeps the given cue and fills in the
+    activity.  In ``"rank"`` mode the read-out keeps the given cue and fills in the
     ``readout_k - |cue|`` highest-scoring remaining features, so the result is
     always a full ``readout_k``-feature set and the network only decides the
-    withheld features.  Returns sorted feature indices.
+    withheld features.  In ``"threshold"`` mode — the cardinality-free read-out —
+    every feature scoring at or above ``readout_threshold`` is returned and the set
+    size is decided by the network.  Both return sorted feature indices.
     """
     parameters = BCPNNSparseParameters() if parameters is None else parameters
     _validate_cue(cue, memory.n_features)
-    if parameters.readout_k < cue.numel():
+    if parameters.readout_mode == "rank" and parameters.readout_k < cue.numel():
         raise ValueError("readout_k must be at least the number of cue features")
     generator = torch.Generator(device="cpu").manual_seed(seed)
     w_in = _weights(memory)
@@ -194,6 +206,8 @@ def recall(
         hidden_activity = hidden_activity + spikes
     hidden_activity = hidden_activity / parameters.readout_trials
     feature_support = torch.log(memory.p_input / (1.0 - memory.p_input)) + w_in.T @ hidden_activity
+    if parameters.readout_mode == "threshold":
+        return torch.nonzero(feature_support >= parameters.readout_threshold).flatten()
     free = torch.ones(memory.n_features, dtype=torch.bool)
     free[cue] = False
     need = parameters.readout_k - cue.numel()
