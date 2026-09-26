@@ -78,12 +78,39 @@ M3 experiment-harness checks are recorded in [docs/m3-validation.md](docs/m3-val
 - [Architecture and milestone boundaries](docs/architecture.md)
 - [Equations, units and limitations](docs/theory.md)
 - [Experiment 001 protocol](docs/experiments/001_associative_memory.md)
+- [Experiment 002 homeostatic scaling](docs/experiments/002_homeostatic_scaling.md)
+- [Experiment 003 oracle-weight probe](docs/experiments/003_oracle_weight_probe.md)
+- [Experiment 004 covariance learning](docs/experiments/004_covariance_learning.md)
+- [Experiment 005 selective inhibition](docs/experiments/005_selective_inhibition.md)
+- [Literature options for spiking associative memory](docs/literature/associative_memory_options.md)
+- [Experiment 006 BCPNN rate baseline](docs/experiments/006_bcpnn_rate_baseline.md)
+- [Experiment 007 spiking BCPNN](docs/experiments/007_bcpnn_spiking.md)
+- [Experiment 008 spiking BCPNN capacity](docs/experiments/008_bcpnn_capacity.md)
+- [Experiment 009 modular hidden population](docs/experiments/009_bcpnn_hidden.md)
+- [Spiking BCPNN design note](docs/spiking-bcpnn-design.md)
 - [M3 experiment-harness validation](docs/m3-validation.md)
 - [Roadmap](ROADMAP.md)
 
 Runtime code is in `src/snn/lif.py`, `src/snn/network.py` and
 `src/snn/plasticity.py`; the experiment harness is in `src/snn/encoding.py`,
 `src/snn/experiment.py`, `src/snn/evaluation.py` and `src/snn/plotting.py`, with
-the cross-seed report and decision criteria in `src/snn/decision.py`. Mechanics
-tests are in `tests/`. Documentation describes later modules explicitly as
-planned. Nothing is created merely to fill out a framework structure.
+the cross-seed report and decision criteria in `src/snn/decision.py`. The
+standalone BCPNN references are `src/snn/bcpnn.py` (rate baseline) and
+`src/snn/bcpnn_spiking.py` (modular spiking), which do not import the LIF
+circuit. Mechanics tests are in `tests/`. Documentation describes later modules
+explicitly as planned. Nothing is created merely to fill out a framework
+structure.
+
+## Running the full experiment
+
+The reference evaluation runs 20 root seeds (100–119) plus the Δt = 0.5 ms
+replication. A parallel driver runs the independent seeds across cores with
+bit-identical results:
+
+```sh
+.venv/bin/python scripts/run_experiment_batch.py --start 100 --count 20 --workers 8
+```
+
+Experiment 001 returned a negative result (nonspecific Hebbian saturation).
+Experiment [002](docs/experiments/002_homeostatic_scaling.md) adds a
+homeostatic-scaled arm; run it with `--homeostatic-scaling`.

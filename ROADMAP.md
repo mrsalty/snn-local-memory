@@ -23,3 +23,112 @@ before moving to M4/M5 is to run the full 20-seed evaluation (root seeds
 [docs/m3-validation.md](docs/m3-validation.md). Representation learning requires
 a separately designed later experiment; it is not implied by successful
 completion of the experiment with the fixed encoder.
+
+## Experiment 001 result and v2
+
+The full 20-seed evaluation (root seeds 100–119) was run and returned a negative
+result: the symmetric Hebbian arm saturated its E→E weights to the 8 mV upper
+bound, producing global activation (FPR 1.0, mean E ≈ 291 Hz, `stable = false`).
+A failed hypothesis is useful; the result is recorded in
+[docs/experiments/001_associative_memory.md](docs/experiments/001_associative_memory.md).
+
+Experiment 002 (implemented) adds one strictly local homeostatic mechanism —
+postsynaptic synaptic scaling (Turrigiano) — plus a parallel seed driver and a
+Δt-threading fix, documented in
+[docs/experiments/002_homeostatic_scaling.md](docs/experiments/002_homeostatic_scaling.md).
+The v2 reference run (seeds 100–119) and a development-seed budget sweep were
+executed: scaling removes the saturation, but symmetric positive-only Hebbian
+yields no selective completion at any budget (recovery 0, active pinned at 2;
+the 160 mV budget is training-unstable). The next levers are an oracle-weight
+topology-expressiveness probe and a depressive/competitive rule (covariance/BCM
+or weight-dependent STDP). Wiring the v2 decision criteria into
+`src/snn/decision.py` remains a follow-up; M4/M5 stay deferred.
+
+The exploratory [oracle-weight probe](docs/experiments/003_oracle_weight_probe.md)
+has now run on development seeds 0–2. Manually assigned pattern connections
+support stable partial completion at 6 mV (38% recovery, no false positives),
+and nearly complete recall at 7 mV (98% recovery, 8.5% false positives), though
+one cue at 7 mV exceeds the activity stability limit. Shuffling the weights
+removes recall. This establishes some capacity for selective completion in the
+existing wiring, not successful learning or a fully stable solution. The next
+learning experiment remains a depressive/competitive rule with an ablation.
+
+Experiment 004 implemented a local covariance rule with slow endpoint activity
+averages. Its seed-0 development screen found no selective-completion setting:
+0.01–0.06 mV left recall silent, while 0.10 mV caused global activation. The
+negative screen is recorded in
+[docs/experiments/004_covariance_learning.md](docs/experiments/004_covariance_learning.md).
+
+The [literature options review](docs/literature/associative_memory_options.md)
+compares published candidates. It recommends reproducing BCPNN as a separate
+end-to-end reference, then testing competitive STDP and weight-dependent STDP
+individually in the current graph. No paper located supplies a drop-in rule
+validated on the exact experiment used here.
+
+Experiment 005 added a local selective-inhibition circuit (E→E strengthen,
+co-active E→I strengthen, co-active I→E release). The corrected five-epoch seed-0
+pilot confirms both directions learn (E→I 8.0→8.62 mV, I→E −4.0→−3.50 mV), but
+retrieval remains silent at the feature threshold and the scrambled control
+changes nearly identically. It is a valid mechanics result only, recorded in
+[docs/experiments/005_selective_inhibition.md](docs/experiments/005_selective_inhibition.md).
+
+Experiment 006 implements the BCPNN rate baseline the review recommended as a
+separate reference. A compact log-ratio association rule learns marginal and
+joint feature probabilities from the full patterns and derives the effective
+weight `log(p_ij / (p_i p_j))` — positive for co-occurring features, negative
+for anti-correlated ones — then iterates recall from two-feature cues. It
+recovers all 48 cues exactly (`exact_completion = 1.0`), with a same-assembly
+weight of ln 2 ≈ 0.69 and an anti-correlated weight of ≈ −11.0. This validates
+only the BCPNN association calculation on the grid task, not LIF dynamics,
+Poisson spiking, modular competition or any spiking architecture. Recorded in
+[docs/experiments/006_bcpnn_rate_baseline.md](docs/experiments/006_bcpnn_rate_baseline.md).
+
+The open next step is carrying BCPNN's *signed* couplings into the spiking
+graph: negative effective associations cannot be copied onto the positive-only
+E→E synapses and must be mediated through an inhibitory motif, which the random
+graph does not currently provide as structure. This is written up before any
+code in [docs/spiking-bcpnn-design.md](docs/spiking-bcpnn-design.md).
+
+Experiment 007 implements that design note's first, architecture-track step as a
+self-contained model, separate from the LIF circuit: `src/snn/bcpnn_spiking.py`
+adds stochastic Poisson spiking and modular soft winner-take-all competition to
+the BCPNN log-ratio rule, with modules fixed to the four mutually exclusive grid
+diagonals. On the eight grid patterns it reproduces the rate baseline's weights
+(same-assembly `ln 2 ≈ 0.69`, anti-correlated `≈ −11.0`) and completes all 48
+two-feature cues both during the cue and after the cue is released (post-cue
+persistence 48/48). This validates the modular spiking architecture on the grid
+task only: it is not a reproduction of the published BCPNNSim, it has no hidden
+representations or structural rewiring, and it does not touch the LIF graph.
+Recorded in
+[docs/experiments/007_bcpnn_spiking.md](docs/experiments/007_bcpnn_spiking.md);
+the rule-level bridge (design-note steps 2–3) remains open.
+
+Experiment 008 freezes a capacity protocol for the spiking BCPNN and pilots two
+rule-level levers on development seeds, then confirms the frozen setting on fresh
+seeds 300–319. The primary metric is exact completion on unambiguous two-feature
+cues (pairs stored exactly once), which removes the task-ambiguity confound.
+Scaling the negative effective weights (`negative_gain = 4`) raises exact
+completion from 0.418 to 0.532 at 16 patterns, 0.192 to 0.294 at 32 and 0.059 to
+0.171 at 64 on the confirmation seeds, while flooring rarely co-occurring pairs
+backfires because a legitimate association is itself rare in this regime. The
+negative coupling is therefore the binding constraint, but the lever does not
+remove the limit: exact completion stays below 0.53 for 16 or more stored
+patterns, because the model has one unit per feature per module and cannot
+separate patterns that share a feature. Removing that limit needs the modular
+hidden population of the published system, which is a representation-learning
+change the project defers. Recorded in
+[docs/experiments/008_bcpnn_capacity.md](docs/experiments/008_bcpnn_capacity.md).
+
+Experiment 009 implements the change 008 identified as necessary: a modular hidden
+population (`src/snn/bcpnn_hidden.py`) with `hidden_per_module` competing units per
+module and an online Bayesian-Hebbian input→hidden code, measured on the same
+frozen protocol. On fresh seeds 300–319 it removes the capacity ceiling at high
+load — exact completion on unambiguous cues rises from 0.068 to 0.980 at 64 stored
+patterns and from 0.190 to 0.979 at 32 (H=64) — and the gain scales with the hidden
+population size. It is not a strict improvement: for 4–8 patterns the feature-unit
+baseline of 007 still wins, because the online code needs enough stored patterns to
+separate and the read-out is forced to name one feature per module. Prototyping
+also showed the code collapses onto one winner per module for small H through the
+standard BCPNN bias term, which is why the benefit appears only at H ≥ 16 and
+argues for a homeostatic sparsity mechanism. Recorded in
+[docs/experiments/009_bcpnn_hidden.md](docs/experiments/009_bcpnn_hidden.md).
