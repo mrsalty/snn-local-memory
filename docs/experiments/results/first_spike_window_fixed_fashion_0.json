@@ -1,0 +1,31 @@
+{
+  "data": "data/fashion-mnist",
+  "seed": 0,
+  "results": {
+    "None": {
+      "accuracy": 0.8289999961853027,
+      "mean_retained": 16.0,
+      "p95_retained": 16.0
+    },
+    "0.02": {
+      "accuracy": 0.8186666369438171,
+      "mean_retained": 19.20633316040039,
+      "p95_retained": 66.0
+    },
+    "0.04": {
+      "accuracy": 0.8090000152587891,
+      "mean_retained": 51.22133255004883,
+      "p95_retained": 151.0
+    },
+    "0.08": {
+      "accuracy": 0.7928333282470703,
+      "mean_retained": 122.01283264160156,
+      "p95_retained": 284.0
+    },
+    "0.16": {
+      "accuracy": 0.7680000066757202,
+      "mean_retained": 235.34683227539062,
+      "p95_retained": 422.0
+    }
+  }
+}

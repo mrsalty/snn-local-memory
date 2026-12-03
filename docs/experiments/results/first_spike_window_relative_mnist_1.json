@@ -1,0 +1,17 @@
+{
+  "data": "data/mnist",
+  "seed": 1,
+  "relative": true,
+  "results": {
+    "None": {
+      "accuracy": 0.9578333497047424,
+      "mean_retained": 16.0,
+      "p95_retained": 16.0
+    },
+    "0.04": {
+      "accuracy": 0.9470000267028809,
+      "mean_retained": 2.2014999389648438,
+      "p95_retained": 5.0
+    }
+  }
+}

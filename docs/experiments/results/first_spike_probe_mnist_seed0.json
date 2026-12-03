@@ -1,0 +1,27 @@
+{
+  "data": "data/mnist",
+  "seed": 0,
+  "train_count": 54000,
+  "validation_count": 6000,
+  "results": {
+    "event_rates_learned": {
+      "accuracy": 0.8528333306312561,
+      "active_fraction": 0.9838981032371521
+    },
+    "event_rates_frozen": {
+      "accuracy": 0.875333309173584,
+      "active_fraction": 0.966804027557373
+    },
+    "first_spike_times_learned": {
+      "accuracy": 0.9591666460037231,
+      "active_fraction": 0.03125
+    },
+    "first_spike_times_frozen": {
+      "accuracy": 0.9396666884422302,
+      "active_fraction": 0.03125
+    }
+  },
+  "winner_units": 512,
+  "silent_trials": 0,
+  "training_trials": 162000
+}

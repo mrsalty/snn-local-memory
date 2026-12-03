@@ -1,0 +1,31 @@
+{
+  "data": "data/mnist",
+  "seed": 0,
+  "results": {
+    "None": {
+      "accuracy": 0.9571666717529297,
+      "mean_retained": 16.0,
+      "p95_retained": 16.0
+    },
+    "0.02": {
+      "accuracy": 0.9428333044052124,
+      "mean_retained": 2.251499891281128,
+      "p95_retained": 5.0
+    },
+    "0.04": {
+      "accuracy": 0.9503333568572998,
+      "mean_retained": 4.360000133514404,
+      "p95_retained": 10.0
+    },
+    "0.08": {
+      "accuracy": 0.9541666507720947,
+      "mean_retained": 11.749833106994629,
+      "p95_retained": 29.0
+    },
+    "0.16": {
+      "accuracy": 0.953166663646698,
+      "mean_retained": 41.382667541503906,
+      "p95_retained": 113.0499267578125
+    }
+  }
+}

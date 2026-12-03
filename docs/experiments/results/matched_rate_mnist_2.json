@@ -1,0 +1,12 @@
+{
+  "data": "data/mnist",
+  "seed": 2,
+  "accuracy": {
+    "frozen_cosine": 0.9438333333333333,
+    "frozen_timing": 0.9366666666666666,
+    "spike_cosine": 0.9603333333333334,
+    "spike_timing": 0.9543333333333334,
+    "rate_cosine": 0.9643333333333334,
+    "rate_timing": 0.9578333333333333
+  }
+}

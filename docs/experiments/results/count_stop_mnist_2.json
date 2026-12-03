@@ -1,0 +1,14 @@
+{
+  "data": "data/mnist",
+  "seed": 2,
+  "results": {
+    "rank_accuracy": 0.9543333053588867,
+    "128": {
+      "accuracy": 0.9538333415985107,
+      "feature_spikes_per_image": 18.098167419433594,
+      "mean_stop_step": 0.6581835746765137,
+      "fraction_overshoot": 0.5606666803359985,
+      "modeled_input_event_ratio": 0.12720292806625366
+    }
+  }
+}

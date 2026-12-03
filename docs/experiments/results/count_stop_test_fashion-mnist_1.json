@@ -1,0 +1,17 @@
+{
+  "data": "data/fashion-mnist",
+  "seed": 1,
+  "split": "test",
+  "train_count": 54000,
+  "evaluation_count": 10000,
+  "results": {
+    "rank_accuracy": 0.8199999928474426,
+    "128": {
+      "accuracy": 0.8104000091552734,
+      "feature_spikes_per_image": 22.922100067138672,
+      "mean_stop_step": 0.4524226486682892,
+      "fraction_overshoot": 0.8274999856948853,
+      "modeled_input_event_ratio": 0.12641474604606628
+    }
+  }
+}

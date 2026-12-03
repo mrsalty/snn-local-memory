@@ -1,0 +1,23 @@
+{
+  "data": "data/mnist",
+  "seed": 0,
+  "train_count": 54000,
+  "evaluation_split": "test",
+  "evaluation_count": 10000,
+  "results": [
+    {
+      "rate": 0.0,
+      "accuracy": 0.9272000193595886,
+      "active_fraction": 0.03125,
+      "winner_units": null,
+      "silent_trials": null
+    },
+    {
+      "rate": 0.02,
+      "accuracy": 0.9465000033378601,
+      "active_fraction": 0.03125,
+      "winner_units": 512,
+      "silent_trials": 0
+    }
+  ]
+}

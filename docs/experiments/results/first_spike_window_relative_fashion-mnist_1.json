@@ -1,0 +1,17 @@
+{
+  "data": "data/fashion-mnist",
+  "seed": 1,
+  "relative": true,
+  "results": {
+    "None": {
+      "accuracy": 0.824833333492279,
+      "mean_retained": 16.0,
+      "p95_retained": 16.0
+    },
+    "0.04": {
+      "accuracy": 0.8209999799728394,
+      "mean_retained": 8.858499526977539,
+      "p95_retained": 25.049928665161133
+    }
+  }
+}

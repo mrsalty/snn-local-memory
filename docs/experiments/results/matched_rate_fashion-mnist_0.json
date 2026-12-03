@@ -1,0 +1,12 @@
+{
+  "data": "data/fashion-mnist",
+  "seed": 0,
+  "accuracy": {
+    "frozen_cosine": 0.8245,
+    "frozen_timing": 0.8056666666666666,
+    "spike_cosine": 0.8376666666666667,
+    "spike_timing": 0.829,
+    "rate_cosine": 0.838,
+    "rate_timing": 0.8281666666666667
+  }
+}

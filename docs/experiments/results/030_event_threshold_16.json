@@ -1,0 +1,53 @@
+{
+  "config": {
+    "steps": 16,
+    "threshold": 16.0,
+    "inhibition": 2.0,
+    "output": "/private/tmp/snn-event-audit-16.json"
+  },
+  "seed": 0,
+  "train_count": 54000,
+  "validation_count": 6000,
+  "results": [
+    {
+      "encoder": "learned",
+      "normalised": false,
+      "readout_finite": false,
+      "logits_finite": false,
+      "validation_accuracy": 0.10000000149011612,
+      "mean_active_fraction": 1.0,
+      "mean_rate": 0.3043958246707916,
+      "elapsed_s": 16.37624416698236
+    },
+    {
+      "encoder": "learned",
+      "normalised": true,
+      "readout_finite": true,
+      "logits_finite": true,
+      "validation_accuracy": 0.10000000149011612,
+      "mean_active_fraction": 1.0,
+      "mean_rate": 0.3043958246707916,
+      "elapsed_s": 16.85654391697608
+    },
+    {
+      "encoder": "frozen",
+      "normalised": false,
+      "readout_finite": false,
+      "logits_finite": false,
+      "validation_accuracy": 0.10000000149011612,
+      "mean_active_fraction": 0.7543827891349792,
+      "mean_rate": 0.1011601984500885,
+      "elapsed_s": 21.443317208992084
+    },
+    {
+      "encoder": "frozen",
+      "normalised": true,
+      "readout_finite": true,
+      "logits_finite": true,
+      "validation_accuracy": 0.8856666684150696,
+      "mean_active_fraction": 0.7543827891349792,
+      "mean_rate": 0.1011601984500885,
+      "elapsed_s": 21.91374612497748
+    }
+  ]
+}

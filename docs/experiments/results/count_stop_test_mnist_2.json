@@ -1,0 +1,17 @@
+{
+  "data": "data/mnist",
+  "seed": 2,
+  "split": "test",
+  "train_count": 54000,
+  "evaluation_count": 10000,
+  "results": {
+    "rank_accuracy": 0.9466999769210815,
+    "128": {
+      "accuracy": 0.9458000063896179,
+      "feature_spikes_per_image": 18.17169952392578,
+      "mean_stop_step": 0.6514734625816345,
+      "fraction_overshoot": 0.5740000009536743,
+      "modeled_input_event_ratio": 0.12716133892536163
+    }
+  }
+}

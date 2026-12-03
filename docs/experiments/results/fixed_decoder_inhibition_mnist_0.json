@@ -1,0 +1,24 @@
+{
+  "data": "data/mnist",
+  "seed": 0,
+  "results": {
+    "0.0": {
+      "accuracy": 0.9571666717529297,
+      "feature_spikes_per_image": 511.87115478515625,
+      "active_readout_features": 16.0,
+      "fraction_fewer_than_17_spikes": 0.0
+    },
+    "0.1": {
+      "accuracy": 0.9514999985694885,
+      "feature_spikes_per_image": 280.0090026855469,
+      "active_readout_features": 16.0,
+      "fraction_fewer_than_17_spikes": 0.0
+    },
+    "2.0": {
+      "accuracy": 0.9470000267028809,
+      "feature_spikes_per_image": 25.43516731262207,
+      "active_readout_features": 15.912500381469727,
+      "fraction_fewer_than_17_spikes": 0.06183333322405815
+    }
+  }
+}

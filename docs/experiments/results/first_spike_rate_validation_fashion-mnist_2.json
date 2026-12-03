@@ -1,0 +1,23 @@
+{
+  "data": "data/fashion-mnist",
+  "seed": 2,
+  "train_count": 54000,
+  "evaluation_split": "validation",
+  "evaluation_count": 6000,
+  "results": [
+    {
+      "rate": 0.0,
+      "accuracy": 0.812333345413208,
+      "active_fraction": 0.03125,
+      "winner_units": null,
+      "silent_trials": null
+    },
+    {
+      "rate": 0.02,
+      "accuracy": 0.8253333568572998,
+      "active_fraction": 0.03125,
+      "winner_units": 512,
+      "silent_trials": 0
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "data": "data/mnist",
+  "seed": 0,
+  "gain": 0.1,
+  "results": {
+    "inhibition_learned": {
+      "accuracy": 0.8481666445732117,
+      "active_features": 280.8611755371094,
+      "silent_fraction": 0.0
+    },
+    "inhibition_frozen": {
+      "accuracy": 0.8728333115577698,
+      "active_features": 253.88583374023438,
+      "silent_fraction": 0.0
+    },
+    "rank_learned": {
+      "accuracy": 0.9591666460037231,
+      "active_features": 16.0,
+      "silent_fraction": 0.0
+    },
+    "rank_frozen": {
+      "accuracy": 0.9396666884422302,
+      "active_features": 16.0,
+      "silent_fraction": 0.0
+    }
+  }
+}

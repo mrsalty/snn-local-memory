@@ -1,0 +1,27 @@
+{
+  "data": "data/fashion-mnist",
+  "seed": 2,
+  "train_count": 54000,
+  "validation_count": 6000,
+  "results": {
+    "event_rates_learned": {
+      "accuracy": 0.49149999022483826,
+      "active_fraction": 0.9883326888084412
+    },
+    "event_rates_frozen": {
+      "accuracy": 0.5068333148956299,
+      "active_fraction": 0.9909072518348694
+    },
+    "first_spike_times_learned": {
+      "accuracy": 0.8025000095367432,
+      "active_fraction": 0.03125
+    },
+    "first_spike_times_frozen": {
+      "accuracy": 0.812333345413208,
+      "active_fraction": 0.03125
+    }
+  },
+  "winner_units": 512,
+  "silent_trials": 0,
+  "training_trials": 162000
+}
