@@ -1,0 +1,36 @@
+{
+  "data": "data/fashion-mnist",
+  "seed_results": [
+    {
+      "seed": 0,
+      "test_epoch3": 0.8657,
+      "val_epoch3": 0.873,
+      "test_epoch20": 0.8933,
+      "val_epoch20": 0.8968333333333334
+    },
+    {
+      "seed": 1,
+      "test_epoch3": 0.8693,
+      "val_epoch3": 0.8765,
+      "test_epoch20": 0.8927,
+      "val_epoch20": 0.8966666666666666
+    },
+    {
+      "seed": 2,
+      "test_epoch3": 0.8549,
+      "val_epoch3": 0.8701666666666666,
+      "test_epoch20": 0.8896,
+      "val_epoch20": 0.8921666666666667
+    }
+  ],
+  "summary": {
+    "test_epoch3": {
+      "mean": 0.8633000000000001,
+      "std": 0.00749399759807807
+    },
+    "test_epoch20": {
+      "mean": 0.8918666666666667,
+      "std": 0.0019857828011475656
+    }
+  }
+}

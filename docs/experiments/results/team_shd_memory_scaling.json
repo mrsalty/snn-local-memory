@@ -1,0 +1,70 @@
+{
+ "50": {
+  "bptt": {
+   "saved_bytes_per_sample": 243616.0,
+   "excluding_input_sequence": 103616.0
+  },
+  "gru": {
+   "saved_bytes_per_sample": 217784.0,
+   "excluding_input_sequence": 77784.0
+  },
+  "eprop": {
+   "trace_bytes_per_sample": 854336
+  },
+  "eprop_lif_no_adaptation_unfiltered": {
+   "trace_bytes_per_sample_lower_bound": 6464,
+   "note": "for LIF with no readout filtering, e_ji = psi_j * ev_i factorises; not run here"
+  }
+ },
+ "100": {
+  "bptt": {
+   "saved_bytes_per_sample": 460416.0,
+   "excluding_input_sequence": 180416.0
+  },
+  "gru": {
+   "saved_bytes_per_sample": 434584.0,
+   "excluding_input_sequence": 154584.0
+  },
+  "eprop": {
+   "trace_bytes_per_sample": 854336
+  },
+  "eprop_lif_no_adaptation_unfiltered": {
+   "trace_bytes_per_sample_lower_bound": 6464,
+   "note": "for LIF with no readout filtering, e_ji = psi_j * ev_i factorises; not run here"
+  }
+ },
+ "200": {
+  "bptt": {
+   "saved_bytes_per_sample": 894016.0,
+   "excluding_input_sequence": 334016.0
+  },
+  "gru": {
+   "saved_bytes_per_sample": 868184.0,
+   "excluding_input_sequence": 308184.0
+  },
+  "eprop": {
+   "trace_bytes_per_sample": 854336
+  },
+  "eprop_lif_no_adaptation_unfiltered": {
+   "trace_bytes_per_sample_lower_bound": 6464,
+   "note": "for LIF with no readout filtering, e_ji = psi_j * ev_i factorises; not run here"
+  }
+ },
+ "400": {
+  "bptt": {
+   "saved_bytes_per_sample": 1761216.0,
+   "excluding_input_sequence": 641216.0
+  },
+  "gru": {
+   "saved_bytes_per_sample": 1735384.0,
+   "excluding_input_sequence": 615384.0
+  },
+  "eprop": {
+   "trace_bytes_per_sample": 854336
+  },
+  "eprop_lif_no_adaptation_unfiltered": {
+   "trace_bytes_per_sample_lower_bound": 6464,
+   "note": "for LIF with no readout filtering, e_ji = psi_j * ev_i factorises; not run here"
+  }
+ }
+}

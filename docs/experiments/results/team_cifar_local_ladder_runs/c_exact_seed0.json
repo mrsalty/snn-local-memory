@@ -1,0 +1,108 @@
+{
+ "config": {
+  "k": 8,
+  "mode": "if",
+  "steps": 4,
+  "epochs": 2,
+  "batch": 128,
+  "eta": 0.01,
+  "head_lr": 32.0,
+  "head_eps": 1.0,
+  "wd": 0.002,
+  "b_init": 0.01,
+  "stat_momentum": 0.99,
+  "rms_momentum": 0.99,
+  "exact_lr": 0.003,
+  "device": "mps"
+ },
+ "args": {
+  "data": "cifar",
+  "arms": [
+   "exact"
+  ],
+  "depth": 1,
+  "seed": 0,
+  "mode": "if",
+  "encode_modes": "if,analog",
+  "eta": 0.01,
+  "exact_lr": 0.003,
+  "epochs": 2,
+  "train_limit": 0,
+  "test": true,
+  "out": "runs/cifar/c_exact_seed0.json"
+ },
+ "readout": {
+  "rule": "softmax-delta (normalised)",
+  "epochs": 20,
+  "lr": 0.5,
+  "eps": 1.0,
+  "batch": 128,
+  "standardise": "train mean/std"
+ },
+ "rows": [
+  {
+   "arm": "exact",
+   "depth": 1,
+   "seed": 0,
+   "train_mode": "if",
+   "mode": "if",
+   "val": 61.02,
+   "test": 60.69,
+   "features": 4096,
+   "conv_params": 38400,
+   "readout_params": 40960,
+   "input_spikes_per_image": 4022.2890888888887,
+   "layer_spikes_per_image": [
+    8980.211622222223
+   ],
+   "feature_spikes_per_image": 8980.211622222223,
+   "synaptic_events_per_image": 25742650.16888889,
+   "ladder_train_seconds_total_D4build": 118.91942191123962,
+   "train_seconds_to_depth": 118.2414391040802,
+   "encode_seconds": 81.62207794189453,
+   "readout_seconds": 10.45518708229065,
+   "layer_info": [
+    {
+     "arm": "exact",
+     "steps": 704,
+     "train_seconds": 118.2414391040802,
+     "head_train_acc_last_epoch": 0.7205111111111111,
+     "filter_cosine_to_init_mean": 0.8739248514175415,
+     "layer": 1
+    }
+   ]
+  },
+  {
+   "arm": "exact",
+   "depth": 1,
+   "seed": 0,
+   "train_mode": "if",
+   "mode": "analog",
+   "val": 61.28,
+   "test": 61.24,
+   "features": 4096,
+   "conv_params": 38400,
+   "readout_params": 40960,
+   "input_spikes_per_image": 4080.2887444444445,
+   "layer_spikes_per_image": [
+    9225.496055555555
+   ],
+   "feature_spikes_per_image": 9225.496055555555,
+   "synaptic_events_per_image": 26113847.964444444,
+   "ladder_train_seconds_total_D4build": 118.91942191123962,
+   "train_seconds_to_depth": 118.2414391040802,
+   "encode_seconds": 41.90418195724487,
+   "readout_seconds": 9.561774969100952,
+   "layer_info": [
+    {
+     "arm": "exact",
+     "steps": 704,
+     "train_seconds": 118.2414391040802,
+     "head_train_acc_last_epoch": 0.7205111111111111,
+     "filter_cosine_to_init_mean": 0.8739248514175415,
+     "layer": 1
+    }
+   ]
+  }
+ ]
+}

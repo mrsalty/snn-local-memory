@@ -1,0 +1,75 @@
+{
+  "torch": "2.14.0",
+  "python": "3.12.14",
+  "device": "mps",
+  "data": "data/mnist",
+  "train_count": 54000,
+  "validation_count": 6000,
+  "constants": {
+    "gain": 3.0,
+    "steps": 8,
+    "decay": 0.8,
+    "patches": 1000000,
+    "passes": 2,
+    "readouts": {
+      "nlms": {
+        "lr": 0.5
+      },
+      "softmax_delta": {
+        "lr": 32.0,
+        "softmax": true
+      }
+    },
+    "readout_schedule": "20 epochs, batch 128, eps 1"
+  },
+  "source_sha256": {
+    "run_conv_competitive_classifier.py": "e7ede9f3f47e580ab0da65c74a9fe8c708bd3081aff0410ef9b68ebd27f986ad",
+    "conv_competitive.py": "c391fc5949e3fdb319bfd61dde21270c0428ab0fb20c50eec2e28740379e98be"
+  },
+  "dataset_sha256": {
+    "t10k-images-idx3-ubyte.gz": "8d422c7b0a1c1c79245a5bcf07fe86e33eeafee792b84584aec276f5a2dbc4e6",
+    "t10k-labels-idx1-ubyte.gz": "f7ae60f92e00ec6debd23a6088c31dbd2371eca3ffa0defaefb259924204aec6",
+    "train-images-idx3-ubyte.gz": "440fcabf73cc546fa21475e81ea370265605f56be210a4024d2ca8f203523609",
+    "train-labels-idx1-ubyte.gz": "3552534a0a558bbed6aed32b30c495cca23d567ec52cac8be1a0730e8010255c"
+  },
+  "frozen": {
+    "width": 128,
+    "winners": 4,
+    "pool": 7,
+    "grid": "4x4",
+    "readout": "softmax_delta",
+    "validation_accuracy": 0.987
+  },
+  "freeze_sha256": "3cbc9b260499b82178385657594a500d74ab25135ce77f7185b381cd2578d58e",
+  "evaluation": "test",
+  "evaluation_count": 10000,
+  "seed_results": [
+    {
+      "seed": 0,
+      "mlp_512": 0.982,
+      "mlp_512_seconds": 5.5566598330042325,
+      "matched_cnn_K128_pool7": 0.9839,
+      "matched_cnn_K128_pool7_seconds": 99.68412304198137,
+      "small_cnn_32_64_128": 0.9925,
+      "small_cnn_32_64_128_seconds": 59.5914077500056
+    },
+    {
+      "seed": 1,
+      "mlp_512": 0.9823,
+      "mlp_512_seconds": 4.074409458000446,
+      "matched_cnn_K128_pool7": 0.9821,
+      "matched_cnn_K128_pool7_seconds": 98.99045920799836,
+      "small_cnn_32_64_128": 0.9911,
+      "small_cnn_32_64_128_seconds": 59.12782366600004
+    },
+    {
+      "seed": 2,
+      "mlp_512": 0.981,
+      "mlp_512_seconds": 4.076276082982076,
+      "matched_cnn_K128_pool7": 0.9819,
+      "matched_cnn_K128_pool7_seconds": 98.72298533300636,
+      "small_cnn_32_64_128": 0.9902,
+      "small_cnn_32_64_128_seconds": 59.0634390420164
+    }
+  ]
+}

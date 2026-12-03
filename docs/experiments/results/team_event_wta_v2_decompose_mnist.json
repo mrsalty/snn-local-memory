@@ -1,0 +1,26 @@
+{
+  "data": "data/mnist",
+  "rows": [
+    {
+      "bank": "init",
+      "weight_cosine_mean": 0.3964388072490692,
+      "event_wta_code_nlms": 0.9236666666666666,
+      "topk16_code_delta_readout": 0.956,
+      "topk16_code_nlms": 0.9561666666666667
+    },
+    {
+      "bank": "event_wta_learned",
+      "weight_cosine_mean": 0.5144708752632141,
+      "event_wta_code_nlms": 0.9461666666666667,
+      "topk16_code_delta_readout": 0.9603333333333334,
+      "topk16_code_nlms": 0.9598333333333333
+    },
+    {
+      "bank": "exp025_topk_learned",
+      "weight_cosine_mean": 0.49220576882362366,
+      "event_wta_code_nlms": 0.956,
+      "topk16_code_delta_readout": 0.9691666666666666,
+      "topk16_code_nlms": 0.9691666666666666
+    }
+  ]
+}

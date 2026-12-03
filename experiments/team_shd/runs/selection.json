@@ -1,0 +1,1 @@
+{"gru": 0.001, "bptt": 0.001, "reservoir": 0.01, "eprop_kp": 0.001, "eprop_rf": 0.001}

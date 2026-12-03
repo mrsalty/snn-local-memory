@@ -1,0 +1,238 @@
+{
+ "selection_lr": {
+  "gru": 0.001,
+  "bptt": 0.001,
+  "reservoir": 0.01,
+  "eprop_kp": 0.001,
+  "eprop_rf": 0.001
+ },
+ "arms": {
+  "gru": {
+   "lr": 0.001,
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "params": 108980,
+   "val_acc_seed0": 0.5985489721886336,
+   "val_acc_mean": 0.539701733172108,
+   "val_acc_sd": 0.055902421435181954,
+   "test_acc": [
+    0.7354240282685512,
+    0.7508833922261484,
+    0.7217314487632509
+   ],
+   "test_acc_mean": 0.7360129564193167,
+   "test_acc_sd": 0.01458489215562002,
+   "best_epochs": [
+    7,
+    11,
+    8
+   ],
+   "train_memory_bytes_per_sample": 434584.0,
+   "train_memory_method": "autograd saved tensors (distinct storages)",
+   "train_time_s_mean": 25.06579860051473,
+   "dense_macs_per_sample": 10867200
+  },
+  "bptt": {
+   "lr": 0.001,
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "params": {
+    "trainable": 108436,
+    "total": 108436
+   },
+   "val_acc_seed0": 0.5078597339782346,
+   "val_acc_mean": 0.49536477226924625,
+   "val_acc_sd": 0.02927971079994196,
+   "test_acc": [
+    0.523851590106007,
+    0.5335689045936396,
+    0.534452296819788
+   ],
+   "test_acc_mean": 0.5306242638398115,
+   "test_acc_sd": 0.005881915299010106,
+   "best_epochs": [
+    10,
+    8,
+    11
+   ],
+   "train_memory_bytes_per_sample": 460416.0,
+   "train_memory_method": "autograd saved tensors (distinct storages)",
+   "train_time_s_mean": 42.64758801460266,
+   "synaptic_events_per_sample_mean": 1358204.5795053004,
+   "hidden_rate_per_neuron_per_step_mean": 0.16203106595995287,
+   "input_spikes_per_sample": 8229.11660777385
+  },
+  "reservoir": {
+   "lr": 0.01,
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "params": {
+    "trainable": 2580,
+    "total": 108436
+   },
+   "val_acc_seed0": 0.22249093107617895,
+   "val_acc_mean": 0.22652156388553002,
+   "val_acc_sd": 0.03163212278634975,
+   "test_acc": [
+    0.24293286219081273,
+    0.29726148409893993,
+    0.26148409893992935
+   ],
+   "test_acc_mean": 0.26722614840989406,
+   "test_acc_sd": 0.02761572267197983,
+   "best_epochs": [
+    2,
+    12,
+    2
+   ],
+   "train_memory_bytes_per_sample": 5952,
+   "train_memory_method": "readout traces only",
+   "train_time_s_mean": 26.025607983271282,
+   "synaptic_events_per_sample_mean": 1236768.2517667843,
+   "hidden_rate_per_neuron_per_step_mean": 0.09749220130300353,
+   "input_spikes_per_sample": 8229.11660777385
+  },
+  "eprop_kp": {
+   "lr": 0.001,
+   "seeds": [
+    0,
+    1
+   ],
+   "params": {
+    "trainable": 108436,
+    "total": 108436
+   },
+   "val_acc_seed0": 0.46432889963724305,
+   "val_acc_mean": 0.469770253929867,
+   "val_acc_sd": 0.007695237038305827,
+   "test_acc": [
+    0.536660777385159,
+    0.5658127208480566
+   ],
+   "test_acc_mean": 0.5512367491166078,
+   "test_acc_sd": 0.020613536907381675,
+   "best_epochs": [
+    10,
+    12
+   ],
+   "train_memory_bytes_per_sample": 853824,
+   "train_memory_method": "e-prop traces (ev, ea, ebar, state)",
+   "train_time_s_mean": 971.0480358600616,
+   "synaptic_events_per_sample_mean": 1455856.2985865725,
+   "hidden_rate_per_neuron_per_step_mean": 0.21392930101590107,
+   "input_spikes_per_sample": 8229.11660777385,
+   "final_feedback_alignment_cos": [
+    0.9948309063911438,
+    0.9950264692306519
+   ]
+  },
+  "eprop_rf": {
+   "lr": 0.001,
+   "status": "not run (compute unavailable)"
+  }
+ },
+ "selection_grid": [
+  {
+   "arm": "bptt",
+   "lr": 0.001,
+   "val_acc": 0.5078597339782346,
+   "test_acc": 0.523851590106007,
+   "best_epoch": 10
+  },
+  {
+   "arm": "bptt",
+   "lr": 0.003,
+   "val_acc": 0.43893591293833134,
+   "test_acc": 0.5044169611307421,
+   "best_epoch": 10
+  },
+  {
+   "arm": "eprop_kp",
+   "lr": 0.001,
+   "val_acc": 0.46432889963724305,
+   "test_acc": 0.536660777385159,
+   "best_epoch": 10
+  },
+  {
+   "arm": "eprop_kp",
+   "lr": 0.003,
+   "val_acc": 0.4619105199516324,
+   "test_acc": 0.5004416961130742,
+   "best_epoch": 7
+  },
+  {
+   "arm": "gru",
+   "lr": 0.001,
+   "val_acc": 0.5985489721886336,
+   "test_acc": 0.7354240282685512,
+   "best_epoch": 7
+  },
+  {
+   "arm": "gru",
+   "lr": 0.003,
+   "val_acc": 0.5598548972188634,
+   "test_acc": 0.7354240282685512,
+   "best_epoch": 10
+  },
+  {
+   "arm": "gru",
+   "lr": 0.01,
+   "val_acc": 0.4860943168077388,
+   "test_acc": 0.693904593639576,
+   "best_epoch": 3
+  },
+  {
+   "arm": "reservoir",
+   "lr": 0.003,
+   "val_acc": 0.21160822249093109,
+   "test_acc": 0.30212014134275617,
+   "best_epoch": 7
+  },
+  {
+   "arm": "reservoir",
+   "lr": 0.01,
+   "val_acc": 0.22249093107617895,
+   "test_acc": 0.24293286219081273,
+   "best_epoch": 2
+  }
+ ],
+ "supplementary": [],
+ "complete_seeds": {
+  "gru": [
+   0,
+   1,
+   2
+  ],
+  "bptt": [
+   0,
+   1,
+   2
+  ],
+  "reservoir": [
+   0,
+   1,
+   2
+  ],
+  "eprop_kp": [
+   0,
+   1
+  ]
+ },
+ "decision": {
+  "eprop_kp_minus_gru_pts": -18.477620730270893,
+  "eprop_kp_minus_bptt_pts": 2.0612485276796266,
+  "eprop_mem_over_gru_mem": 1.9646926716123925,
+  "eprop_mem_over_bptt_mem": 1.854462051709758,
+  "pass": false,
+  "kill": false
+ }
+}

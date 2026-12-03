@@ -1,0 +1,75 @@
+{
+ "config": {
+  "k": 8,
+  "mode": "analog",
+  "steps": 4,
+  "epochs": 2,
+  "batch": 128,
+  "eta": 0.01,
+  "head_lr": 32.0,
+  "head_eps": 1.0,
+  "wd": 0.002,
+  "b_init": 0.01,
+  "stat_momentum": 0.99,
+  "rms_momentum": 0.99,
+  "exact_lr": 0.001,
+  "device": "mps"
+ },
+ "args": {
+  "data": "cifar",
+  "arms": [
+   "exact"
+  ],
+  "depth": 1,
+  "seed": 0,
+  "mode": "analog",
+  "encode_modes": null,
+  "eta": 0.01,
+  "exact_lr": 0.001,
+  "epochs": 2,
+  "train_limit": 0,
+  "test": false,
+  "out": "runs/cifar/s1_exact_lr0.001.json"
+ },
+ "readout": {
+  "rule": "softmax-delta (normalised)",
+  "epochs": 20,
+  "lr": 0.5,
+  "eps": 1.0,
+  "batch": 128,
+  "standardise": "train mean/std"
+ },
+ "rows": [
+  {
+   "arm": "exact",
+   "depth": 1,
+   "seed": 0,
+   "train_mode": "analog",
+   "mode": "analog",
+   "val": 60.96,
+   "features": 4096,
+   "conv_params": 38400,
+   "readout_params": 40960,
+   "input_spikes_per_image": 4080.2887444444445,
+   "layer_spikes_per_image": [
+    9214.385622222222
+   ],
+   "feature_spikes_per_image": 9214.385622222222,
+   "synaptic_events_per_image": 26113847.964444444,
+   "ladder_train_seconds_total_D4build": 155.02205896377563,
+   "train_seconds_to_depth": 154.14924693107605,
+   "encode_seconds": 43.97683596611023,
+   "readout_seconds": 20.872992992401123,
+   "layer_info": [
+    {
+     "arm": "exact",
+     "steps": 704,
+     "train_seconds": 154.14924693107605,
+     "head_train_acc_last_epoch": 0.7296666666666667,
+     "filter_cosine_to_init_mean": 0.9735678434371948,
+     "layer": 1
+    }
+   ]
+  }
+ ]
+}

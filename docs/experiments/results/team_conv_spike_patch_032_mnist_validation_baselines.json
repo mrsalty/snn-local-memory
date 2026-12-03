@@ -1,0 +1,39 @@
+{
+  "torch": "2.14.0",
+  "python": "3.12.14",
+  "device": "mps",
+  "data": "data/mnist",
+  "train_count": 54000,
+  "validation_count": 6000,
+  "constants": {
+    "gain": 3.0,
+    "steps": 8,
+    "decay": 0.8,
+    "patches": 1000000,
+    "passes": 2,
+    "readout": "NLMS lr 0.5 eps 1, 20 epochs, batch 128"
+  },
+  "source_sha256": {
+    "run_conv_competitive_classifier.py": "fbd0b2c80d4662c70c3881df57f0a33f5f8b3cebac0476bffc4d0243e579cd9b",
+    "conv_competitive.py": "aa361d7b7cd8082720cf640c3997d65fb416938fa04b9f629ee666860bdddc3c"
+  },
+  "dataset_sha256": {
+    "t10k-images-idx3-ubyte.gz": "8d422c7b0a1c1c79245a5bcf07fe86e33eeafee792b84584aec276f5a2dbc4e6",
+    "t10k-labels-idx1-ubyte.gz": "f7ae60f92e00ec6debd23a6088c31dbd2371eca3ffa0defaefb259924204aec6",
+    "train-images-idx3-ubyte.gz": "440fcabf73cc546fa21475e81ea370265605f56be210a4024d2ca8f203523609",
+    "train-labels-idx1-ubyte.gz": "3552534a0a558bbed6aed32b30c495cca23d567ec52cac8be1a0730e8010255c"
+  },
+  "evaluation": "validation",
+  "evaluation_count": 6000,
+  "seed_results": [
+    {
+      "seed": 0,
+      "mlp_512": 0.9826666666666667,
+      "mlp_512_seconds": 12.626944332994753,
+      "matched_cnn_K128_pool14": 0.9628333333333333,
+      "matched_cnn_K128_pool14_seconds": 133.2263511659985,
+      "small_cnn_32_64_128": 0.9901666666666666,
+      "small_cnn_32_64_128_seconds": 88.62936854202417
+    }
+  ]
+}

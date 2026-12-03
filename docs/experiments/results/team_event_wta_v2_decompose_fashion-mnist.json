@@ -1,0 +1,26 @@
+{
+  "data": "data/fashion-mnist",
+  "rows": [
+    {
+      "bank": "init",
+      "weight_cosine_mean": 0.5848237872123718,
+      "event_wta_code_nlms": 0.7876666666666666,
+      "topk16_code_delta_readout": 0.8355,
+      "topk16_code_nlms": 0.835
+    },
+    {
+      "bank": "event_wta_learned",
+      "weight_cosine_mean": 0.6806299686431885,
+      "event_wta_code_nlms": 0.7458333333333333,
+      "topk16_code_delta_readout": 0.7648333333333334,
+      "topk16_code_nlms": 0.7635
+    },
+    {
+      "bank": "exp025_topk_learned",
+      "weight_cosine_mean": 0.5744787454605103,
+      "event_wta_code_nlms": 0.8266666666666667,
+      "topk16_code_delta_readout": 0.8443333333333334,
+      "topk16_code_nlms": 0.8435
+    }
+  ]
+}

@@ -1,0 +1,168 @@
+{
+  "torch": "2.14.0",
+  "python": "3.12.14",
+  "device": "mps",
+  "data": "data/mnist",
+  "train_count": 54000,
+  "validation_count": 6000,
+  "constants": {
+    "gain": 3.0,
+    "steps": 8,
+    "decay": 0.8,
+    "patches": 1000000,
+    "passes": 2,
+    "readouts": {
+      "nlms": {
+        "lr": 0.5
+      },
+      "softmax_delta": {
+        "lr": 32.0,
+        "softmax": true
+      }
+    },
+    "readout_schedule": "20 epochs, batch 128, eps 1"
+  },
+  "source_sha256": {
+    "run_conv_competitive_classifier.py": "e7ede9f3f47e580ab0da65c74a9fe8c708bd3081aff0410ef9b68ebd27f986ad",
+    "conv_competitive.py": "c391fc5949e3fdb319bfd61dde21270c0428ab0fb20c50eec2e28740379e98be"
+  },
+  "dataset_sha256": {
+    "t10k-images-idx3-ubyte.gz": "8d422c7b0a1c1c79245a5bcf07fe86e33eeafee792b84584aec276f5a2dbc4e6",
+    "t10k-labels-idx1-ubyte.gz": "f7ae60f92e00ec6debd23a6088c31dbd2371eca3ffa0defaefb259924204aec6",
+    "train-images-idx3-ubyte.gz": "440fcabf73cc546fa21475e81ea370265605f56be210a4024d2ca8f203523609",
+    "train-labels-idx1-ubyte.gz": "3552534a0a558bbed6aed32b30c495cca23d567ec52cac8be1a0730e8010255c"
+  },
+  "frozen": {
+    "width": 128,
+    "winners": 4,
+    "pool": 7,
+    "grid": "4x4",
+    "readout": "softmax_delta",
+    "validation_accuracy": 0.987
+  },
+  "freeze_sha256": "3cbc9b260499b82178385657594a500d74ab25135ce77f7185b381cd2578d58e",
+  "evaluation": "test",
+  "evaluation_count": 10000,
+  "seed_results": [
+    {
+      "seed": 0,
+      "dictionary": {
+        "nonempty_patches_used": 1314470,
+        "never_won": 0,
+        "max_win_share": 0.015270793810486794,
+        "seconds": 21.12884412499261
+      },
+      "learned_nlms": 0.9741,
+      "learned": 0.9852,
+      "learned_activity": {
+        "input_spikes_per_image": 936.1466,
+        "approx_synaptic_events_per_image": 2995669.12,
+        "active_locations_fraction": 0.657845280612245,
+        "active_units_per_active_location": 7.85839263039294,
+        "steps": 8
+      },
+      "learned_encode_seconds": 73.56281741597923,
+      "shuffled_labels": 0.0809,
+      "sampled_patches_nlms": 0.975,
+      "sampled_patches": 0.9858,
+      "sampled_patches_activity": {
+        "input_spikes_per_image": 936.1466,
+        "approx_synaptic_events_per_image": 2995669.12,
+        "active_locations_fraction": 0.657845280612245,
+        "active_units_per_active_location": 8.702872337352135,
+        "steps": 8
+      },
+      "sampled_patches_encode_seconds": 73.29242145799799,
+      "random_gaussian_nlms": 0.9633,
+      "random_gaussian": 0.9786,
+      "random_gaussian_activity": {
+        "input_spikes_per_image": 936.1466,
+        "approx_synaptic_events_per_image": 2995669.12,
+        "active_locations_fraction": 0.657845280612245,
+        "active_units_per_active_location": 10.487142528357209,
+        "steps": 8
+      },
+      "random_gaussian_encode_seconds": 73.33818212500773
+    },
+    {
+      "seed": 1,
+      "dictionary": {
+        "nonempty_patches_used": 1313090,
+        "never_won": 0,
+        "max_win_share": 0.015850398689508438,
+        "seconds": 20.737193208013196
+      },
+      "learned_nlms": 0.9753,
+      "learned": 0.9873,
+      "learned_activity": {
+        "input_spikes_per_image": 936.0698,
+        "approx_synaptic_events_per_image": 2995423.3600000003,
+        "active_locations_fraction": 0.6577420918367347,
+        "active_units_per_active_location": 7.827875706508312,
+        "steps": 8
+      },
+      "learned_encode_seconds": 73.6644956250093,
+      "shuffled_labels": 0.1147,
+      "sampled_patches_nlms": 0.9746,
+      "sampled_patches": 0.9882,
+      "sampled_patches_activity": {
+        "input_spikes_per_image": 936.0698,
+        "approx_synaptic_events_per_image": 2995423.3600000003,
+        "active_locations_fraction": 0.6577420918367347,
+        "active_units_per_active_location": 8.946982933652505,
+        "steps": 8
+      },
+      "sampled_patches_encode_seconds": 73.33692733300268,
+      "random_gaussian_nlms": 0.9661,
+      "random_gaussian": 0.9797,
+      "random_gaussian_activity": {
+        "input_spikes_per_image": 936.0698,
+        "approx_synaptic_events_per_image": 2995423.3600000003,
+        "active_locations_fraction": 0.6577420918367347,
+        "active_units_per_active_location": 10.692107817832264,
+        "steps": 8
+      },
+      "random_gaussian_encode_seconds": 73.43161733300076
+    },
+    {
+      "seed": 2,
+      "dictionary": {
+        "nonempty_patches_used": 1313420,
+        "never_won": 0,
+        "max_win_share": 0.014883281663060188,
+        "seconds": 20.868039791996125
+      },
+      "learned_nlms": 0.9748,
+      "learned": 0.9869,
+      "learned_activity": {
+        "input_spikes_per_image": 936.3467,
+        "approx_synaptic_events_per_image": 2996309.4400000004,
+        "active_locations_fraction": 0.6577160714285715,
+        "active_units_per_active_location": 7.902332088430628,
+        "steps": 8
+      },
+      "learned_encode_seconds": 73.25630933299544,
+      "shuffled_labels": 0.1076,
+      "sampled_patches_nlms": 0.9751,
+      "sampled_patches": 0.9858,
+      "sampled_patches_activity": {
+        "input_spikes_per_image": 936.3467,
+        "approx_synaptic_events_per_image": 2996309.4400000004,
+        "active_locations_fraction": 0.6577160714285715,
+        "active_units_per_active_location": 8.773168939981312,
+        "steps": 8
+      },
+      "sampled_patches_encode_seconds": 73.39529633300845,
+      "random_gaussian_nlms": 0.9636,
+      "random_gaussian": 0.9789,
+      "random_gaussian_activity": {
+        "input_spikes_per_image": 936.3467,
+        "approx_synaptic_events_per_image": 2996309.4400000004,
+        "active_locations_fraction": 0.6577160714285715,
+        "active_units_per_active_location": 10.509272773322339,
+        "steps": 8
+      },
+      "random_gaussian_encode_seconds": 73.36239012499573
+    }
+  ]
+}

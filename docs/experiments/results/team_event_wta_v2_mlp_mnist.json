@@ -1,0 +1,36 @@
+{
+  "data": "data/mnist",
+  "seed_results": [
+    {
+      "seed": 0,
+      "test_epoch3": 0.9757,
+      "val_epoch3": 0.9765,
+      "test_epoch20": 0.9807,
+      "val_epoch20": 0.9833333333333333
+    },
+    {
+      "seed": 1,
+      "test_epoch3": 0.9761,
+      "val_epoch3": 0.9796666666666667,
+      "test_epoch20": 0.9845,
+      "val_epoch20": 0.9853333333333333
+    },
+    {
+      "seed": 2,
+      "test_epoch3": 0.9786,
+      "val_epoch3": 0.9783333333333334,
+      "test_epoch20": 0.9857,
+      "val_epoch20": 0.986
+    }
+  ],
+  "summary": {
+    "test_epoch3": {
+      "mean": 0.9767999999999999,
+      "std": 0.0015716233645501887
+    },
+    "test_epoch20": {
+      "mean": 0.9836333333333335,
+      "std": 0.002610236260060258
+    }
+  }
+}

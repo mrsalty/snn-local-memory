@@ -1,0 +1,42 @@
+{
+  "config": {
+    "data": "data/mnist",
+    "output": "outputs/032_mnist_readout_diagnostic.json",
+    "width": 128,
+    "winners": 4,
+    "pool": 7,
+    "device": "mps"
+  },
+  "learned": {
+    "activity": {
+      "input_spikes_per_image": 948.8856666666667,
+      "approx_synaptic_events_per_image": 3036434.1333333333,
+      "active_locations_fraction": 0.6613673469387754,
+      "active_units_per_active_location": 7.820185775192602,
+      "steps": 8
+    },
+    "nlms20_train": 0.9752037037037037,
+    "nlms20_val": 0.979,
+    "nlms60_val": 0.9793333333333333,
+    "ridge1_val": 0.9836666666666667,
+    "ridge100_val": 0.9836666666666667,
+    "softmax_adam_train": 0.9998703703703704,
+    "softmax_adam_val": 0.9865
+  },
+  "sampled": {
+    "activity": {
+      "input_spikes_per_image": 948.8856666666667,
+      "approx_synaptic_events_per_image": 3036434.1333333333,
+      "active_locations_fraction": 0.6613673469387754,
+      "active_units_per_active_location": 8.663352375001285,
+      "steps": 8
+    },
+    "nlms20_train": 0.9756111111111111,
+    "nlms20_val": 0.9795,
+    "nlms60_val": 0.9798333333333333,
+    "ridge1_val": 0.9826666666666667,
+    "ridge100_val": 0.9825,
+    "softmax_adam_train": 0.9999629629629629,
+    "softmax_adam_val": 0.9853333333333333
+  }
+}
