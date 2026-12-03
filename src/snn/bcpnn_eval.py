@@ -15,16 +15,13 @@ import torch
 from torch import Tensor
 
 
-def arbitrary_patterns(
-    count: int, seed: int, *, n_features: int = 16, active: int = 4
-) -> Tensor:
+def arbitrary_patterns(count: int, seed: int, *, n_features: int = 16, active: int = 4) -> Tensor:
     """Return ``count`` random ``active``-of-``n_features`` patterns, sorted."""
     if active > n_features:
         raise ValueError("active cannot exceed n_features")
     generator = torch.Generator(device="cpu").manual_seed(seed)
     rows = [
-        torch.randperm(n_features, generator=generator)[:active].sort().values
-        for _ in range(count)
+        torch.randperm(n_features, generator=generator)[:active].sort().values for _ in range(count)
     ]
     return torch.stack(rows)
 
@@ -124,3 +121,63 @@ def nearest_pattern(predicted: set[int], patterns: tuple[Tensor, ...]) -> int:
         range(len(patterns)),
         key=lambda index: len(predicted & set(patterns[index].tolist())),
     )
+
+
+def nearest_completion(cue: Tensor, patterns: tuple[Tensor, ...]) -> set[int]:
+    """Return the full stored pattern selected by a nearest-pattern lookup."""
+    pattern_id = nearest_pattern(set(cue.tolist()), patterns)
+    return set(patterns[pattern_id].tolist())
+
+
+def glyph_variant_activity(
+    patterns: tuple[Tensor, ...], *, seed: int, variants_per_glyph: int
+) -> tuple[Tensor, Tensor, Tensor]:
+    """Return shifted/noisy glyph inputs, clean targets, and source-glyph IDs.
+
+    A variant shifts its strokes by at most one pixel in each direction, randomly
+    drops some active pixels, and adds sparse pixel noise.  Targets remain the
+    clean source glyph, so a paired decoder can be evaluated for denoising.
+    """
+    if variants_per_glyph <= 0:
+        raise ValueError("variants_per_glyph must be positive")
+    generator = torch.Generator(device="cpu").manual_seed(seed)
+    inputs: list[Tensor] = []
+    targets: list[Tensor] = []
+    labels: list[int] = []
+    for label, pattern in enumerate(patterns):
+        target = torch.zeros(GLYPH_SIDE * GLYPH_SIDE, dtype=torch.float64)
+        target[pattern] = 1.0
+        for _ in range(variants_per_glyph):
+            row_shift = int(torch.randint(-1, 2, (1,), generator=generator))
+            column_shift = int(torch.randint(-1, 2, (1,), generator=generator))
+            variant = torch.zeros_like(target)
+            for pixel in pattern.tolist():
+                row, column = divmod(pixel, GLYPH_SIDE)
+                shifted_row, shifted_column = row + row_shift, column + column_shift
+                if 0 <= shifted_row < GLYPH_SIDE and 0 <= shifted_column < GLYPH_SIDE:
+                    variant[shifted_row * GLYPH_SIDE + shifted_column] = 1.0
+            active = torch.nonzero(variant).flatten()
+            keep = torch.rand(active.numel(), generator=generator) >= 0.12
+            variant[active[~keep]] = 0.0
+            noise = torch.rand(variant.numel(), generator=generator) < 0.02
+            variant[noise] = 1.0
+            if not variant.any():
+                variant[pattern[0]] = 1.0
+            inputs.append(variant)
+            targets.append(target)
+            labels.append(label)
+    return torch.stack(inputs), torch.stack(targets), torch.tensor(labels, dtype=torch.int64)
+
+
+def occlude_activity(activity: Tensor, *, keep: float, seed: int) -> list[Tensor]:
+    """Return one random partial cue for each binary activity row."""
+    if not 0.0 < keep <= 1.0:
+        raise ValueError("keep must be in (0, 1]")
+    generator = torch.Generator(device="cpu").manual_seed(seed)
+    cues = []
+    for row in activity:
+        active = torch.nonzero(row).flatten()
+        count = max(1, int(round(keep * active.numel())))
+        chosen = active[torch.randperm(active.numel(), generator=generator)[:count]]
+        cues.append(chosen.sort().values)
+    return cues

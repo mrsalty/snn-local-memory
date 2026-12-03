@@ -4,7 +4,12 @@ __pycache__/
 *.egg-info/
 .pytest_cache/
 .ruff_cache/
+data/
 build/
 dist/
 outputs/
 .DS_Store
+
+# local agent/tooling state and model checkpoints
+.claude/
+*.pt

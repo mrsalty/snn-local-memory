@@ -1,4 +1,4 @@
-"""Experiment 014b: structured glyph-occlusion benchmark.
+"""Experiment 015: structured glyph-occlusion benchmark.
 
 A more realistic task than random k-of-n patterns: ten digit glyphs on a 5x5 pixel
 grid, where active pixels cluster into strokes and patterns overlap heavily.  Cues
@@ -16,6 +16,7 @@ import torch
 from snn.bcpnn_eval import (
     completion_metrics,
     glyph_patterns,
+    nearest_completion,
     nearest_pattern,
     occluded_cues,
     summarise,
@@ -59,7 +60,9 @@ for keep in KEEP_LEVELS:
             cues = occluded_cues(PATTERNS, keep=keep, seed=seed)
             if model == "nearest":
                 for pattern_id, cue in cues:
-                    score(set(cue.tolist()), pattern_id, rows)
+                    # This baseline retrieves a stored glyph using the cue.  Score
+                    # that retrieved glyph, not the partial cue used to retrieve it.
+                    score(nearest_completion(cue, PATTERNS), pattern_id, rows)
                 continue
             if model == "baseline_007":
                 memory = unit_fit_binary(activity, parameters=UNIT, seed=seed)

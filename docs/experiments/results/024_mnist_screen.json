@@ -1,0 +1,58 @@
+{
+  "torch": "2.14.0",
+  "python": "3.12.14",
+  "train_count": 54000,
+  "validation_count": 6000,
+  "dtype": "float32",
+  "threads": 4,
+  "encoder_epochs": 3,
+  "readout_epochs": 20,
+  "seed_results": [],
+  "source_sha256": {
+    "scripts/run_local_classifier.py": "1ce0003c90696d26e09dd92e61814023e013ac75a174425d99f18648a782e7e4",
+    "src/snn/local_classifier.py": "a074fc2afe7402abf539c7053f71a7aac0f7a65ce85dd7f0a8de243e1db483ce"
+  },
+  "dataset_sha256": {
+    "t10k-images-idx3-ubyte.gz": "8d422c7b0a1c1c79245a5bcf07fe86e33eeafee792b84584aec276f5a2dbc4e6",
+    "t10k-labels-idx1-ubyte.gz": "f7ae60f92e00ec6debd23a6088c31dbd2371eca3ffa0defaefb259924204aec6",
+    "train-images-idx3-ubyte.gz": "440fcabf73cc546fa21475e81ea370265605f56be210a4024d2ca8f203523609",
+    "train-labels-idx1-ubyte.gz": "3552534a0a558bbed6aed32b30c495cca23d567ec52cac8be1a0730e8010255c"
+  },
+  "screen": [
+    {
+      "width": 256,
+      "winners": 4,
+      "validation_accuracy": 0.9395
+    },
+    {
+      "width": 256,
+      "winners": 16,
+      "validation_accuracy": 0.9506666666666667
+    },
+    {
+      "width": 512,
+      "winners": 4,
+      "validation_accuracy": 0.9531666666666667
+    },
+    {
+      "width": 512,
+      "winners": 16,
+      "validation_accuracy": 0.9616666666666667
+    },
+    {
+      "width": 1024,
+      "winners": 4,
+      "validation_accuracy": 0.9645
+    },
+    {
+      "width": 1024,
+      "winners": 16,
+      "validation_accuracy": 0.9686666666666667
+    }
+  ],
+  "frozen": {
+    "width": 1024,
+    "winners": 16,
+    "validation_accuracy": 0.9686666666666667
+  }
+}

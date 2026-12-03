@@ -3,6 +3,7 @@ from itertools import combinations
 import pytest
 import torch
 
+from snn.bcpnn_reconstruction import fit_paired, recall_paired
 from snn.bcpnn_sparse import BCPNNSparseParameters, fit, recall
 
 FAST = BCPNNSparseParameters(n_hidden=32, presentations=2000)
@@ -124,3 +125,30 @@ def test_invalid_inputs_are_rejected():
         BCPNNSparseParameters(readout_threshold=float("inf"))
     with pytest.raises(ValueError):
         recall(memory, torch.tensor([1, 2, 3, 4, 5], dtype=torch.int64), parameters=FAST)
+
+
+def test_paired_reconstruction_is_seed_deterministic_and_returns_valid_features():
+    patterns = arbitrary(8, 3)
+    inputs = torch.zeros((patterns.shape[0], 16), dtype=torch.float64)
+    inputs.scatter_(1, patterns, 1.0)
+    parameters = BCPNNSparseParameters(n_hidden=32, presentations=2000, readout_mode="threshold")
+    first = fit_paired(inputs, inputs, parameters=parameters, seed=5)
+    second = fit_paired(inputs, inputs, parameters=parameters, seed=5)
+    assert torch.equal(first.p_output_hidden, second.p_output_hidden)
+    selected = recall_paired(first, patterns[0][:2], parameters=parameters, seed=5)
+    assert selected.numel() > 0
+    assert torch.unique(selected).numel() == selected.numel()
+    assert int(selected.max()) < 16
+
+
+def test_paired_reconstruction_competition_reduces_or_preserves_output_size():
+    patterns = arbitrary(8, 4)
+    inputs = torch.zeros((patterns.shape[0], 16), dtype=torch.float64)
+    inputs.scatter_(1, patterns, 1.0)
+    parameters = BCPNNSparseParameters(n_hidden=32, presentations=2000, readout_mode="threshold")
+    memory = fit_paired(inputs, inputs, parameters=parameters, seed=6)
+    plain = recall_paired(memory, patterns[0][:2], parameters=parameters, seed=6)
+    competed = recall_paired(
+        memory, patterns[0][:2], parameters=parameters, seed=6, competition_gain=1.0
+    )
+    assert competed.numel() <= plain.numel()
