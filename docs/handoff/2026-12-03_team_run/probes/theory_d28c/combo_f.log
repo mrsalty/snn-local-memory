@@ -1,0 +1,2 @@
+{"K": 256, "mode": "analog", "zca": 0.1, "data": "fashion-mnist", "pool": 4, "dim": 12544, "enc_s": 19, "delta": 0.9240000247955322, "read_s": 10}
+{"K": 256, "mode": "sd", "T": 4, "zca": 0.1, "data": "fashion-mnist", "pool": 4, "dim": 12544, "enc_s": 70, "delta": 0.925166666507721, "read_s": 10}

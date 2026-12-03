@@ -1,5 +1,25 @@
 # Local memory in spiking networks
 
+Current status (3 December 2026): see the
+[team-run handoff](docs/handoff/2026-12-03_team_run/HANDOFF.md) for the full record.
+
+- Spiking itself is not what limits accuracy here. Deterministic integrate-and-fire input coding removes almost
+  all of the cost that Poisson spike sampling imposed.
+- Label-free local rules (instar, SoftHebb-style, random feedback) do not beat sampled data patches. On
+  CIFAR-10 they get worse with depth.
+- A layer-local, label-derived three-factor rule with Kolen–Pollack learned feedback makes depth useful on
+  CIFAR-10. Test accuracy is 62.7 / 66.2 / 69.1 / 71.0% at 1–4 layers (spiking, no augmentation, no
+  backprop). Through the same readout it stays within about 3 points of a standard CNN trained by backprop
+  (4 epochs).
+- Random-feedback and shuffled-label controls are still pending, as are stronger backprop references. See
+  [CIFAR local ladder](docs/experiments/team_cifar_local_ladder.md) and the
+  [reference ladder](docs/experiments/team_cifar_reference_ladder.md).
+- On SHD, online e-prop with learned feedback matches BPTT on the same small recurrent SNN. Both trail a GRU
+  because the SNN is undertuned. See [SHD temporal track](docs/experiments/team_shd_temporal.md).
+
+Earlier milestones: experiment 024 set a local rate baseline (96.30% MNIST, 84.71% Fashion-MNIST),
+experiment 025 a spike-trace bridge, and experiment 026 failed at chance from prototype collapse.
+
 Can useful persistent representations and memories emerge in a sparse recurrent
 neural network through local activity-dependent plasticity, without backpropagation?
 
@@ -93,6 +113,30 @@ M3 experiment-harness checks are recorded in [docs/m3-validation.md](docs/m3-val
 - [Experiment 013 cardinality-free read-out](docs/experiments/013_k_free_readout.md)
 - [Experiment 014 shared metrics and interaction](docs/experiments/014_bcpnn_metric_and_interaction.md)
 - [Experiment 015 recurrence and glyph benchmark](docs/experiments/015_bcpnn_recurrence_and_glyphs.md)
+- [Experiment 016 held-out glyph variants and paired reconstruction](docs/experiments/016_glyph_variants_reconstruction.md)
+- [Experiment 017 fixed MNIST-14 paired denoising](docs/experiments/017_mnist14_paired_denoising.md)
+- [Experiment 018 MNIST-14 competitive hidden assemblies](docs/experiments/018_mnist14_competitive_assemblies.md)
+- [Experiment 019 all-digit MNIST-14 competitive assemblies](docs/experiments/019_mnist14_all_digits_assemblies.md)
+- [Experiment 020 information-weighted assembly selection](docs/experiments/020_information_weighted_assemblies.md)
+- [Experiment 021 sparse multi-winner assembly recall](docs/experiments/021_mnist14_multiwinner_assemblies.md)
+- [Experiment 022 homeostatic competitive-assembly use](docs/experiments/022_homeostatic_assembly_use.md)
+- [Experiment 023 learned local receptive-field inputs](docs/experiments/023_receptive_field_assemblies.md)
+- [Experiment 024 local classifier review and benchmark](docs/experiments/024_local_classifier_review.md)
+- [Experiment 025 spike-trace competitive encoder](docs/experiments/025_spike_trace_encoder.md)
+- [Experiment 026 event-competitive encoder](docs/experiments/026_event_competitive_encoder.md)
+- [Experiment 027 Forward–Forward SNN reproduction](docs/experiments/027_forward_forward_snn_reproduction.md)
+- [Experiment 028 local depth scaling](docs/experiments/028_local_depth_scaling.md)
+- [Experiment 029 continual or temporal advantage](docs/experiments/029_continual_or_temporal_advantage.md)
+- [Research scaling assessment and four-gate programme](docs/research_scaling_assessment_2026.md)
+- [Experiments 030–034 and first-spike probes](docs/experiments/) (first-spike / count-stop decoder efficiency track)
+- [Team: conv spike patch features](docs/experiments/team_conv_spike_patch_features.md)
+- [Team: event-WTA v2 (negative)](docs/experiments/team_event_wta_v2.md)
+- [Team: two-layer conv stack](docs/experiments/team_conv2_stack.md)
+- [Team: tuned MNIST/Fashion backprop baselines](docs/experiments/team_conv2_baselines.md)
+- [Team: CIFAR-10 reference ladder](docs/experiments/team_cifar_reference_ladder.md)
+- [Team: CIFAR-10 local Kolen–Pollack ladder](docs/experiments/team_cifar_local_ladder.md)
+- [Team: SHD temporal track](docs/experiments/team_shd_temporal.md)
+- [Team-run handoff (2026-12-03)](docs/handoff/2026-12-03_team_run/HANDOFF.md)
 - [Spiking BCPNN design note](docs/spiking-bcpnn-design.md)
 - [M3 experiment-harness validation](docs/m3-validation.md)
 - [Roadmap](ROADMAP.md)

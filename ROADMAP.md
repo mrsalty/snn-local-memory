@@ -1,5 +1,22 @@
 # Roadmap and gates
 
+Current priority (3 December 2026): the main benchmark is CIFAR-10. The goal is learning without
+backprop, so backprop networks are reference ceilings only. The gates, in order, are:
+
+1. **Run random-feedback (DFA) and shuffled-label controls for the layer-local Kolen–Pollack ladder**,
+   D=1–4, seeds 0–2. Together with a properly trained same-architecture backprop reference, these
+   decide whether the ~3-point gap to a standard CNN comes from the learning rule or the architecture.
+2. **Deeper local network.** VGG-style 6–8 layers with augmentation, compared with a CNN of the
+   same shape trained to convergence. The target is the ~92% backprop-free CIFAR-10 result of
+   Nøkland & Eidnes (2019), in a spiking local network.
+3. **Self-supervised and hybrid local objectives** on the same architecture, compared with
+   label-efficiency curves at 1%, 10% and 100% of labels.
+4. **SHD at published strength** (two-layer adaptive-LIF with delays), trained by BPTT and then by
+   e-prop with learned feedback.
+
+Full record, artifacts and open items: [team-run handoff](docs/handoff/2026-12-03_team_run/HANDOFF.md).
+The earlier history follows.
+
 The research objective is local emergence of persistent representations and
 memories. V0 only tests associations among fixed supplied representations.
 No milestone depends on producing a positive memory result.
@@ -185,13 +202,107 @@ precision and recall come out equal in every cell, confirming that a fixed outpu
 cardinality forces extras and misses to cancel. Recorded in
 [docs/experiments/014_bcpnn_metric_and_interaction.md](docs/experiments/014_bcpnn_metric_and_interaction.md).
 
-Experiment 015 tests the last two open items and returns a mixed result. Recurrent
-hidden coupling is a **negative result** in both forms (recall-time recurrence 0.872
-→ 0.706 exact; training-time recurrence collapses to 0.064) and was deliberately not
-productionized. A structured glyph-occlusion benchmark (ten digits on a 5×5 pixel
-grid) shows the sparse model recovering more pixels exactly than the feature-unit
-model (0.44 versus 0.34 at 80% kept) but losing badly at **glyph identification** to
-a trivial nearest-stored-glyph lookup (0.50 versus 0.90). The model is better at
-reconstructing a pattern than at naming a class, and closing that gap is the specific
-prerequisite before any real application. Recorded in
+Experiment 015 tests the last two open items and returns mixed results. A committed
+reproduction harness replaces an unreplayable recurrence prototype: training-time
+hidden recurrence fails (0.007–0.015 exact), while three recall-time updates improve
+development exact completion from 0.967 to 0.983. The latter needs fresh-seed
+confirmation before it changes the model. On a structured glyph-occlusion benchmark
+(ten digits on a 5×5 pixel grid), sparse BCPNN trails a trivial nearest-stored-glyph
+lookup at both exact pixel
+recovery (0.44 versus 0.90 at 80% kept) and glyph identification (0.50 versus 0.90).
+The sparse model also trails the feature-unit model on F1. An earlier report scored
+the lookup's partial cue for completion while using its retrieved glyph for
+identification; the corrected benchmark scores the retrieved glyph for both. Before
+any larger image task, the read-out must be calibrated and the code's separation of
+overlapping glyphs tested. Recorded in
 [docs/experiments/015_bcpnn_recurrence_and_glyphs.md](docs/experiments/015_bcpnn_recurrence_and_glyphs.md).
+
+Experiment 016 replaces the same-template glyph task with held-out shifted/noisy
+variants and tests a paired input→hidden→output BCPNN decoder. On fresh seeds
+500–519, paired reconstruction improves strongly over reusing the sparse model's
+input read-out (F1 0.747 versus 0.505; recall 0.819 versus 0.534), but remains
+below a label-aware nearest-training-variant lookup (F1 0.786; exact 0.368 versus
+0.069). A development screen subsequently freezes a smaller, more balanced
+decoder (`n_hidden=128`, sparsity 0.03, threshold 0): it confirms at F1 0.748.
+The output decoder is therefore a validated improvement, while false positives
+and glyph identification remain the constraints. This is explicitly a paired
+denoising association result because clean targets are clamped during learning.
+Recorded in
+[docs/experiments/016_glyph_variants_reconstruction.md](docs/experiments/016_glyph_variants_reconstruction.md).
+
+Experiment 017 establishes the first real-image pipeline: fixed MNIST-14 train,
+validation, and test splits; 50% test occlusion; a pixel-frequency baseline,
+nearest-training-image lookup, label-aware class prototype, sparse read-out, and
+paired decoder. On 3,000 held-out images across digits 0–2, paired reconstruction
+reaches F1 0.635 versus 0.423 for its sparse-readout predecessor, clearing its
+predeclared scale-up gate. It trails nearest lookup (0.728) and class prototype
+(0.718), so the next targeted mechanism is selectivity/competition rather than
+claiming a general image-memory advantage. Recorded in
+[docs/experiments/017_mnist14_paired_denoising.md](docs/experiments/017_mnist14_paired_denoising.md).
+
+The first decoder-competition ablation in experiment 017 is a negative result:
+uniform output inhibition raises precision but lowers F1 at every nonzero gain
+(0.647 at gain 0 on validation versus 0.638 at 0.25 and 0.560 at 2.0). The
+unchanged gain-0 decoder confirms at F1 0.635 on test. Any next inhibition
+experiment therefore needs structured, assembly-specific competition rather than
+global gain control.
+
+A learned output-pixel co-occurrence recurrence is also negative: nonzero gains
+slightly improve recall/class recovery but lower validation F1 (0.647 at gain 0,
+0.644 at 0.01–0.02, 0.563 at 0.1). The unchanged arm confirms at test F1 0.635.
+The remaining plausible competition experiment is therefore a separate learned
+hidden assembly or inhibitory population, not another pixel-level feedback term.
+
+Experiment 018 implements that separate hidden-assembly test. Winner-only local
+input and paired clean-output prototype updates select 64 competitive assemblies
+and threshold 0.4 on validation; the frozen setting confirms on the held-out
+MNIST-14 test at F1 0.830 and class recovery 0.780. It clears the predeclared
+decoder gate and beats the fixed lookup/prototype F1 baselines, but remains a
+paired denoising result rather than unsupervised memory. The next scale test must
+change one axis at a time (all ten digits or higher resolution) while retaining
+held-out cues and the same baselines. Recorded in
+[docs/experiments/018_mnist14_competitive_assemblies.md](docs/experiments/018_mnist14_competitive_assemblies.md).
+
+Experiment 019 scales the same competitive prototype mechanism to all ten
+MNIST-14 digits with held-out images and otherwise unchanged cues. It preserves
+pixel F1 (0.807, above the 0.780 scale gate) but class recovery falls to 0.457,
+well below the predeclared 0.75 requirement. More assemblies do not repair that
+gap. The next mechanism should target cue-selectivity (such as sparse multiple
+winners with local inhibitory normalization) and must retain the fixed
+train-only lookup/prototype comparisons. Recorded in
+[docs/experiments/019_mnist14_all_digits_assemblies.md](docs/experiments/019_mnist14_all_digits_assemblies.md).
+
+Experiment 020 tests the targeted common-pixel correction: an information score
+weights active cue pixels by their assembly enrichment relative to global input
+frequency. It is decisively negative on validation (best F1 0.699 and class
+recovery 0.103), so it does not consume the held-out test split. The next
+selectivity test should retain raw overlap but allow a sparse, locally normalized
+set of winners rather than a single winner. Recorded in
+[docs/experiments/020_information_weighted_assemblies.md](docs/experiments/020_information_weighted_assemblies.md).
+
+Experiment 021 keeps raw overlap but recalls a sparse locally normalized set of
+top assemblies. It improves validation pixel F1 to 0.834, but class recovery
+does not improve (best 0.456 versus 0.457 for the single-winner reference), so
+it does not consume the held-out test split. The next selectivity intervention
+should train a genuinely more balanced competitive code, for example through
+homeostatic assembly-use adaptation, while reporting assembly use and digit
+confusions. Recorded in
+[docs/experiments/021_mnist14_multiwinner_assemblies.md](docs/experiments/021_mnist14_multiwinner_assemblies.md).
+
+Experiment 022 tests the more balanced competitive code directly: a local
+assembly-use trace penalizes frequent winners. It increases effective recent use
+from 208.5 to as much as 252.8 of 256 assemblies, but lowers class recovery
+(best nonzero-gain result 0.442 versus 0.457) and eventually F1. This identifies
+the representation before competition, rather than use imbalance, as the more
+plausible limitation. The next test should evaluate a local learned feature or
+receptive-field population separately from the paired decoder. Recorded in
+[docs/experiments/022_homeostatic_assembly_use.md](docs/experiments/022_homeostatic_assembly_use.md).
+
+Experiment 023 tests that representation hypothesis with a learned local 3×3
+patch code feeding the same paired decoder. It is negative: the best validation
+F1 is 0.792 and the best class recovery 0.325, both below raw pixels, so it does
+not use the held-out test split. The hard one-code-per-patch quantization loses
+too much local detail. Further representation work must preserve richer local
+evidence or the prototype should stop architecture search and report raw-pixel
+competitive assemblies as its best validated result. Recorded in
+[docs/experiments/023_receptive_field_assemblies.md](docs/experiments/023_receptive_field_assemblies.md).

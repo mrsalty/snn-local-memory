@@ -1,0 +1,2 @@
+{"data": "mnist", "width": 128, "pool": 7, "kind": "max", "val": 0.9913333333333333, "s": 110}
+{"data": "mnist", "width": 256, "pool": 4, "kind": "max", "val": 0.9903333333333333, "s": 166}

@@ -1,0 +1,10 @@
+{"variant": "bp", "epoch": 1, "val": 0.9121666666666667, "sec": 76}
+{"variant": "bp", "epoch": 2, "val": 0.9151666666666667, "sec": 165}
+{"variant": "bp", "epoch": 3, "val": 0.9166666666666666, "sec": 251}
+{"variant": "bp", "epoch": 4, "val": 0.9156666666666666, "sec": 329}
+{"variant": "bp", "epoch": 5, "val": 0.919, "sec": 421}
+{"variant": "dfa", "epoch": 1, "val": 0.8995, "sec": 88}
+{"variant": "dfa", "epoch": 2, "val": 0.9061666666666667, "sec": 177}
+{"variant": "dfa", "epoch": 3, "val": 0.9066666666666666, "sec": 259}
+{"variant": "dfa", "epoch": 4, "val": 0.9075, "sec": 349}
+{"variant": "dfa", "epoch": 5, "val": 0.9075, "sec": 438}

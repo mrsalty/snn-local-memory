@@ -1,0 +1,5 @@
+{"K": 128, "mode": "analog", "data": "fashion-mnist", "pool": 7, "dim": 2048, "enc_s": 15, "delta": 0.906333327293396, "read_s": 4}
+{"K": 128, "mode": "bern", "T": 8, "data": "fashion-mnist", "pool": 7, "dim": 2048, "enc_s": 119, "delta": 0.9016666412353516, "read_s": 15}
+{"K": 128, "mode": "sd", "T": 8, "data": "fashion-mnist", "pool": 7, "dim": 2048, "enc_s": 99, "delta": 0.9113333225250244, "read_s": 11}
+{"K": 128, "mode": "sd", "T": 4, "data": "fashion-mnist", "pool": 7, "dim": 2048, "enc_s": 43, "delta": 0.9111666679382324, "read_s": 12}
+{"K": 128, "mode": "bern", "T": 32, "data": "fashion-mnist", "pool": 7, "dim": 2048, "enc_s": 431, "delta": 0.9048333168029785, "read_s": 14}

@@ -1,0 +1,1 @@
+{"data": "fashion-mnist", "width": 128, "pool": 2, "kind": "cnn2", "val": 0.9326666666666666, "s": 223}

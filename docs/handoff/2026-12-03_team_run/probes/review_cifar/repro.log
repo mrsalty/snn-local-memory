@@ -1,0 +1,4 @@
+{"tag": "sampled_D1_s0 (exp val 57.68 test 57.18)", "val": 57.68, "test": 57.18, "feat_spikes": 9045.43528888889, "s": 96.11838006973267}
+{"tag": "instar_D1_s0 (exp val 58.44 test 57.98)", "val": 58.34, "test": 57.97, "feat_spikes": 9077.078155555555, "s": 125.88245463371277}
+kp train s 248.56665015220642 [{'arm': 'kp', 'steps': 704, 'train_seconds': 248.50873589515686, 'head_train_acc_last_epoch': 0.6329777777777778, 'feedback_head_cosine': 0.9226821660995483, 'filter_cosine_to_init_mean': 0.7078298926353455, 'layer': 1}]
+{"tag": "kp_D1_s0 (exp val 62.84 test 62.48)", "val": 62.84, "test": 62.48, "feat_spikes": 8971.486066666666, "s": 128.53055095672607}

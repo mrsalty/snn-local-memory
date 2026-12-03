@@ -1,0 +1,4 @@
+{"data": "fashion-mnist", "width": 128, "pool": 7, "kind": "max", "val": 0.926, "s": 66}
+{"data": "fashion-mnist", "width": 128, "pool": 4, "kind": "max", "val": 0.9293333333333333, "s": 70}
+{"data": "fashion-mnist", "width": 256, "pool": 4, "kind": "max", "val": 0.9313333333333333, "s": 127}
+{"data": "fashion-mnist", "width": 256, "pool": 4, "kind": "avg", "val": 0.9298333333333333, "s": 96}

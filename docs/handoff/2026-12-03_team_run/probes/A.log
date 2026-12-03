@@ -1,0 +1,23 @@
+{"variant": "sampled", "epoch": 1, "val": 0.9021666666666667, "sec": 51}
+{"variant": "sampled", "epoch": 2, "val": 0.9028333333333334, "sec": 105}
+{"variant": "sampled", "epoch": 3, "val": 0.9041666666666667, "sec": 163}
+{"variant": "sampled", "epoch": 4, "val": 0.9063333333333333, "sec": 217}
+{"variant": "sampled", "epoch": 5, "val": 0.9068333333333334, "sec": 272}
+{"instar_stats": {"nonempty_patches_used": 521170, "never_won": 0, "max_win_share": 0.02129439450800419}}
+{"variant": "instar", "epoch": 1, "val": 0.9078333333333334, "sec": 56}
+{"variant": "instar", "epoch": 2, "val": 0.9106666666666666, "sec": 111}
+{"variant": "instar", "epoch": 3, "val": 0.9101666666666667, "sec": 165}
+{"variant": "instar", "epoch": 4, "val": 0.912, "sec": 221}
+{"variant": "instar", "epoch": 5, "val": 0.9113333333333333, "sec": 274}
+{"dict_sec": 37}
+{"variant": "softhebb_0.1", "epoch": 1, "val": 0.9051666666666667, "sec": 57}
+{"variant": "softhebb_0.1", "epoch": 2, "val": 0.9031666666666667, "sec": 112}
+{"variant": "softhebb_0.1", "epoch": 3, "val": 0.9045, "sec": 169}
+{"variant": "softhebb_0.1", "epoch": 4, "val": 0.9068333333333334, "sec": 223}
+{"variant": "softhebb_0.1", "epoch": 5, "val": 0.9063333333333333, "sec": 269}
+{"dict_sec": 29}
+{"variant": "softhebb_0.02", "epoch": 1, "val": 0.9055, "sec": 45}
+{"variant": "softhebb_0.02", "epoch": 2, "val": 0.9036666666666666, "sec": 90}
+{"variant": "softhebb_0.02", "epoch": 3, "val": 0.9046666666666666, "sec": 124}
+{"variant": "softhebb_0.02", "epoch": 4, "val": 0.9068333333333334, "sec": 158}
+{"variant": "softhebb_0.02", "epoch": 5, "val": 0.9053333333333333, "sec": 194}

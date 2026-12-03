@@ -1,0 +1,6 @@
+{"K": 256, "mode": "sd", "T": 4, "k": 8, "zca": 0.1, "dseed": 1, "data": "fashion-mnist", "pool": 4, "dim": 12544, "enc_s": 131, "delta": 0.9265000224113464, "read_s": 13}
+{"K": 256, "mode": "sd", "T": 4, "k": 8, "zca": 0.1, "dseed": 1, "data": "fashion-mnist", "pool": 7, "dim": 4096, "enc_s": 131, "delta": 0.9228333234786987, "read_s": 18}
+{"K": 256, "mode": "bern", "T": 8, "k": 8, "zca": 0.1, "dseed": 1, "data": "fashion-mnist", "pool": 4, "dim": 12544, "enc_s": 318, "delta": 0.9169999957084656, "read_s": 13}
+{"K": 256, "mode": "bern", "T": 8, "k": 8, "zca": 0.1, "dseed": 1, "data": "fashion-mnist", "pool": 7, "dim": 4096, "enc_s": 318, "delta": 0.9085000157356262, "read_s": 18}
+{"K": 256, "mode": "analog", "k": 8, "zca": 0.1, "dseed": 1, "data": "fashion-mnist", "pool": 4, "dim": 12544, "enc_s": 55, "delta": 0.9253333210945129, "read_s": 13}
+{"K": 256, "mode": "analog", "k": 8, "zca": 0.1, "dseed": 1, "data": "fashion-mnist", "pool": 7, "dim": 4096, "enc_s": 55, "delta": 0.9183333516120911, "read_s": 17}

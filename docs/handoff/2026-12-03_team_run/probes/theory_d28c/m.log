@@ -1,0 +1,4 @@
+{"K": 128, "mode": "analog", "data": "mnist", "pool": 7, "dim": 2048, "enc_s": 16, "delta": 0.9904999732971191, "read_s": 2}
+{"K": 128, "mode": "bern", "T": 8, "data": "mnist", "pool": 7, "dim": 2048, "enc_s": 104, "delta": 0.987333357334137, "read_s": 2}
+{"K": 128, "mode": "sd", "T": 4, "data": "mnist", "pool": 7, "dim": 2048, "enc_s": 35, "delta": 0.9884999990463257, "read_s": 2}
+{"K": 128, "mode": "analog", "k": 8, "data": "mnist", "pool": 7, "dim": 2048, "enc_s": 10, "delta": 0.9898333549499512, "read_s": 2}

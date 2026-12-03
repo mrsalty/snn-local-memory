@@ -1,0 +1,2 @@
+{"K": 128, "mode": "analog", "data": "fashion-mnist", "pool": 7, "dim": 2048, "enc_s": 15, "delta": 0.906333327293396, "adam": 0.9011666774749756, "read_s": 23}
+{"K": 128, "mode": "analog", "data": "fashion-mnist", "pool": 4, "dim": 6272, "enc_s": 15, "delta": 0.9210000038146973, "adam": 0.9016666412353516, "read_s": 83}
