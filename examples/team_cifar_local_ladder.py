@@ -56,7 +56,7 @@ def main():
     p.add_argument("--out", required=True)
     a = p.parse_args()
     torch.set_num_threads(3)
-    dev = "mps" if torch.backends.mps.is_available() else "cpu"
+    dev = "cuda" if torch.cuda.is_available() else ("mps" if torch.backends.mps.is_available() else "cpu")
     cfg = LocalConfig(mode=a.mode, eta=a.eta, exact_lr=a.exact_lr, epochs=a.epochs, device=dev)
     tr, ty, va, vy, te = load(a.data, a.test)
     if a.train_limit:

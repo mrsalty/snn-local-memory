@@ -1,0 +1,169 @@
+12-04 10:29:57 queue start pid 98878
+12-04 10:29:58 screen_kp_std_eta0.03_ep2 start {'cmd': 'run', 'arm': 'kp_std', 'depth': 2, 'seed': 0, 'mode': 'analog', 'eta': 0.03, 'epochs': 2, 'test': False, 'shared_depths': '1,2', 'probe_depths': '2', 'ckpt': '', 'tag': 'screen_kp_std_eta0.03_ep2'}
+12-04 10:31:25 screen_kp_std_eta0.03_ep2 layer 1 done: {"arm": "kp_std", "steps": 704, "train_seconds": 84.72489786148071, "head_train_acc_last_epoch": 0.5523111111111111, "feedback_head_cosine": 0.9061410427093506, "filter_cosine_to_init_mean": 0.7666794061660767, "layer": 1}
+12-04 10:32:51 screen_kp_std_eta0.03_ep2 layer 2 done: {"arm": "kp_std", "steps": 704, "train_seconds": 80.89914107322693, "head_train_acc_last_epoch": 0.5309333333333334, "feedback_head_cosine": 0.9143170118331909, "filter_cosine_to_init_mean": 0.6992475986480713, "layer": 2}
+12-04 10:33:28 screen_kp_std_eta0.03_ep2 {"depth": 1, "shared": {"val": 55.08}}
+12-04 10:36:18 screen_kp_std_eta0.03_ep2 {"depth": 2, "shared": {"val": 55.0}, "logreg": {"val": 68.06, "train": 75.82444444444444, "lam": 0.01}}
+12-04 10:36:18 screen_kp_std_eta0.03_ep2 done
+12-04 10:36:19 screen_kp_std_eta0.1_ep2 start {'cmd': 'run', 'arm': 'kp_std', 'depth': 2, 'seed': 0, 'mode': 'analog', 'eta': 0.1, 'epochs': 2, 'test': False, 'shared_depths': '1,2', 'probe_depths': '2', 'ckpt': '', 'tag': 'screen_kp_std_eta0.1_ep2'}
+12-04 10:37:46 screen_kp_std_eta0.1_ep2 layer 1 done: {"arm": "kp_std", "steps": 704, "train_seconds": 84.3669159412384, "head_train_acc_last_epoch": 0.5392888888888889, "feedback_head_cosine": 0.8898143172264099, "filter_cosine_to_init_mean": 0.48888540267944336, "layer": 1}
+12-04 10:39:12 screen_kp_std_eta0.1_ep2 layer 2 done: {"arm": "kp_std", "steps": 704, "train_seconds": 80.73439002037048, "head_train_acc_last_epoch": 0.5542888888888889, "feedback_head_cosine": 0.9025492668151855, "filter_cosine_to_init_mean": 0.47101202607154846, "layer": 2}
+12-04 10:39:50 screen_kp_std_eta0.1_ep2 {"depth": 1, "shared": {"val": 56.14}}
+12-04 10:42:36 screen_kp_std_eta0.1_ep2 {"depth": 2, "shared": {"val": 57.2}, "logreg": {"val": 68.56, "train": 76.39111111111112, "lam": 0.01}}
+12-04 10:42:36 screen_kp_std_eta0.1_ep2 done
+12-04 10:42:37 screen_kp_std_eta0.3_ep2 start {'cmd': 'run', 'arm': 'kp_std', 'depth': 2, 'seed': 0, 'mode': 'analog', 'eta': 0.3, 'epochs': 2, 'test': False, 'shared_depths': '1,2', 'probe_depths': '2', 'ckpt': '', 'tag': 'screen_kp_std_eta0.3_ep2'}
+12-04 10:44:04 screen_kp_std_eta0.3_ep2 layer 1 done: {"arm": "kp_std", "steps": 704, "train_seconds": 84.7139310836792, "head_train_acc_last_epoch": 0.41906666666666664, "feedback_head_cosine": 0.8712944984436035, "filter_cosine_to_init_mean": 0.24134227633476257, "layer": 1}
+12-04 10:45:30 screen_kp_std_eta0.3_ep2 layer 2 done: {"arm": "kp_std", "steps": 704, "train_seconds": 80.60671305656433, "head_train_acc_last_epoch": 0.4796888888888889, "feedback_head_cosine": 0.8893299698829651, "filter_cosine_to_init_mean": 0.3699609935283661, "layer": 2}
+12-04 10:46:08 screen_kp_std_eta0.3_ep2 {"depth": 1, "shared": {"val": 54.58}}
+12-04 10:48:58 screen_kp_std_eta0.3_ep2 {"depth": 2, "shared": {"val": 55.2}, "logreg": {"val": 67.66, "train": 83.91777777777777, "lam": 0.001}}
+12-04 10:48:58 screen_kp_std_eta0.3_ep2 done
+12-04 10:49:00 screen_kp_std_eta0.03_ep5 start {'cmd': 'run', 'arm': 'kp_std', 'depth': 2, 'seed': 0, 'mode': 'analog', 'eta': 0.03, 'epochs': 5, 'test': False, 'shared_depths': '1,2', 'probe_depths': '2', 'ckpt': '', 'tag': 'screen_kp_std_eta0.03_ep5'}
+12-04 10:52:32 screen_kp_std_eta0.03_ep5 layer 1 done: {"arm": "kp_std", "steps": 1760, "train_seconds": 210.29202032089233, "head_train_acc_last_epoch": 0.5872, "feedback_head_cosine": 0.9984264373779297, "filter_cosine_to_init_mean": 0.5238233804702759, "layer": 1}
+12-04 10:56:00 screen_kp_std_eta0.03_ep5 layer 2 done: {"arm": "kp_std", "steps": 1760, "train_seconds": 201.78338408470154, "head_train_acc_last_epoch": 0.6008, "feedback_head_cosine": 0.9983673095703125, "filter_cosine_to_init_mean": 0.5107249021530151, "layer": 2}
+12-04 10:56:37 screen_kp_std_eta0.03_ep5 {"depth": 1, "shared": {"val": 56.12}}
+12-04 10:59:26 screen_kp_std_eta0.03_ep5 {"depth": 2, "shared": {"val": 57.88}, "logreg": {"val": 69.38, "train": 78.55777777777777, "lam": 0.01}}
+12-04 10:59:26 screen_kp_std_eta0.03_ep5 done
+12-04 10:59:28 screen_kp_std_eta0.1_ep5 start {'cmd': 'run', 'arm': 'kp_std', 'depth': 2, 'seed': 0, 'mode': 'analog', 'eta': 0.1, 'epochs': 5, 'test': False, 'shared_depths': '1,2', 'probe_depths': '2', 'ckpt': '', 'tag': 'screen_kp_std_eta0.1_ep5'}
+12-04 11:02:46 screen_kp_std_eta0.1_ep5 layer 1 done: {"arm": "kp_std", "steps": 1760, "train_seconds": 196.0771291255951, "head_train_acc_last_epoch": 0.576, "feedback_head_cosine": 0.9981882572174072, "filter_cosine_to_init_mean": 0.33515501022338867, "layer": 1}
+12-04 11:05:38 screen_kp_std_eta0.1_ep5 layer 2 done: {"arm": "kp_std", "steps": 1760, "train_seconds": 167.2300581932068, "head_train_acc_last_epoch": 0.5971555555555556, "feedback_head_cosine": 0.9981808066368103, "filter_cosine_to_init_mean": 0.36315739154815674, "layer": 2}
+12-04 11:06:10 screen_kp_std_eta0.1_ep5 {"depth": 1, "shared": {"val": 56.62}}
+12-04 11:09:00 screen_kp_std_eta0.1_ep5 {"depth": 2, "shared": {"val": 58.86}, "logreg": {"val": 69.52, "train": 77.87333333333333, "lam": 0.01}}
+12-04 11:09:00 screen_kp_std_eta0.1_ep5 done
+12-04 11:09:01 screen_kp_std_eta0.3_ep5 start {'cmd': 'run', 'arm': 'kp_std', 'depth': 2, 'seed': 0, 'mode': 'analog', 'eta': 0.3, 'epochs': 5, 'test': False, 'shared_depths': '1,2', 'probe_depths': '2', 'ckpt': '', 'tag': 'screen_kp_std_eta0.3_ep5'}
+12-04 11:12:23 screen_kp_std_eta0.3_ep5 layer 1 done: {"arm": "kp_std", "steps": 1760, "train_seconds": 199.1553990840912, "head_train_acc_last_epoch": 0.5223777777777778, "feedback_head_cosine": 0.9977989196777344, "filter_cosine_to_init_mean": 0.1921914517879486, "layer": 1}
+12-04 11:15:45 screen_kp_std_eta0.3_ep5 layer 2 done: {"arm": "kp_std", "steps": 1760, "train_seconds": 196.93953919410706, "head_train_acc_last_epoch": 0.5432222222222223, "feedback_head_cosine": 0.9979928731918335, "filter_cosine_to_init_mean": 0.3217225968837738, "layer": 2}
+12-04 11:16:21 screen_kp_std_eta0.3_ep5 {"depth": 1, "shared": {"val": 55.22}}
+12-04 11:19:02 screen_kp_std_eta0.3_ep5 {"depth": 2, "shared": {"val": 56.84}, "logreg": {"val": 67.3, "train": 73.33333333333333, "lam": 0.01}}
+12-04 11:19:02 screen_kp_std_eta0.3_ep5 done
+12-04 11:19:03 FROZEN eta=0.03 epochs=5
+12-04 11:19:03 c_kp_std_if_s0 start {'cmd': 'run', 'arm': 'kp_std', 'depth': 4, 'seed': 0, 'mode': 'if', 'eta': 0.03, 'epochs': 5, 'test': True, 'shared_depths': '1,2,3,4', 'probe_depths': '2,4', 'ckpt': '', 'tag': 'c_kp_std_if_s0'}
+12-04 11:26:00 c_kp_std_if_s0 layer 1 done: {"arm": "kp_std", "steps": 1760, "train_seconds": 414.2933828830719, "head_train_acc_last_epoch": 0.5980222222222222, "feedback_head_cosine": 0.9984562993049622, "filter_cosine_to_init_mean": 0.4794631004333496, "layer": 1}
+12-04 11:33:43 c_kp_std_if_s0 layer 2 done: {"arm": "kp_std", "steps": 1760, "train_seconds": 447.57257318496704, "head_train_acc_last_epoch": 0.6210444444444444, "feedback_head_cosine": 0.9982703924179077, "filter_cosine_to_init_mean": 0.512628436088562, "layer": 2}
+12-04 11:40:20 c_kp_std_if_s0 layer 3 done: {"arm": "kp_std", "steps": 1760, "train_seconds": 382.96950697898865, "head_train_acc_last_epoch": 0.6482888888888889, "feedback_head_cosine": 0.9981371760368347, "filter_cosine_to_init_mean": 0.35230493545532227, "layer": 3}
+12-04 11:46:06 c_kp_std_if_s0 layer 4 done: {"arm": "kp_std", "steps": 1760, "train_seconds": 331.1772792339325, "head_train_acc_last_epoch": 0.6554222222222222, "feedback_head_cosine": 0.9998514652252197, "filter_cosine_to_init_mean": 0.3874659836292267, "layer": 4}
+12-04 11:47:45 c_kp_std_if_s0 {"depth": 1, "shared": {"val": 57.3, "test": 57.01}}
+12-04 11:50:26 c_kp_std_if_s0 {"depth": 2, "shared": {"val": 59.38, "test": 59.4}, "logreg": {"val": 68.68, "test": 68.99, "train": 83.76222222222222, "lam": 0.01}}
+12-04 11:50:50 c_kp_std_if_s0 {"depth": 3, "shared": {"val": 62.36, "test": 61.91}}
+12-04 11:55:16 c_kp_std_if_s0 {"depth": 4, "shared": {"val": 63.08, "test": 63.03}, "logreg": {"val": 71.84, "test": 71.58, "train": 92.44666666666667, "lam": 0.01}}
+12-04 11:55:16 c_kp_std_if_s0 done
+12-04 11:55:18 c_dfa_std_if_s0 start {'cmd': 'run', 'arm': 'dfa_std', 'depth': 4, 'seed': 0, 'mode': 'if', 'eta': 0.03, 'epochs': 5, 'test': True, 'shared_depths': '1,2,3,4', 'probe_depths': '2,4', 'ckpt': '', 'tag': 'c_dfa_std_if_s0'}
+12-04 12:02:13 c_dfa_std_if_s0 layer 1 done: {"arm": "dfa_std", "steps": 1760, "train_seconds": 413.05478978157043, "head_train_acc_last_epoch": 0.5604666666666667, "feedback_head_cosine": 0.17687562108039856, "filter_cosine_to_init_mean": 0.2707788050174713, "layer": 1}
+12-04 12:09:56 c_dfa_std_if_s0 layer 2 done: {"arm": "dfa_std", "steps": 1760, "train_seconds": 448.29618310928345, "head_train_acc_last_epoch": 0.5815333333333333, "feedback_head_cosine": 0.242268368601799, "filter_cosine_to_init_mean": 0.32749634981155396, "layer": 2}
+12-04 12:16:58 c_dfa_std_if_s0 layer 3 done: {"arm": "dfa_std", "steps": 1760, "train_seconds": 404.9907751083374, "head_train_acc_last_epoch": 0.6011333333333333, "feedback_head_cosine": 0.33000510931015015, "filter_cosine_to_init_mean": 0.3461512327194214, "layer": 3}
+12-04 12:23:26 c_dfa_std_if_s0 layer 4 done: {"arm": "dfa_std", "steps": 1760, "train_seconds": 370.1817138195038, "head_train_acc_last_epoch": 0.6022444444444445, "feedback_head_cosine": 0.5437923073768616, "filter_cosine_to_init_mean": 0.2905662953853607, "layer": 4}
+12-04 12:25:17 c_dfa_std_if_s0 {"depth": 1, "shared": {"val": 53.0, "test": 52.5}}
+12-04 12:28:08 c_dfa_std_if_s0 {"depth": 2, "shared": {"val": 54.8, "test": 54.39}, "logreg": {"val": 66.6, "test": 65.85, "train": 80.09333333333333, "lam": 0.01}}
+12-04 12:28:34 c_dfa_std_if_s0 {"depth": 3, "shared": {"val": 56.54, "test": 56.52}}
+12-04 12:33:04 c_dfa_std_if_s0 {"depth": 4, "shared": {"val": 57.08, "test": 57.4}, "logreg": {"val": 67.6, "test": 66.66, "train": 90.20222222222222, "lam": 0.01}}
+12-04 12:33:04 c_dfa_std_if_s0 done
+12-04 12:33:06 c_sampled_std_if_s0 start {'cmd': 'run', 'arm': 'sampled_std', 'depth': 4, 'seed': 0, 'mode': 'if', 'eta': 0.03, 'epochs': 5, 'test': True, 'shared_depths': '1,2,3,4', 'probe_depths': '2,4', 'ckpt': '', 'tag': 'c_sampled_std_if_s0'}
+12-04 12:33:08 c_sampled_std_if_s0 layer 1 done: {"arm": "sampled_std", "train_seconds": 0.0, "layer": 1}
+12-04 12:33:21 c_sampled_std_if_s0 layer 2 done: {"arm": "sampled_std", "train_seconds": 0.0, "layer": 2}
+12-04 12:33:36 c_sampled_std_if_s0 layer 3 done: {"arm": "sampled_std", "train_seconds": 0.0, "layer": 3}
+12-04 12:33:52 c_sampled_std_if_s0 layer 4 done: {"arm": "sampled_std", "train_seconds": 0.0, "layer": 4}
+12-04 12:35:36 c_sampled_std_if_s0 {"depth": 1, "shared": {"val": 43.02, "test": 43.44}}
+12-04 12:38:23 c_sampled_std_if_s0 {"depth": 2, "shared": {"val": 41.12, "test": 41.74}, "logreg": {"val": 61.0, "test": 60.97, "train": 72.14444444444445, "lam": 0.01}}
+12-04 12:38:48 c_sampled_std_if_s0 {"depth": 3, "shared": {"val": 39.84, "test": 39.44}}
+12-04 12:43:33 c_sampled_std_if_s0 {"depth": 4, "shared": {"val": 39.42, "test": 39.01}, "logreg": {"val": 60.72, "test": 60.94, "train": 77.03777777777778, "lam": 0.01}}
+12-04 12:43:33 c_sampled_std_if_s0 done
+12-04 12:43:35 c_kp_std_analog_s0 start {'cmd': 'run', 'arm': 'kp_std', 'depth': 4, 'seed': 0, 'mode': 'analog', 'eta': 0.03, 'epochs': 5, 'test': True, 'shared_depths': '1,2,3,4', 'probe_depths': '2,4', 'ckpt': '', 'tag': 'c_kp_std_analog_s0'}
+12-04 12:47:02 c_kp_std_analog_s0 layer 1 done: {"arm": "kp_std", "steps": 1760, "train_seconds": 205.0348720550537, "head_train_acc_last_epoch": 0.5872, "feedback_head_cosine": 0.9984264373779297, "filter_cosine_to_init_mean": 0.5238233804702759, "layer": 1}
+12-04 12:50:26 c_kp_std_analog_s0 layer 2 done: {"arm": "kp_std", "steps": 1760, "train_seconds": 198.0938789844513, "head_train_acc_last_epoch": 0.6008, "feedback_head_cosine": 0.9983673095703125, "filter_cosine_to_init_mean": 0.5107249021530151, "layer": 2}
+12-04 12:53:00 c_kp_std_analog_s0 layer 3 done: {"arm": "kp_std", "steps": 1760, "train_seconds": 148.26825189590454, "head_train_acc_last_epoch": 0.6265555555555555, "feedback_head_cosine": 0.9983238577842712, "filter_cosine_to_init_mean": 0.4978482127189636, "layer": 3}
+12-04 12:55:22 c_kp_std_analog_s0 layer 4 done: {"arm": "kp_std", "steps": 1760, "train_seconds": 135.09612107276917, "head_train_acc_last_epoch": 0.6178444444444444, "feedback_head_cosine": 0.9998781085014343, "filter_cosine_to_init_mean": 0.49789518117904663, "layer": 4}
+12-04 12:56:08 c_kp_std_analog_s0 {"depth": 1, "shared": {"val": 56.12, "test": 56.14}}
+12-04 12:59:00 c_kp_std_analog_s0 {"depth": 2, "shared": {"val": 57.88, "test": 58.22}, "logreg": {"val": 69.38, "test": 68.84, "train": 78.55777777777777, "lam": 0.01}}
+12-04 12:59:33 c_kp_std_analog_s0 {"depth": 3, "shared": {"val": 60.76, "test": 60.55}}
+12-04 13:04:18 c_kp_std_analog_s0 {"depth": 4, "shared": {"val": 61.26, "test": 61.22}, "logreg": {"val": 71.8, "test": 71.98, "train": 85.56444444444445, "lam": 0.01}}
+12-04 13:04:18 c_kp_std_analog_s0 done
+12-04 13:04:19 c_dfa_std_analog_s0 start {'cmd': 'run', 'arm': 'dfa_std', 'depth': 4, 'seed': 0, 'mode': 'analog', 'eta': 0.03, 'epochs': 5, 'test': True, 'shared_depths': '1,2,3,4', 'probe_depths': '2,4', 'ckpt': '', 'tag': 'c_dfa_std_analog_s0'}
+12-04 13:07:46 c_dfa_std_analog_s0 layer 1 done: {"arm": "dfa_std", "steps": 1760, "train_seconds": 204.5890908241272, "head_train_acc_last_epoch": 0.5582666666666667, "feedback_head_cosine": 0.17272157967090607, "filter_cosine_to_init_mean": 0.2906078100204468, "layer": 1}
+12-04 13:11:09 c_dfa_std_analog_s0 layer 2 done: {"arm": "dfa_std", "steps": 1760, "train_seconds": 197.417062997818, "head_train_acc_last_epoch": 0.5732888888888888, "feedback_head_cosine": 0.21307648718357086, "filter_cosine_to_init_mean": 0.3442803919315338, "layer": 2}
+12-04 13:13:41 c_dfa_std_analog_s0 layer 3 done: {"arm": "dfa_std", "steps": 1760, "train_seconds": 145.78412914276123, "head_train_acc_last_epoch": 0.5770444444444445, "feedback_head_cosine": 0.26489371061325073, "filter_cosine_to_init_mean": 0.42175692319869995, "layer": 3}
+12-04 13:15:51 c_dfa_std_analog_s0 layer 4 done: {"arm": "dfa_std", "steps": 1760, "train_seconds": 122.70566487312317, "head_train_acc_last_epoch": 0.5479777777777778, "feedback_head_cosine": 0.4094636142253876, "filter_cosine_to_init_mean": 0.43416738510131836, "layer": 4}
+12-04 13:16:34 c_dfa_std_analog_s0 {"depth": 1, "shared": {"val": 52.54, "test": 52.92}}
+12-04 13:19:15 c_dfa_std_analog_s0 {"depth": 2, "shared": {"val": 54.24, "test": 54.19}, "logreg": {"val": 67.24, "test": 66.73, "train": 76.42222222222222, "lam": 0.01}}
+12-04 13:19:42 c_dfa_std_analog_s0 {"depth": 3, "shared": {"val": 54.88, "test": 55.28}}
+12-04 13:24:17 c_dfa_std_analog_s0 {"depth": 4, "shared": {"val": 55.16, "test": 55.63}, "logreg": {"val": 68.6, "test": 67.86, "train": 82.11333333333333, "lam": 0.01}}
+12-04 13:24:17 c_dfa_std_analog_s0 done
+12-04 13:24:19 c_sampled_std_analog_s0 start {'cmd': 'run', 'arm': 'sampled_std', 'depth': 4, 'seed': 0, 'mode': 'analog', 'eta': 0.03, 'epochs': 5, 'test': True, 'shared_depths': '1,2,3,4', 'probe_depths': '2,4', 'ckpt': '', 'tag': 'c_sampled_std_analog_s0'}
+12-04 13:24:21 c_sampled_std_analog_s0 layer 1 done: {"arm": "sampled_std", "train_seconds": 0.0, "layer": 1}
+12-04 13:24:26 c_sampled_std_analog_s0 layer 2 done: {"arm": "sampled_std", "train_seconds": 0.0, "layer": 2}
+12-04 13:24:32 c_sampled_std_analog_s0 layer 3 done: {"arm": "sampled_std", "train_seconds": 0.0, "layer": 3}
+12-04 13:24:37 c_sampled_std_analog_s0 layer 4 done: {"arm": "sampled_std", "train_seconds": 0.0, "layer": 4}
+12-04 13:25:23 c_sampled_std_analog_s0 {"depth": 1, "shared": {"val": 45.92, "test": 45.98}}
+12-04 13:28:18 c_sampled_std_analog_s0 {"depth": 2, "shared": {"val": 44.16, "test": 44.02}, "logreg": {"val": 63.72, "test": 63.89, "train": 81.88444444444444, "lam": 0.001}}
+12-04 13:28:46 c_sampled_std_analog_s0 {"depth": 3, "shared": {"val": 43.26, "test": 42.57}}
+12-04 13:33:24 c_sampled_std_analog_s0 {"depth": 4, "shared": {"val": 43.12, "test": 42.59}, "logreg": {"val": 63.8, "test": 63.59, "train": 86.09333333333333, "lam": 0.001}}
+12-04 13:33:24 c_sampled_std_analog_s0 done
+12-04 13:33:26 r2_D2_s0 encoding outputs/std_ladder/r2_ckpt/net_r2_D2_s0_lr0.001_e20.pt
+12-04 13:34:40 r2_D2_s0 {"depth": 2, "shared": {"val": 70.14, "test": 70.17}, "logreg": {"val": 77.92, "test": 77.72, "train": 100.0, "lam": 0.001}}
+12-04 13:34:41 r2_D4_s0 encoding outputs/std_ladder/r2_ckpt/net_r2_D4_s0_lr0.001_e20.pt
+12-04 13:35:59 r2_D4_s0 {"depth": 4, "shared": {"val": 79.32, "test": 79.61}, "logreg": {"val": 83.62, "test": 82.71, "train": 100.0, "lam": 0.001}}
+12-04 13:36:00 oldkp_cos_if_s0 training old KP ladder
+12-04 13:52:03 oldkp_cos_if_s0 {"depth": 1, "shared": {"val": 62.84, "test": 62.48}}
+12-04 13:53:09 oldkp_cos_if_s0 {"depth": 2, "shared": {"val": 66.84, "test": 65.98}, "logreg": {"val": 70.54, "test": 69.83, "train": 97.77555555555556, "lam": 0.01}}
+12-04 13:53:36 oldkp_cos_if_s0 {"depth": 3, "shared": {"val": 69.26, "test": 69.23}}
+12-04 13:54:44 oldkp_cos_if_s0 {"depth": 4, "shared": {"val": 71.0, "test": 70.93}, "logreg": {"val": 73.14, "test": 72.58, "train": 99.9888888888889, "lam": 0.01}}
+12-04 13:54:46 c_kp_std_if_s1 start {'cmd': 'run', 'arm': 'kp_std', 'depth': 4, 'seed': 1, 'mode': 'if', 'eta': 0.03, 'epochs': 5, 'test': True, 'shared_depths': '1,2,3,4', 'probe_depths': '2,4', 'ckpt': '', 'tag': 'c_kp_std_if_s1'}
+12-04 14:01:50 c_kp_std_if_s1 layer 1 done: {"arm": "kp_std", "steps": 1760, "train_seconds": 421.32460474967957, "head_train_acc_last_epoch": 0.5988444444444444, "feedback_head_cosine": 0.9984303116798401, "filter_cosine_to_init_mean": 0.4772520065307617, "layer": 1}
+12-04 14:09:43 c_kp_std_if_s1 layer 2 done: {"arm": "kp_std", "steps": 1760, "train_seconds": 456.9397768974304, "head_train_acc_last_epoch": 0.6172666666666666, "feedback_head_cosine": 0.9982655048370361, "filter_cosine_to_init_mean": 0.5227707624435425, "layer": 2}
+12-04 14:16:25 c_kp_std_if_s1 layer 3 done: {"arm": "kp_std", "steps": 1760, "train_seconds": 386.0012249946594, "head_train_acc_last_epoch": 0.6502222222222223, "feedback_head_cosine": 0.9981475472450256, "filter_cosine_to_init_mean": 0.34378117322921753, "layer": 3}
+12-04 14:22:57 c_kp_std_if_s1 layer 4 done: {"arm": "kp_std", "steps": 1760, "train_seconds": 375.43797516822815, "head_train_acc_last_epoch": 0.6596888888888889, "feedback_head_cosine": 0.9998490810394287, "filter_cosine_to_init_mean": 0.3989647924900055, "layer": 4}
+12-04 14:24:49 c_kp_std_if_s1 {"depth": 1, "shared": {"val": 57.44, "test": 56.98}}
+12-04 14:27:37 c_kp_std_if_s1 {"depth": 2, "shared": {"val": 60.1, "test": 59.67}, "logreg": {"val": 69.14, "test": 69.23, "train": 83.69111111111111, "lam": 0.01}}
+12-04 14:28:05 c_kp_std_if_s1 {"depth": 3, "shared": {"val": 62.48, "test": 62.11}}
+12-04 14:32:39 c_kp_std_if_s1 {"depth": 4, "shared": {"val": 63.56, "test": 63.13}, "logreg": {"val": 72.02, "test": 71.69, "train": 92.52666666666667, "lam": 0.01}}
+12-04 14:32:39 c_kp_std_if_s1 done
+12-04 14:32:41 c_dfa_std_if_s1 start {'cmd': 'run', 'arm': 'dfa_std', 'depth': 4, 'seed': 1, 'mode': 'if', 'eta': 0.03, 'epochs': 5, 'test': True, 'shared_depths': '1,2,3,4', 'probe_depths': '2,4', 'ckpt': '', 'tag': 'c_dfa_std_if_s1'}
+12-04 14:39:42 c_dfa_std_if_s1 layer 1 done: {"arm": "dfa_std", "steps": 1760, "train_seconds": 419.2120749950409, "head_train_acc_last_epoch": 0.5576666666666666, "feedback_head_cosine": 0.16845619678497314, "filter_cosine_to_init_mean": 0.27899229526519775, "layer": 1}
+12-04 14:47:32 c_dfa_std_if_s1 layer 2 done: {"arm": "dfa_std", "steps": 1760, "train_seconds": 452.3655481338501, "head_train_acc_last_epoch": 0.5759555555555556, "feedback_head_cosine": 0.2272045910358429, "filter_cosine_to_init_mean": 0.4048435389995575, "layer": 2}
+12-04 14:54:50 c_dfa_std_if_s1 layer 3 done: {"arm": "dfa_std", "steps": 1760, "train_seconds": 419.70134711265564, "head_train_acc_last_epoch": 0.6030666666666666, "feedback_head_cosine": 0.32176074385643005, "filter_cosine_to_init_mean": 0.3442036807537079, "layer": 3}
+12-04 15:02:05 c_dfa_std_if_s1 layer 4 done: {"arm": "dfa_std", "steps": 1760, "train_seconds": 410.80465483665466, "head_train_acc_last_epoch": 0.6086, "feedback_head_cosine": 0.5518811941146851, "filter_cosine_to_init_mean": 0.3076820969581604, "layer": 4}
+12-04 15:04:13 c_dfa_std_if_s1 {"depth": 1, "shared": {"val": 52.78, "test": 52.48}}
+12-04 15:07:06 c_dfa_std_if_s1 {"depth": 2, "shared": {"val": 54.04, "test": 54.37}, "logreg": {"val": 65.88, "test": 65.67, "train": 78.85111111111111, "lam": 0.01}}
+12-04 15:07:33 c_dfa_std_if_s1 {"depth": 3, "shared": {"val": 56.28, "test": 56.69}}
+12-04 15:12:38 c_dfa_std_if_s1 {"depth": 4, "shared": {"val": 57.36, "test": 57.69}, "logreg": {"val": 67.48, "test": 66.3, "train": 89.29555555555555, "lam": 0.01}}
+12-04 15:12:38 c_dfa_std_if_s1 done
+12-04 15:12:40 c_sampled_std_if_s1 start {'cmd': 'run', 'arm': 'sampled_std', 'depth': 4, 'seed': 1, 'mode': 'if', 'eta': 0.03, 'epochs': 5, 'test': True, 'shared_depths': '1,2,3,4', 'probe_depths': '2,4', 'ckpt': '', 'tag': 'c_sampled_std_if_s1'}
+12-04 15:12:42 c_sampled_std_if_s1 layer 1 done: {"arm": "sampled_std", "train_seconds": 0.0, "layer": 1}
+12-04 15:12:56 c_sampled_std_if_s1 layer 2 done: {"arm": "sampled_std", "train_seconds": 0.0, "layer": 2}
+12-04 15:13:13 c_sampled_std_if_s1 layer 3 done: {"arm": "sampled_std", "train_seconds": 0.0, "layer": 3}
+12-04 15:13:31 c_sampled_std_if_s1 layer 4 done: {"arm": "sampled_std", "train_seconds": 0.0, "layer": 4}
+12-04 15:15:26 c_sampled_std_if_s1 {"depth": 1, "shared": {"val": 43.52, "test": 43.44}}
+12-04 15:18:18 c_sampled_std_if_s1 {"depth": 2, "shared": {"val": 41.54, "test": 42.21}, "logreg": {"val": 60.82, "test": 60.85, "train": 71.95111111111112, "lam": 0.01}}
+12-04 15:18:41 c_sampled_std_if_s1 {"depth": 3, "shared": {"val": 40.12, "test": 39.99}}
+12-04 15:23:33 c_sampled_std_if_s1 {"depth": 4, "shared": {"val": 40.04, "test": 39.48}, "logreg": {"val": 60.68, "test": 60.43, "train": 76.58444444444444, "lam": 0.01}}
+12-04 15:23:33 c_sampled_std_if_s1 done
+12-04 15:23:35 c_kp_std_if_s2 start {'cmd': 'run', 'arm': 'kp_std', 'depth': 4, 'seed': 2, 'mode': 'if', 'eta': 0.03, 'epochs': 5, 'test': True, 'shared_depths': '1,2,3,4', 'probe_depths': '2,4', 'ckpt': '', 'tag': 'c_kp_std_if_s2'}
+12-04 15:30:46 c_kp_std_if_s2 layer 1 done: {"arm": "kp_std", "steps": 1760, "train_seconds": 428.8585829734802, "head_train_acc_last_epoch": 0.6004444444444444, "feedback_head_cosine": 0.9984744787216187, "filter_cosine_to_init_mean": 0.4657648205757141, "layer": 1}
+12-04 15:38:21 c_kp_std_if_s2 layer 2 done: {"arm": "kp_std", "steps": 1760, "train_seconds": 439.3981101512909, "head_train_acc_last_epoch": 0.6196888888888888, "feedback_head_cosine": 0.9982575178146362, "filter_cosine_to_init_mean": 0.5173063278198242, "layer": 2}
+12-04 15:45:38 c_kp_std_if_s2 layer 3 done: {"arm": "kp_std", "steps": 1760, "train_seconds": 419.85519194602966, "head_train_acc_last_epoch": 0.6509555555555555, "feedback_head_cosine": 0.99814772605896, "filter_cosine_to_init_mean": 0.34334036707878113, "layer": 3}
+12-04 15:52:49 c_kp_std_if_s2 layer 4 done: {"arm": "kp_std", "steps": 1760, "train_seconds": 409.5029950141907, "head_train_acc_last_epoch": 0.6658888888888889, "feedback_head_cosine": 0.9998444318771362, "filter_cosine_to_init_mean": 0.35508811473846436, "layer": 4}
+12-04 15:54:46 c_kp_std_if_s2 {"depth": 1, "shared": {"val": 57.28, "test": 56.79}}
+12-04 15:57:39 c_kp_std_if_s2 {"depth": 2, "shared": {"val": 59.32, "test": 59.79}, "logreg": {"val": 69.7, "test": 69.2, "train": 83.66888888888889, "lam": 0.01}}
+12-04 15:58:06 c_kp_std_if_s2 {"depth": 3, "shared": {"val": 62.44, "test": 62.06}}
+12-04 16:02:35 c_kp_std_if_s2 {"depth": 4, "shared": {"val": 63.68, "test": 63.1}, "logreg": {"val": 71.82, "test": 71.94, "train": 92.87777777777778, "lam": 0.01}}
+12-04 16:02:35 c_kp_std_if_s2 done
+12-04 16:02:37 c_dfa_std_if_s2 start {'cmd': 'run', 'arm': 'dfa_std', 'depth': 4, 'seed': 2, 'mode': 'if', 'eta': 0.03, 'epochs': 5, 'test': True, 'shared_depths': '1,2,3,4', 'probe_depths': '2,4', 'ckpt': '', 'tag': 'c_dfa_std_if_s2'}
+12-04 16:09:49 c_dfa_std_if_s2 layer 1 done: {"arm": "dfa_std", "steps": 1760, "train_seconds": 429.0337247848511, "head_train_acc_last_epoch": 0.5682444444444444, "feedback_head_cosine": 0.17945097386837006, "filter_cosine_to_init_mean": 0.29274842143058777, "layer": 1}
+12-04 16:17:40 c_dfa_std_if_s2 layer 2 done: {"arm": "dfa_std", "steps": 1760, "train_seconds": 455.5708019733429, "head_train_acc_last_epoch": 0.5828666666666666, "feedback_head_cosine": 0.2320561558008194, "filter_cosine_to_init_mean": 0.3528938293457031, "layer": 2}
+12-04 16:24:30 c_dfa_std_if_s2 layer 3 done: {"arm": "dfa_std", "steps": 1760, "train_seconds": 392.98874402046204, "head_train_acc_last_epoch": 0.6070444444444445, "feedback_head_cosine": 0.32247352600097656, "filter_cosine_to_init_mean": 0.3452502489089966, "layer": 3}
+12-04 16:31:09 c_dfa_std_if_s2 layer 4 done: {"arm": "dfa_std", "steps": 1760, "train_seconds": 382.36608266830444, "head_train_acc_last_epoch": 0.6102888888888889, "feedback_head_cosine": 0.5489493012428284, "filter_cosine_to_init_mean": 0.2814911901950836, "layer": 4}
+12-04 16:33:00 c_dfa_std_if_s2 {"depth": 1, "shared": {"val": 53.18, "test": 52.84}}
+12-04 16:35:47 c_dfa_std_if_s2 {"depth": 2, "shared": {"val": 55.1, "test": 55.01}, "logreg": {"val": 66.9, "test": 65.91, "train": 80.10888888888888, "lam": 0.01}}
+12-04 16:36:15 c_dfa_std_if_s2 {"depth": 3, "shared": {"val": 56.66, "test": 57.25}}
+12-04 16:40:55 c_dfa_std_if_s2 {"depth": 4, "shared": {"val": 57.6, "test": 58.27}, "logreg": {"val": 68.12, "test": 67.06, "train": 90.29555555555555, "lam": 0.01}}
+12-04 16:40:55 c_dfa_std_if_s2 done
+12-04 16:40:57 c_sampled_std_if_s2 start {'cmd': 'run', 'arm': 'sampled_std', 'depth': 4, 'seed': 2, 'mode': 'if', 'eta': 0.03, 'epochs': 5, 'test': True, 'shared_depths': '1,2,3,4', 'probe_depths': '2,4', 'ckpt': '', 'tag': 'c_sampled_std_if_s2'}
+12-04 16:40:59 c_sampled_std_if_s2 layer 1 done: {"arm": "sampled_std", "train_seconds": 0.0, "layer": 1}
+12-04 16:41:11 c_sampled_std_if_s2 layer 2 done: {"arm": "sampled_std", "train_seconds": 0.0, "layer": 2}
+12-04 16:41:26 c_sampled_std_if_s2 layer 3 done: {"arm": "sampled_std", "train_seconds": 0.0, "layer": 3}
+12-04 16:41:43 c_sampled_std_if_s2 layer 4 done: {"arm": "sampled_std", "train_seconds": 0.0, "layer": 4}
+12-04 16:43:33 c_sampled_std_if_s2 {"depth": 1, "shared": {"val": 43.52, "test": 43.18}}
+12-04 16:46:28 c_sampled_std_if_s2 {"depth": 2, "shared": {"val": 41.58, "test": 41.73}, "logreg": {"val": 61.16, "test": 60.83, "train": 71.90444444444445, "lam": 0.01}}
+12-04 16:46:58 c_sampled_std_if_s2 {"depth": 3, "shared": {"val": 40.14, "test": 39.46}}
+12-04 16:51:54 c_sampled_std_if_s2 {"depth": 4, "shared": {"val": 39.74, "test": 39.01}, "logreg": {"val": 60.12, "test": 60.68, "train": 76.54888888888888, "lam": 0.01}}
+12-04 16:51:54 c_sampled_std_if_s2 done
+12-04 16:51:57 c_kp_std_analog_s1 start {'cmd': 'run', 'arm': 'kp_std', 'depth': 4, 'seed': 1, 'mode': 'analog', 'eta': 0.03, 'epochs': 5, 'test': True, 'shared_depths': '1,2,3,4', 'probe_depths': '2,4', 'ckpt': '', 'tag': 'c_kp_std_analog_s1'}
+12-04 16:52:13 BUDGET_STOP: queue stopped before analog seeds 1-2 (resumable: rerun scripts/run_std_queue.sh)

@@ -1,6 +1,6 @@
-# Handoff: local-learning SNN team run (2026-12-03)
+# Handoff: local-learning SNN team run
 
-This document is the single entry point for continuing the multi-agent investigation run on 2026-12-03. It records:
+This document is the single entry point for continuing the multi-agent investigation run. It records:
 - what was asked;
 - what was run, where every artifact lives, and what was found;
 - what is unfinished;
@@ -8,7 +8,7 @@ This document is the single entry point for continuing the multi-agent investiga
 
 Read it top to bottom before touching any code.
 
-All code, docs and results from the team run were merged into the main tree on 2026-12-03. The original git worktrees under `.claude/worktrees/` are local-only and gitignored; they may still hold a few finishing background runs (see §7).
+All code, docs and results from the team run were merged into the main tree. The original git worktrees under `.claude/worktrees/` are local-only and gitignored; they may still hold a few finishing background runs (see §7).
 
 ---
 
@@ -154,7 +154,7 @@ Each team was a scripted multi-agent workflow. Every experimenter worked in its 
   - the validation split is noisy.
 - **Literature context:** high SHD accuracy is solved by BPTT-trained SNNs. **Matching it with local/online learning is open.**
 
-### F6. Literature position (checked 2026-12-03)
+### F6. Literature position
 - Our method combines known ideas:
   - layer-local classifiers (Belilovsky 2019; Nøkland & Eidnes 2019);
   - local readouts per spiking layer (DECOLLE, Kaiser 2020);
@@ -291,3 +291,20 @@ Each team was a scripted multi-agent workflow. Every experimenter worked in its 
 - Local Tandem Learning, arXiv 2210.04532 (93% CIFAR-10 SNN with an ANN teacher; not backprop-free).
 - DECOLLE CIFAR-10 ResNet-18 61.96%, reported in arXiv 2510.04098.
 - Also in the repo: `docs/literature/local_learning_review_2026.md`, `docs/research_scaling_assessment_2026.md`.
+
+## Update: step 1 and step 2a completed
+
+- **Step 1 (controls and ceilings)** — `docs/experiments/team_cifar_local_ladder.md` (Controls section),
+  `docs/experiments/team_cifar_backprop_ceilings.md` (with the step-1 review). KP > DFA on 12/12 paired
+  cells (+1.2 to +2.9); shuffled labels ~40 %. R1' (same architecture, backprop) is not a credible
+  ceiling (underfits). The shared softmax-delta readout underfits by 8-13 pt, so a convergent
+  logistic probe is now the primary readout. Seeds 1-2 of the ceiling queue were still running when this was written.
+- **Step 2a (standard layer)** — `docs/experiments/team_cifar_standard_layer_local.md`. Local KP on a
+  conv + running-stat norm + IF/ReLU + max-pool layer, logistic probe, CIFAR-10 test, D4:
+  kp_std 71.74 ± 0.18 (n=3), dfa_std 66.67, sampled 60.68, old cosine KP 72.58, R2-long backprop
+  CNN 82.71. G1 FAIL, G2 PASS (+~5 pt over DFA), G3 FAIL (gap ~9 pt at D2, ~11 pt at D4, growing
+  with depth). Reviewer: ACCEPT. The layer is not the bottleneck; the greedy 5-epoch local
+  training regime is. Spiking (IF) costs nothing against analog.
+- **Next (step 2b):** joint epoch-matched local training on the standard layer
+  (kp_std_joint 20 ep vs kp_std_greedy 20 ep/layer vs dfa_std_joint), then local affine, head
+  capacity, augmentation; VGG-8 NO-GO until the D4 gap is <= 6 pt and stops growing with depth.

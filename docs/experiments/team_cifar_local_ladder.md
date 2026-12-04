@@ -2,7 +2,7 @@
 
 Date: 3 December 2026. Owner: local-learning engineer (3-agent team; a reference
 engineer builds the backprop / no-learning / label-free ladders on the same spec).
-Status: **protocol predeclared; confirms partial (seeds 0–1 of KP/sampled; DFA and shuffled-KP pending)**. Results are appended below the protocol.
+Status: **complete for KP, sampled, DFA and shuffled-label KP (seeds 0–2, D=1–4); exact arm n=2**. Results are appended below the protocol.
 
 The "Predeclared protocol" section was written before any code in this experiment
 touched CIFAR-10 data. Only the Fashion-MNIST wiring check (a development run, not a
@@ -173,7 +173,6 @@ confirms (b): DFA and shuffled-label KP**. Train times below are seed 0 only (se
 | sampled | 2 | 56.28 | 56.22 ± 0.16 (2) | 56.50 (1) | −0.17 | 11276 | 4.66e7 | 628,224 | 81,920 | 0 |
 | sampled | 3 | 54.96 | 55.21 (1) | 55.29 (1) | −0.08 | 11829 | 5.17e7 | 1,218,048 | 122,880 | 0 |
 | sampled | 4 | 54.46 | 54.98 (1) | 55.19 (1) | −0.21 | 11972 | 5.30e7 | 1,807,872 | 133,120 | 0 |
-| DFA, shuffled KP | 1–4 | pending | pending | | | | | | | |
 
 Input spikes ≈ 4022 per image (IF). Synaptic events = dense fan-out count, not energy.
 Analog seed-0 screening build (`s2_analog_seed0.json`) agrees: KP val 63.24 / 66.70 /
@@ -231,3 +230,34 @@ confirms land.
 When the pipeline prints `ALL_DONE` in `runs/cifar.log`, run
 `python3 scripts/summarise_local_ladder.py runs/cifar`, update the two tables and the
 gates, and copy `runs/cifar/*.json` to `docs/experiments/results/team_cifar_local_ladder_*.json`.
+
+## Controls: DFA and shuffled-label KP (confirms b)
+
+These are the predeclared confirms (b), run to completion with the frozen setting: eta 0.1, IF T=4 training, seeds 0–2, D=1–4. Readout is the shared softmax-delta readout over all layers pooled to 4×4. Every arm starts from the same sampled-patch dictionaries. `kp_shuffled` permutes training labels across samples (`randperm`), so it is a true random-label control.
+
+CIFAR-10 test %, IF encoding (mean ± sd, n=3):
+
+| D | sampled (no learning) | KP (aligned feedback) | DFA (fixed random feedback) | KP, shuffled labels |
+|---|---|---|---|---|
+| 1 | 56.85 ± 0.38 | 62.67 ± 0.19 | 61.46 ± 0.41 | 38.35 ± 4.16 |
+| 2 | 56.15 ± 0.16 | 66.17 ± 0.23 | 63.91 ± 0.15 | 40.10 ± 3.17 |
+| 3 | 55.09 ± 0.22 | 69.13 ± 0.48 | 66.23 ± 0.36 | 39.98 ± 2.93 |
+| 4 | 54.96 ± 0.06 | 70.98 ± 0.38 | 68.35 ± 0.41 | 39.93 ± 2.86 |
+
+Paired differences (IF test, per seed s0/s1/s2 → mean):
+
+| D | KP − DFA | DFA − sampled | shuffled − sampled |
+|---|---|---|---|
+| 1 | +1.17/+1.54/+0.93 → **+1.21** | +4.61 | −18.50 |
+| 2 | +2.17/+2.27/+2.35 → **+2.26** | +7.76 | −16.05 |
+| 3 | +2.98/+2.75/+2.97 → **+2.90** | +11.14 | −15.11 |
+| 4 | +2.61/+2.68/+2.61 → **+2.63** | +13.39 | −15.04 |
+
+With analog encoding of the same IF-trained weights, KP − DFA is +1.32 / +2.51 / +2.88 / +2.55 and shuffled stays 9.7–12.4 pt below sampled. The full table, with paired signs for both encodings, comes from `scripts/controls_table_local_ladder.py docs/experiments/results/team_cifar_local_ladder_runs` (per-run JSONs in that folder).
+
+**Reading.**
+1. **Labels carry the signal.** With shuffled labels the same rule destroys features: it falls 15–19 pt *below* the untrained sampled-patch floor at every depth and seed. The KP gain is therefore not a side effect of the update dynamics.
+2. **Any label-derived per-layer vector error gives most of the benefit.** Fixed random feedback (DFA) already recovers 77–84% of KP's gain over the sampled floor (DFA reuses KP's eta and was not screened separately, which slightly favours KP), and DFA also improves with depth.
+3. **Aligned (Kolen–Pollack) feedback adds a consistent extra 1.2–2.9 pt.** All 12 paired seed differences are positive, and the margin grows from D1 to D3 and then plateaus. The sanity check (KP beats DFA and shuffled KP by more than the seed sd) passes.
+
+So, on CIFAR-10 at depth 1–4, the hierarchy is KP > DFA ≫ sampled ≫ shuffled.

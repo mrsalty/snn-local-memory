@@ -19,7 +19,7 @@ from snn.cifar_ladder import (
 )
 
 torch.set_num_threads(3)
-DEV = "mps" if torch.backends.mps.is_available() else "cpu"
+DEV = "cuda" if torch.cuda.is_available() else ("mps" if torch.backends.mps.is_available() else "cpu")
 OUT = Path(__file__).resolve().parents[1] / "outputs" / "cifar_ref"
 OUT.mkdir(parents=True, exist_ok=True)
 EPOCHS = 4
