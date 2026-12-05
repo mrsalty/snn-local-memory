@@ -6,81 +6,340 @@
    "val_analog_shared": 60.12,
    "val_head": 66.2,
    "train_time_s": 2498.2876727581024
+  },
+  {
+   "lr": 0.003,
+   "val_if_shared": 61.78,
+   "val_analog_shared": 62.08,
+   "val_head": 69.48,
+   "train_time_s": 38127.4325671196
   }
  ],
- "selected_r1p_lr": null,
+ "selected_r1p_lr": 0.003,
  "cells": {
   "1": {
-   "r1p_if_test": null,
-   "r1p_analog_test": null,
-   "r1p_head_test": null,
-   "r1p_if_val": null,
-   "r2_test": null,
-   "r2_head_test": null,
-   "r2_val": null,
+   "r1p_if_test": {
+    "mean": 60.94,
+    "sd": 0.22,
+    "n": 3,
+    "values": [
+     61.19,
+     60.75,
+     60.89
+    ]
+   },
+   "r1p_analog_test": {
+    "mean": 61.29,
+    "sd": 0.11,
+    "n": 3,
+    "values": [
+     61.33,
+     61.37,
+     61.17
+    ]
+   },
+   "r1p_head_test": {
+    "mean": 66.48,
+    "sd": 0.12,
+    "n": 3,
+    "values": [
+     66.61,
+     66.42,
+     66.4
+    ]
+   },
+   "r1p_if_val": {
+    "mean": 61.43,
+    "sd": 0.12,
+    "n": 3,
+    "values": [
+     61.56,
+     61.32,
+     61.4
+    ]
+   },
+   "r2_test": {
+    "mean": 64.14,
+    "sd": 0.17,
+    "n": 3,
+    "values": [
+     64.3,
+     63.97,
+     64.16
+    ]
+   },
+   "r2_head_test": {
+    "mean": 69.99,
+    "sd": 0.03,
+    "n": 3,
+    "values": [
+     70.02,
+     69.98,
+     69.97
+    ]
+   },
+   "r2_val": {
+    "mean": 64.19,
+    "sd": 0.34,
+    "n": 3,
+    "values": [
+     64.42,
+     63.8,
+     64.34
+    ]
+   },
    "kp_test_mean": 62.67,
    "r1_old_if_test": 60.96,
    "r2_old_test": 61.6,
    "r2_old_head_test": 63.8,
-   "r1p_minus_kp": null,
-   "r1p_head_minus_kp": null,
-   "r2_minus_kp": null,
-   "r2_head_minus_kp": null,
-   "r2_minus_r1p": null
+   "r1p_minus_kp": -1.73,
+   "r1p_head_minus_kp": 3.81,
+   "r2_minus_kp": 1.47,
+   "r2_head_minus_kp": 7.32,
+   "r2_minus_r1p": 3.2
   },
   "2": {
-   "r1p_if_test": null,
-   "r1p_analog_test": null,
-   "r1p_head_test": null,
-   "r1p_if_val": null,
-   "r2_test": null,
-   "r2_head_test": null,
-   "r2_val": null,
+   "r1p_if_test": {
+    "mean": 61.61,
+    "sd": 0.33,
+    "n": 3,
+    "values": [
+     61.52,
+     61.98,
+     61.34
+    ]
+   },
+   "r1p_analog_test": {
+    "mean": 62.08,
+    "sd": 0.3,
+    "n": 3,
+    "values": [
+     61.8,
+     62.39,
+     62.05
+    ]
+   },
+   "r1p_head_test": {
+    "mean": 69.68,
+    "sd": 0.15,
+    "n": 3,
+    "values": [
+     69.55,
+     69.84,
+     69.65
+    ]
+   },
+   "r1p_if_val": {
+    "mean": 61.9,
+    "sd": 0.12,
+    "n": 3,
+    "values": [
+     61.78,
+     61.9,
+     62.02
+    ]
+   },
+   "r2_test": {
+    "mean": 70.18,
+    "sd": 0.18,
+    "n": 3,
+    "values": [
+     70.17,
+     70.36,
+     70.01
+    ]
+   },
+   "r2_head_test": {
+    "mean": 77.82,
+    "sd": 0.07,
+    "n": 3,
+    "values": [
+     77.79,
+     77.77,
+     77.9
+    ]
+   },
+   "r2_val": {
+    "mean": 70.25,
+    "sd": 0.15,
+    "n": 3,
+    "values": [
+     70.14,
+     70.18,
+     70.42
+    ]
+   },
    "kp_test_mean": 66.17,
    "r1_old_if_test": 61.2,
    "r2_old_test": 68.43,
    "r2_old_head_test": 73.35,
-   "r1p_minus_kp": null,
-   "r1p_head_minus_kp": null,
-   "r2_minus_kp": null,
-   "r2_head_minus_kp": null,
-   "r2_minus_r1p": null
+   "r1p_minus_kp": -4.56,
+   "r1p_head_minus_kp": 3.51,
+   "r2_minus_kp": 4.01,
+   "r2_head_minus_kp": 11.65,
+   "r2_minus_r1p": 8.57
   },
   "3": {
-   "r1p_if_test": null,
-   "r1p_analog_test": null,
-   "r1p_head_test": null,
-   "r1p_if_val": null,
-   "r2_test": null,
-   "r2_head_test": null,
-   "r2_val": null,
+   "r1p_if_test": {
+    "mean": 59.97,
+    "sd": 0.23,
+    "n": 3,
+    "values": [
+     60.18,
+     59.99,
+     59.73
+    ]
+   },
+   "r1p_analog_test": {
+    "mean": 60.38,
+    "sd": 0.17,
+    "n": 3,
+    "values": [
+     60.54,
+     60.41,
+     60.2
+    ]
+   },
+   "r1p_head_test": {
+    "mean": 68.15,
+    "sd": 0.25,
+    "n": 3,
+    "values": [
+     67.98,
+     68.04,
+     68.44
+    ]
+   },
+   "r1p_if_val": {
+    "mean": 60.1,
+    "sd": 0.1,
+    "n": 3,
+    "values": [
+     60.1,
+     60.2,
+     60.0
+    ]
+   },
+   "r2_test": {
+    "mean": 75.82,
+    "sd": 0.23,
+    "n": 3,
+    "values": [
+     75.56,
+     75.89,
+     76.0
+    ]
+   },
+   "r2_head_test": {
+    "mean": 81.61,
+    "sd": 0.2,
+    "n": 3,
+    "values": [
+     81.47,
+     81.53,
+     81.84
+    ]
+   },
+   "r2_val": {
+    "mean": 76.36,
+    "sd": 0.23,
+    "n": 3,
+    "values": [
+     76.58,
+     76.38,
+     76.12
+    ]
+   },
    "kp_test_mean": 69.13,
    "r1_old_if_test": 58.15,
    "r2_old_test": 71.83,
    "r2_old_head_test": 77.94,
-   "r1p_minus_kp": null,
-   "r1p_head_minus_kp": null,
-   "r2_minus_kp": null,
-   "r2_head_minus_kp": null,
-   "r2_minus_r1p": null
+   "r1p_minus_kp": -9.16,
+   "r1p_head_minus_kp": -0.98,
+   "r2_minus_kp": 6.69,
+   "r2_head_minus_kp": 12.48,
+   "r2_minus_r1p": 15.85
   },
   "4": {
-   "r1p_if_test": null,
-   "r1p_analog_test": null,
-   "r1p_head_test": null,
-   "r1p_if_val": null,
-   "r2_test": null,
-   "r2_head_test": null,
-   "r2_val": null,
+   "r1p_if_test": {
+    "mean": 59.46,
+    "sd": 0.4,
+    "n": 3,
+    "values": [
+     59.82,
+     59.52,
+     59.03
+    ]
+   },
+   "r1p_analog_test": {
+    "mean": 59.87,
+    "sd": 0.14,
+    "n": 3,
+    "values": [
+     60.0,
+     59.87,
+     59.73
+    ]
+   },
+   "r1p_head_test": {
+    "mean": 68.05,
+    "sd": 0.13,
+    "n": 3,
+    "values": [
+     67.92,
+     68.17,
+     68.07
+    ]
+   },
+   "r1p_if_val": {
+    "mean": 59.59,
+    "sd": 0.21,
+    "n": 3,
+    "values": [
+     59.64,
+     59.76,
+     59.36
+    ]
+   },
+   "r2_test": {
+    "mean": 79.68,
+    "sd": 0.08,
+    "n": 3,
+    "values": [
+     79.61,
+     79.76,
+     79.67
+    ]
+   },
+   "r2_head_test": {
+    "mean": 82.74,
+    "sd": 0.15,
+    "n": 3,
+    "values": [
+     82.75,
+     82.89,
+     82.59
+    ]
+   },
+   "r2_val": {
+    "mean": 79.78,
+    "sd": 0.43,
+    "n": 3,
+    "values": [
+     79.32,
+     80.18,
+     79.84
+    ]
+   },
    "kp_test_mean": 70.98,
    "r1_old_if_test": null,
    "r2_old_test": 73.93,
    "r2_old_head_test": 78.67,
-   "r1p_minus_kp": null,
-   "r1p_head_minus_kp": null,
-   "r2_minus_kp": null,
-   "r2_head_minus_kp": null,
-   "r2_minus_r1p": null
+   "r1p_minus_kp": -11.52,
+   "r1p_head_minus_kp": -2.93,
+   "r2_minus_kp": 8.7,
+   "r2_head_minus_kp": 11.76,
+   "r2_minus_r1p": 20.22
   }
  }
 }

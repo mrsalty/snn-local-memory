@@ -147,7 +147,7 @@ Readout named per column.
 | 0.3 | 5 | 55.22 | 56.84 | 67.30 | 73.33 | 1e-2 | 0.522 / 0.543 | 1.00 / 1.00 | 0.19 / 0.32 |
 
 **Frozen (by the predeclared rule): eta = 0.03, 5 epochs/layer** (`outputs/std_ladder/frozen.txt`,
-11:19, before any test run). The best cell was eta 0.1 / 5 epochs (69.52); eta 0.03 / 5
+before any test run). The best cell was eta 0.1 / 5 epochs (69.52); eta 0.03 / 5
 epochs is within 0.3 pt (69.38) and no 2-epoch cell is, so the tie rule picked the smaller
 eta. No eta = 1.0 extension (eta 0.3 lost). The grid is flat: all six cells are within
 2.2 pt, 5 epochs beat 2 epochs at every eta (+0.8 to +1.3 at eta <= 0.1), and eta 0.3 is
@@ -307,13 +307,13 @@ one step) rather than the layer.
   `kp_std`, disclosed in the protocol).
 
 ### Deviations from the protocol
-- **Budget cut:** the queue ran 6.4 h (10:29-16:52) against the ~4 h budget (each trained D4 run takes
+- **Budget cut:** the queue ran 6.4 h against the ~4 h budget (each trained D4 run takes
   ~40 min next to the ceiling queue). It was stopped after the IF seeds 0-2 finished;
   **analog seeds 1-2 (`kp_std`, `dfa_std`, `sampled_std`) were not run**, as the
   predeclared priority (IF arms first) allowed. Analog cells are n = 1. Re-running
   `scripts/run_std_queue.sh` resumes exactly there (finished runs are skipped).
 - **Timing smoke not logged:** the predeclared 60-step timing smoke does not appear in `progress.log`; per-layer timings of the screen runs served the same purpose.
-- **Doc timestamp:** this file was rewritten during the write-up, so its mtime (16:52) postdates the runs. Predeclaration is evidenced by `scripts/run_std_queue.sh` and `scripts/select_std_screen.py` (last modified 10:29:31, before the queue started at 10:29:57) and by `frozen.txt` (11:19:03), which predates every test run.
+- **Doc timestamp:** this file was rewritten during the write-up, so its mtime postdates the runs. Predeclaration is evidenced by `scripts/run_std_queue.sh` and `scripts/select_std_screen.py` (last modified before the queue started) and by `frozen.txt`, which predates every test run.
 - **Lambda grid edge (reviewer check):** extending the probe grid on `kp_std` IF seed 0 D4 gives lambda 3e-2 -> test 71.87 (+0.29) and 1e-1 -> 70.72; no gate changes.
 - Otherwise the screen, freeze, probes and confirms ran as predeclared.
 

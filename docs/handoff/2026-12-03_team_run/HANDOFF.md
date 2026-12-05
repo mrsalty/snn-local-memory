@@ -308,3 +308,19 @@ Each team was a scripted multi-agent workflow. Every experimenter worked in its 
 - **Next (step 2b):** joint epoch-matched local training on the standard layer
   (kp_std_joint 20 ep vs kp_std_greedy 20 ep/layer vs dfa_std_joint), then local affine, head
   capacity, augmentation; VGG-8 NO-GO until the D4 gap is <= 6 pt and stops growing with depth.
+
+## Update: step 2b completed
+
+- **Step 2b (training regime)**: `docs/experiments/team_cifar_joint_local.md`. Logistic probe, CIFAR-10 test, D4, n = 3:
+  - greedy local KP with 20 epochs per layer: 75.65 ± 0.39, a gap of 7.1 pt to R2-long;
+  - joint (all layers at once) local KP with 20 epochs: 73.82 ± 0.37, a gap of 8.9 pt.
+  - At D2 the gaps are 6.0 (greedy-20) and 6.6 (joint), so the gap still grows with depth.
+  - Joint is ~1.8 pt worse than greedy at matched per-layer updates, because its upper-layer local heads underfit.
+  - DFA joint (untuned) collapses to 64.4.
+  - Reviewer: ACCEPT with corrections (applied). The longer training budget explains ~4 pt of the ~11 pt gap. VGG-8 scaling stays on hold.
+- **Backprop ceilings** are now n = 3 at D1-D4 (`team_cifar_backprop_ceilings.md`). R2-long reaches 82.74 ± 0.15 at D4 with its own head.
+- **Next (step 2c)**:
+  - re-probe the step-2a baselines on the wide lambda grid;
+  - fix joint-training underfitting in the upper layers (staggered start, re-initialisation, per-layer eta);
+  - a richer local head;
+  - an eta-screened DFA control.

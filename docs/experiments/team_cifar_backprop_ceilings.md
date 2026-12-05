@@ -108,17 +108,34 @@ as the D = 2 seed-0 confirm (training never sees val or test).
 
 ## Results
 
-### Status (interim; queue still running, resumable)
+### Final table (test, n = 3, complete)
+
+Selected R1' lr: 3e-3 (val screen: own-head 69.48 vs 66.20 at 1e-3). Shared = the shared
+softmax-delta readout (IF T=4 unless noted); own head = each network's trained classifier.
+KP = the local ladder (IF, shared readout, n = 3).
+
+| D | KP (IF, shared) | R1' IF shared | R1' own head | R2-long shared | R2-long own head |
+|---|---|---|---|---|---|
+| 1 | 62.67 | 60.94 ± 0.22 | 66.48 ± 0.12 | 64.14 ± 0.17 | 69.99 ± 0.03 |
+| 2 | 66.17 | 61.61 ± 0.33 | 69.68 ± 0.15 | 70.18 ± 0.18 | 77.82 ± 0.07 |
+| 3 | 69.13 | 59.97 ± 0.23 | 68.15 ± 0.25 | 75.82 ± 0.23 | 81.61 ± 0.20 |
+| 4 | 70.98 | 59.46 ± 0.40 | 68.05 ± 0.13 | 79.68 ± 0.08 | 82.74 ± 0.15 |
+
+The seed-0 readings used in the review below are confirmed at n = 3: R1' (backprop through
+the cosine top-k layer) underfits and gets worse with depth, while R2-long improves steadily
+with depth. Full rows: `docs/experiments/results/team_cifar_backprop_ceilings_{rows,summary}.json`.
+
+### Interim notes kept from the run
 
 **Deviation (the queue log shows it):** the predeclared timing
 smoke was skipped; the queue (`scripts/run_cifar_ceiling_queue.sh`, under
 `caffeinate -i -w <queue pid>`) went straight to the screen. No epoch-count change was
 made: all arms keep 20 epochs.
 
-**Machine:** the laptop went into clamshell sleep on battery at 22:14 (6 %, now 2 %).
+**Machine:** the laptop went into clamshell sleep on battery during the screen.
 `caffeinate -i` does not prevent clamshell sleep on battery, so since then training only
 advances during ~20 s dark wakes every 15 min (the lr 3e-3 screen run's epoch 1 logged
-6510 s wall). Every epoch is checkpointed (made atomic at 00:08 so a power loss cannot
+6510 s wall). Every epoch is checkpointed (atomically, so a power loss cannot
 corrupt the checkpoint); rerunning the queue skips finished rows and resumes the
 partial run. Nothing below is affected by the stall other than wall time.
 
@@ -150,8 +167,8 @@ Backprop cells are n = 1 (seed 0); KP/DFA/shuffled cells are n = 3.
 ### A. Controls: verified
 - **Provenance.** `runs/cifar/frozen.txt` (`FROZEN eta=0.1 exact_lr=0.003`) was written
 after the val-only screens (`s1_*`, `test: false`) and
-  before the first test run (`c_a_seed0`, 16:45). The DFA/shuffled runs (`c_b_seed*`,
-  21:51 to 09:09) carry eta 0.1 and identical configs. The copies in
+  before the first test run (`c_a_seed0`). The DFA/shuffled runs (`c_b_seed*`)
+  carry eta 0.1 and identical configs. The copies in
   `team_cifar_local_ladder_runs/` are byte-identical to the worktree originals.
 - **Same settings.** The `c_a` (kp, sampled) and `c_b` (dfa, kp_shuffled) configs are
   identical (k 8, IF T=4, 2 epochs/layer, eta 0.1, head_lr 32, wd 2e-3, b_init 0.01).
