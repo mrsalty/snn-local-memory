@@ -1,0 +1,100 @@
+{
+ "args": {
+  "cmd": "r2",
+  "arm": "kp",
+  "depth": 4,
+  "seed": 0,
+  "mode": "if",
+  "eta": 0.03,
+  "epochs": 20,
+  "test": false,
+  "shared_depths": "1,2,3,4",
+  "probe_depths": "2,4",
+  "weights": "",
+  "ckpt": "outputs/step2a_ref/r2_ckpt/net_r2_D4_s0_lr0.001_e20.pt",
+  "batches": 20,
+  "tag": "sup_r2_D4_s0"
+ },
+ "probe": {
+  "probe": "multinomial logistic regression + bias, standardised, L-BFGS full batch",
+  "lambdas": [
+   0.1,
+   0.03,
+   0.01,
+   0.001,
+   0.0001
+  ],
+  "max_iter_per_lambda": 500,
+  "select": "val accuracy",
+  "warm_start": "largest lam first"
+ },
+ "rows": [
+  {
+   "tag": "sup_r2_D4_s0",
+   "arm": "R2long_cnn",
+   "seed": 0,
+   "mode": "analog",
+   "depth": 4,
+   "features": 13312,
+   "logreg": {
+    "lam": 0.001,
+    "loss": 0.005936971865594387,
+    "grad_norm": 9.201229113386944e-05,
+    "n_iter": 55,
+    "train": 100.0,
+    "val": 83.58,
+    "test": 82.72,
+    "per_lambda": [
+     {
+      "lam": 0.1,
+      "loss": 0.14408594369888306,
+      "grad_norm": 0.00017280371685046703,
+      "n_iter": 99,
+      "train": 100.0,
+      "val": 83.04,
+      "test": 82.5
+     },
+     {
+      "lam": 0.03,
+      "loss": 0.06720703840255737,
+      "grad_norm": 0.00031880641472525895,
+      "n_iter": 71,
+      "train": 100.0,
+      "val": 83.2,
+      "test": 82.52
+     },
+     {
+      "lam": 0.01,
+      "loss": 0.03186231106519699,
+      "grad_norm": 0.0004011313430964947,
+      "n_iter": 56,
+      "train": 100.0,
+      "val": 83.38,
+      "test": 82.69
+     },
+     {
+      "lam": 0.001,
+      "loss": 0.005936971865594387,
+      "grad_norm": 9.201229113386944e-05,
+      "n_iter": 55,
+      "train": 100.0,
+      "val": 83.58,
+      "test": 82.72
+     },
+     {
+      "lam": 0.0001,
+      "loss": 0.0009916151175275445,
+      "grad_norm": 0.00031719281105324626,
+      "n_iter": 5,
+      "train": 100.0,
+      "val": 83.48,
+      "test": 82.8
+     }
+    ],
+    "lam_at_grid_edge": false,
+    "probe_seconds": 28.743236780166626
+   }
+  }
+ ],
+ "done": true
+}

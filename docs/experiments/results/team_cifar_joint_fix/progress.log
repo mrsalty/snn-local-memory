@@ -1,0 +1,381 @@
+12-04 22:16:28 PROTOCOL docs/experiments/team_cifar_joint_fix_protocol.md sha256=ba058cc3143ccdaaf8706a6b73620f515d0316bac83eb43ff2436e98e372f6da (written before any data run)
+12-04 22:16:29 queue start pid 73038
+12-04 22:16:29 a_kp_std_if_s0 start {'cmd': 'reprobe', 'arm': 'kp_std', 'variant': 'none', 'head2': False, 'depth': 4, 'seed': 0, 'mode': 'if', 'eta': 0.03, 'epochs': 20, 'test': False, 'shared_depths': '', 'probe_depths': '2,4', 'weights': '<step-2a worktree>/outputs/std_ladder/weights/c_kp_std_if_s0.pt', 'tag': 'a_kp_std_if_s0'}
+12-04 22:21:21 a_kp_std_if_s0 {"depth": 2, "logreg": {"val": 68.88, "test": 68.75, "train": 77.39111111111112, "lam": 0.03}}
+12-04 22:26:45 a_kp_std_if_s0 {"depth": 4, "logreg": {"val": 72.3, "test": 71.87, "train": 85.17777777777778, "lam": 0.03}}
+12-04 22:26:45 a_kp_std_if_s0 done
+12-04 22:26:47 a_kp_std_if_s1 start {'cmd': 'reprobe', 'arm': 'kp_std', 'variant': 'none', 'head2': False, 'depth': 4, 'seed': 1, 'mode': 'if', 'eta': 0.03, 'epochs': 20, 'test': False, 'shared_depths': '', 'probe_depths': '2,4', 'weights': '<step-2a worktree>/outputs/std_ladder/weights/c_kp_std_if_s1.pt', 'tag': 'a_kp_std_if_s1'}
+12-04 22:31:45 a_kp_std_if_s1 {"depth": 2, "logreg": {"val": 69.18, "test": 69.25, "train": 83.68222222222222, "lam": 0.01}}
+12-04 22:36:55 a_kp_std_if_s1 {"depth": 4, "logreg": {"val": 72.1, "test": 72.08, "train": 85.1511111111111, "lam": 0.03}}
+12-04 22:36:55 a_kp_std_if_s1 done
+12-04 22:36:57 a_kp_std_if_s2 start {'cmd': 'reprobe', 'arm': 'kp_std', 'variant': 'none', 'head2': False, 'depth': 4, 'seed': 2, 'mode': 'if', 'eta': 0.03, 'epochs': 20, 'test': False, 'shared_depths': '', 'probe_depths': '2,4', 'weights': '<step-2a worktree>/outputs/std_ladder/weights/c_kp_std_if_s2.pt', 'tag': 'a_kp_std_if_s2'}
+12-04 22:41:52 a_kp_std_if_s2 {"depth": 2, "logreg": {"val": 69.64, "test": 69.25, "train": 83.65777777777778, "lam": 0.01}}
+12-04 22:47:01 a_kp_std_if_s2 {"depth": 4, "logreg": {"val": 71.76, "test": 71.99, "train": 92.87777777777778, "lam": 0.01}}
+12-04 22:47:01 a_kp_std_if_s2 done
+12-04 22:47:03 a_dfa_std_if_s0 start {'cmd': 'reprobe', 'arm': 'dfa_std', 'variant': 'none', 'head2': False, 'depth': 4, 'seed': 0, 'mode': 'if', 'eta': 0.03, 'epochs': 20, 'test': False, 'shared_depths': '', 'probe_depths': '2,4', 'weights': '<step-2a worktree>/outputs/std_ladder/weights/c_dfa_std_if_s0.pt', 'tag': 'a_dfa_std_if_s0'}
+12-04 22:51:49 a_dfa_std_if_s0 {"depth": 2, "logreg": {"val": 66.62, "test": 65.87, "train": 80.10444444444444, "lam": 0.01}}
+12-04 22:57:13 a_dfa_std_if_s0 {"depth": 4, "logreg": {"val": 67.6, "test": 66.62, "train": 90.21111111111111, "lam": 0.01}}
+12-04 22:57:13 a_dfa_std_if_s0 done
+12-04 22:57:15 a_dfa_std_if_s1 start {'cmd': 'reprobe', 'arm': 'dfa_std', 'variant': 'none', 'head2': False, 'depth': 4, 'seed': 1, 'mode': 'if', 'eta': 0.03, 'epochs': 20, 'test': False, 'shared_depths': '', 'probe_depths': '2,4', 'weights': '<step-2a worktree>/outputs/std_ladder/weights/c_dfa_std_if_s1.pt', 'tag': 'a_dfa_std_if_s1'}
+12-04 23:02:07 a_dfa_std_if_s1 {"depth": 2, "logreg": {"val": 65.92, "test": 65.68, "train": 78.83777777777777, "lam": 0.01}}
+12-04 23:07:44 a_dfa_std_if_s1 {"depth": 4, "logreg": {"val": 67.86, "test": 67.38, "train": 81.42222222222222, "lam": 0.03}}
+12-04 23:07:44 a_dfa_std_if_s1 done
+12-04 23:07:46 a_dfa_std_if_s2 start {'cmd': 'reprobe', 'arm': 'dfa_std', 'variant': 'none', 'head2': False, 'depth': 4, 'seed': 2, 'mode': 'if', 'eta': 0.03, 'epochs': 20, 'test': False, 'shared_depths': '', 'probe_depths': '2,4', 'weights': '<step-2a worktree>/outputs/std_ladder/weights/c_dfa_std_if_s2.pt', 'tag': 'a_dfa_std_if_s2'}
+12-04 23:12:38 a_dfa_std_if_s2 {"depth": 2, "logreg": {"val": 66.92, "test": 65.89, "train": 80.08, "lam": 0.01}}
+12-04 23:17:56 a_dfa_std_if_s2 {"depth": 4, "logreg": {"val": 68.28, "test": 67.76, "train": 82.12, "lam": 0.03}}
+12-04 23:17:56 a_dfa_std_if_s2 done
+12-04 23:17:58 a_sampled_std_if_s0 start {'cmd': 'reprobe', 'arm': 'sampled_std', 'variant': 'none', 'head2': False, 'depth': 4, 'seed': 0, 'mode': 'if', 'eta': 0.03, 'epochs': 20, 'test': False, 'shared_depths': '', 'probe_depths': '2,4', 'weights': '<step-2a worktree>/outputs/std_ladder/weights/c_sampled_std_if_s0.pt', 'tag': 'a_sampled_std_if_s0'}
+12-04 23:22:57 a_sampled_std_if_s0 {"depth": 2, "logreg": {"val": 61.0, "test": 60.98, "train": 72.17111111111112, "lam": 0.01}}
+12-04 23:28:48 a_sampled_std_if_s0 {"depth": 4, "logreg": {"val": 60.76, "test": 61.0, "train": 77.04888888888888, "lam": 0.01}}
+12-04 23:28:48 a_sampled_std_if_s0 done
+12-04 23:28:50 a_sampled_std_if_s1 start {'cmd': 'reprobe', 'arm': 'sampled_std', 'variant': 'none', 'head2': False, 'depth': 4, 'seed': 1, 'mode': 'if', 'eta': 0.03, 'epochs': 20, 'test': False, 'shared_depths': '', 'probe_depths': '2,4', 'weights': '<step-2a worktree>/outputs/std_ladder/weights/c_sampled_std_if_s1.pt', 'tag': 'a_sampled_std_if_s1'}
+12-04 23:33:49 a_sampled_std_if_s1 {"depth": 2, "logreg": {"val": 60.82, "test": 60.87, "train": 71.98222222222222, "lam": 0.01}}
+12-04 23:39:22 a_sampled_std_if_s1 {"depth": 4, "logreg": {"val": 60.68, "test": 60.38, "train": 76.54222222222222, "lam": 0.01}}
+12-04 23:39:22 a_sampled_std_if_s1 done
+12-04 23:39:24 a_sampled_std_if_s2 start {'cmd': 'reprobe', 'arm': 'sampled_std', 'variant': 'none', 'head2': False, 'depth': 4, 'seed': 2, 'mode': 'if', 'eta': 0.03, 'epochs': 20, 'test': False, 'shared_depths': '', 'probe_depths': '2,4', 'weights': '<step-2a worktree>/outputs/std_ladder/weights/c_sampled_std_if_s2.pt', 'tag': 'a_sampled_std_if_s2'}
+12-04 23:43:47 a_sampled_std_if_s2 {"depth": 2, "logreg": {"val": 61.22, "test": 60.87, "train": 71.92444444444445, "lam": 0.01}}
+12-04 23:49:41 a_sampled_std_if_s2 {"depth": 4, "logreg": {"val": 60.1, "test": 60.65, "train": 76.56444444444445, "lam": 0.01}}
+12-04 23:49:41 a_sampled_std_if_s2 done
+12-04 23:49:42 PART_A_DONE
+12-04 23:49:42 waiting for EXTRA_DONE
+12-05 00:49:44 EXTRA_DONE seen
+12-05 00:49:44 s_kp_joint_lowlr_s0 start {'cmd': 'joint', 'arm': 'kp', 'variant': 'lowlr', 'head2': False, 'depth': 4, 'seed': 0, 'mode': 'if', 'eta': 0.03, 'epochs': 20, 'test': False, 'shared_depths': '4', 'probe_depths': '2,4', 'weights': '', 'tag': 's_kp_joint_lowlr_s0'}
+12-05 00:51:18 s_kp_joint_lowlr_s0 epoch 1 saved (68s)
+12-05 00:52:26 s_kp_joint_lowlr_s0 epoch 2 saved (68s)
+12-05 00:53:34 s_kp_joint_lowlr_s0 epoch 3 saved (68s)
+12-05 00:54:41 s_kp_joint_lowlr_s0 epoch 4 saved (68s)
+12-05 00:55:49 s_kp_joint_lowlr_s0 epoch 5 saved (68s)
+12-05 00:56:57 s_kp_joint_lowlr_s0 epoch 6 saved (68s)
+12-05 00:58:05 s_kp_joint_lowlr_s0 epoch 7 saved (68s)
+12-05 00:59:13 s_kp_joint_lowlr_s0 epoch 8 saved (68s)
+12-05 01:00:20 s_kp_joint_lowlr_s0 epoch 9 saved (68s)
+12-05 01:01:28 s_kp_joint_lowlr_s0 epoch 10 saved (68s)
+12-05 01:02:36 s_kp_joint_lowlr_s0 epoch 11 saved (68s)
+12-05 01:03:44 s_kp_joint_lowlr_s0 epoch 12 saved (68s)
+12-05 01:04:51 s_kp_joint_lowlr_s0 epoch 13 saved (68s)
+12-05 01:05:59 s_kp_joint_lowlr_s0 epoch 14 saved (68s)
+12-05 01:07:07 s_kp_joint_lowlr_s0 epoch 15 saved (68s)
+12-05 01:08:15 s_kp_joint_lowlr_s0 epoch 16 saved (68s)
+12-05 01:09:23 s_kp_joint_lowlr_s0 epoch 17 saved (68s)
+12-05 01:10:30 s_kp_joint_lowlr_s0 epoch 18 saved (68s)
+12-05 01:11:38 s_kp_joint_lowlr_s0 epoch 19 saved (68s)
+12-05 01:12:47 s_kp_joint_lowlr_s0 epoch 20 saved (69s)
+12-05 01:13:11 s_kp_joint_lowlr_s0 layer info {"arm": "kp", "variant": "lowlr", "head2": false, "layer": 1, "steps": 7040, "head_train_acc_last_epoch": 0.6264888888888889, "feedback_head_cosine": 0.9999999403953552, "filter_cosine_to_init_mean": 0.29031574726104736}
+12-05 01:13:11 s_kp_joint_lowlr_s0 layer info {"arm": "kp", "variant": "lowlr", "head2": false, "layer": 2, "steps": 7040, "head_train_acc_last_epoch": 0.6658222222222222, "feedback_head_cosine": 1.0, "filter_cosine_to_init_mean": 0.053642429411411285}
+12-05 01:13:11 s_kp_joint_lowlr_s0 layer info {"arm": "kp", "variant": "lowlr", "head2": false, "layer": 3, "steps": 7040, "head_train_acc_last_epoch": 0.6892666666666667, "feedback_head_cosine": 0.9999999403953552, "filter_cosine_to_init_mean": 0.2430630326271057}
+12-05 01:13:11 s_kp_joint_lowlr_s0 layer info {"arm": "kp", "variant": "lowlr", "head2": false, "layer": 4, "steps": 7040, "head_train_acc_last_epoch": 0.6672666666666667, "feedback_head_cosine": 1.0, "filter_cosine_to_init_mean": 0.4464435577392578}
+12-05 01:15:24 s_kp_joint_lowlr_s0 {"depth": 2, "logreg": {"val": 71.2, "train": 81.06, "lam": 0.03}}
+12-05 01:18:04 s_kp_joint_lowlr_s0 {"depth": 4, "shared": {"val": 65.32}, "logreg": {"val": 74.4, "train": 94.44, "lam": 0.01}}
+12-05 01:18:04 s_kp_joint_lowlr_s0 done
+12-05 01:18:04 s_kp_joint_lowlr_s0 wall 1700s
+12-05 01:18:05 s_kp_joint_stagger_s0 start {'cmd': 'joint', 'arm': 'kp', 'variant': 'stagger', 'head2': False, 'depth': 4, 'seed': 0, 'mode': 'if', 'eta': 0.03, 'epochs': 20, 'test': False, 'shared_depths': '4', 'probe_depths': '2,4', 'weights': '', 'tag': 's_kp_joint_stagger_s0'}
+12-05 01:19:39 s_kp_joint_stagger_s0 epoch 1 saved (68s)
+12-05 01:20:47 s_kp_joint_stagger_s0 epoch 2 saved (68s)
+12-05 01:21:58 s_kp_joint_stagger_s0 epoch 3 saved (71s)
+12-05 01:23:17 s_kp_joint_stagger_s0 epoch 4 saved (79s)
+12-05 01:24:39 s_kp_joint_stagger_s0 epoch 5 saved (82s)
+12-05 01:25:58 s_kp_joint_stagger_s0 epoch 6 saved (79s)
+12-05 01:27:09 s_kp_joint_stagger_s0 epoch 7 saved (71s)
+12-05 01:28:17 s_kp_joint_stagger_s0 epoch 8 saved (68s)
+12-05 01:29:25 s_kp_joint_stagger_s0 epoch 9 saved (68s)
+12-05 01:30:33 s_kp_joint_stagger_s0 epoch 10 saved (68s)
+12-05 01:31:40 s_kp_joint_stagger_s0 epoch 11 saved (68s)
+12-05 01:32:48 s_kp_joint_stagger_s0 epoch 12 saved (68s)
+12-05 01:33:56 s_kp_joint_stagger_s0 epoch 13 saved (68s)
+12-05 01:35:04 s_kp_joint_stagger_s0 epoch 14 saved (68s)
+12-05 01:36:11 s_kp_joint_stagger_s0 epoch 15 saved (68s)
+12-05 01:37:19 s_kp_joint_stagger_s0 epoch 16 saved (68s)
+12-05 01:38:27 s_kp_joint_stagger_s0 epoch 17 saved (68s)
+12-05 01:39:35 s_kp_joint_stagger_s0 epoch 18 saved (68s)
+12-05 01:40:42 s_kp_joint_stagger_s0 epoch 19 saved (68s)
+12-05 01:41:51 s_kp_joint_stagger_s0 epoch 20 saved (69s)
+12-05 01:42:19 s_kp_joint_stagger_s0 layer info {"arm": "kp", "variant": "stagger", "head2": false, "layer": 1, "steps": 7040, "head_train_acc_last_epoch": 0.6278444444444444, "feedback_head_cosine": 0.9999999403953552, "filter_cosine_to_init_mean": 0.1781357377767563}
+12-05 01:42:19 s_kp_joint_stagger_s0 layer info {"arm": "kp", "variant": "stagger", "head2": false, "layer": 2, "steps": 7040, "head_train_acc_last_epoch": 0.6636, "feedback_head_cosine": 1.0, "filter_cosine_to_init_mean": 0.12429289519786835}
+12-05 01:42:19 s_kp_joint_stagger_s0 layer info {"arm": "kp", "variant": "stagger", "head2": false, "layer": 3, "steps": 7040, "head_train_acc_last_epoch": 0.6799777777777778, "feedback_head_cosine": 1.0000001192092896, "filter_cosine_to_init_mean": 0.35041344165802}
+12-05 01:42:19 s_kp_joint_stagger_s0 layer info {"arm": "kp", "variant": "stagger", "head2": false, "layer": 4, "steps": 7040, "head_train_acc_last_epoch": 0.6447777777777778, "feedback_head_cosine": 0.9999999403953552, "filter_cosine_to_init_mean": 0.5344560146331787}
+12-05 01:44:37 s_kp_joint_stagger_s0 {"depth": 2, "logreg": {"val": 71.88, "train": 86.94444444444444, "lam": 0.01}}
+12-05 01:47:25 s_kp_joint_stagger_s0 {"depth": 4, "shared": {"val": 64.84}, "logreg": {"val": 74.16, "train": 93.89555555555556, "lam": 0.01}}
+12-05 01:47:25 s_kp_joint_stagger_s0 done
+12-05 01:47:25 s_kp_joint_stagger_s0 wall 1760s
+12-05 01:47:26 s_kp_joint_reinit_s0 start {'cmd': 'joint', 'arm': 'kp', 'variant': 'reinit', 'head2': False, 'depth': 4, 'seed': 0, 'mode': 'if', 'eta': 0.03, 'epochs': 20, 'test': False, 'shared_depths': '4', 'probe_depths': '2,4', 'weights': '', 'tag': 's_kp_joint_reinit_s0'}
+12-05 01:48:35 s_kp_joint_reinit_s0 epoch 1 saved (43s)
+12-05 01:49:19 s_kp_joint_reinit_s0 epoch 2 saved (43s)
+12-05 01:50:53 s_kp_joint_reinit_s0 epoch 3 saved (68s)
+12-05 01:52:01 s_kp_joint_reinit_s0 epoch 4 saved (68s)
+12-05 01:53:09 s_kp_joint_reinit_s0 epoch 5 saved (68s)
+12-05 01:54:18 s_kp_joint_reinit_s0 epoch 6 saved (68s)
+12-05 01:55:26 s_kp_joint_reinit_s0 epoch 7 saved (68s)
+12-05 01:56:34 s_kp_joint_reinit_s0 epoch 8 saved (68s)
+12-05 01:57:42 s_kp_joint_reinit_s0 epoch 9 saved (68s)
+12-05 01:58:51 s_kp_joint_reinit_s0 epoch 10 saved (68s)
+12-05 01:59:59 s_kp_joint_reinit_s0 epoch 11 saved (68s)
+12-05 02:01:07 s_kp_joint_reinit_s0 epoch 12 saved (68s)
+12-05 02:02:16 s_kp_joint_reinit_s0 epoch 13 saved (68s)
+12-05 02:03:24 s_kp_joint_reinit_s0 epoch 14 saved (68s)
+12-05 02:04:32 s_kp_joint_reinit_s0 epoch 15 saved (68s)
+12-05 02:05:41 s_kp_joint_reinit_s0 epoch 16 saved (68s)
+12-05 02:06:49 s_kp_joint_reinit_s0 epoch 17 saved (68s)
+12-05 02:07:57 s_kp_joint_reinit_s0 epoch 18 saved (68s)
+12-05 02:09:05 s_kp_joint_reinit_s0 epoch 19 saved (68s)
+12-05 02:10:14 s_kp_joint_reinit_s0 epoch 20 saved (69s)
+12-05 02:10:39 s_kp_joint_reinit_s0 layer info {"arm": "kp", "variant": "reinit", "head2": false, "layer": 1, "steps": 7040, "head_train_acc_last_epoch": 0.6278444444444444, "feedback_head_cosine": 0.9999999403953552, "filter_cosine_to_init_mean": 0.1781357377767563}
+12-05 02:10:39 s_kp_joint_reinit_s0 layer info {"arm": "kp", "variant": "reinit", "head2": false, "layer": 2, "steps": 6336, "head_train_acc_last_epoch": 0.6642888888888889, "feedback_head_cosine": 1.0, "filter_cosine_to_init_mean": 0.16198211908340454}
+12-05 02:10:39 s_kp_joint_reinit_s0 layer info {"arm": "kp", "variant": "reinit", "head2": false, "layer": 3, "steps": 6336, "head_train_acc_last_epoch": 0.6830444444444445, "feedback_head_cosine": 1.0000001192092896, "filter_cosine_to_init_mean": 0.3085886836051941}
+12-05 02:10:39 s_kp_joint_reinit_s0 layer info {"arm": "kp", "variant": "reinit", "head2": false, "layer": 4, "steps": 6336, "head_train_acc_last_epoch": 0.6442222222222223, "feedback_head_cosine": 1.0, "filter_cosine_to_init_mean": 0.5402507781982422}
+12-05 02:12:59 s_kp_joint_reinit_s0 {"depth": 2, "logreg": {"val": 71.38, "train": 80.7911111111111, "lam": 0.03}}
+12-05 02:15:38 s_kp_joint_reinit_s0 {"depth": 4, "shared": {"val": 65.0}, "logreg": {"val": 73.9, "train": 86.92888888888889, "lam": 0.03}}
+12-05 02:15:38 s_kp_joint_reinit_s0 done
+12-05 02:15:38 s_kp_joint_reinit_s0 wall 1691s
+outputs/joint_fix/ref2b/t_kp_joint_s0.json: D4 logreg val 74.30 variant=none head2=False arm=kp eta=0.03
+outputs/joint_fix/results/s_kp_joint_lowlr_s0.json: D4 logreg val 74.40 variant=lowlr head2=False arm=kp eta=0.03
+outputs/joint_fix/results/s_kp_joint_stagger_s0.json: D4 logreg val 74.16 variant=stagger head2=False arm=kp eta=0.03
+outputs/joint_fix/results/s_kp_joint_reinit_s0.json: D4 logreg val 73.90 variant=reinit head2=False arm=kp eta=0.03
+12-05 02:15:38 FROZEN_B variant=none
+12-05 02:15:39 s_kp_joint_none_head2_s0 start {'cmd': 'joint', 'arm': 'kp', 'variant': 'none', 'head2': True, 'depth': 4, 'seed': 0, 'mode': 'if', 'eta': 0.03, 'epochs': 20, 'test': False, 'shared_depths': '4', 'probe_depths': '2,4', 'weights': '', 'tag': 's_kp_joint_none_head2_s0'}
+12-05 02:17:15 s_kp_joint_none_head2_s0 epoch 1 saved (70s)
+12-05 02:18:24 s_kp_joint_none_head2_s0 epoch 2 saved (69s)
+12-05 02:19:33 s_kp_joint_none_head2_s0 epoch 3 saved (69s)
+12-05 02:20:43 s_kp_joint_none_head2_s0 epoch 4 saved (69s)
+12-05 02:21:52 s_kp_joint_none_head2_s0 epoch 5 saved (69s)
+12-05 02:23:02 s_kp_joint_none_head2_s0 epoch 6 saved (69s)
+12-05 02:24:11 s_kp_joint_none_head2_s0 epoch 7 saved (69s)
+12-05 02:25:20 s_kp_joint_none_head2_s0 epoch 8 saved (69s)
+12-05 02:26:30 s_kp_joint_none_head2_s0 epoch 9 saved (69s)
+12-05 02:27:39 s_kp_joint_none_head2_s0 epoch 10 saved (69s)
+12-05 02:28:49 s_kp_joint_none_head2_s0 epoch 11 saved (69s)
+12-05 02:29:58 s_kp_joint_none_head2_s0 epoch 12 saved (69s)
+12-05 02:31:07 s_kp_joint_none_head2_s0 epoch 13 saved (69s)
+12-05 02:32:17 s_kp_joint_none_head2_s0 epoch 14 saved (69s)
+12-05 02:33:26 s_kp_joint_none_head2_s0 epoch 15 saved (69s)
+12-05 02:34:36 s_kp_joint_none_head2_s0 epoch 16 saved (69s)
+12-05 02:35:45 s_kp_joint_none_head2_s0 epoch 17 saved (69s)
+12-05 02:36:54 s_kp_joint_none_head2_s0 epoch 18 saved (69s)
+12-05 02:38:04 s_kp_joint_none_head2_s0 epoch 19 saved (69s)
+12-05 02:39:14 s_kp_joint_none_head2_s0 epoch 20 saved (70s)
+12-05 02:39:39 s_kp_joint_none_head2_s0 layer info {"arm": "kp", "variant": "none", "head2": true, "layer": 1, "steps": 7040, "head_train_acc_last_epoch": 0.7576222222222222, "filter_cosine_to_init_mean": 0.1631740778684616, "head2_b2_w2_cosine": 1.0, "head2_b1_w1_cosine": 1.0}
+12-05 02:39:39 s_kp_joint_none_head2_s0 layer info {"arm": "kp", "variant": "none", "head2": true, "layer": 2, "steps": 7040, "head_train_acc_last_epoch": 0.7723111111111111, "filter_cosine_to_init_mean": 0.08182480931282043, "head2_b2_w2_cosine": 1.0000001192092896, "head2_b1_w1_cosine": 1.0000001192092896}
+12-05 02:39:39 s_kp_joint_none_head2_s0 layer info {"arm": "kp", "variant": "none", "head2": true, "layer": 3, "steps": 7040, "head_train_acc_last_epoch": 0.7945777777777778, "filter_cosine_to_init_mean": 0.11995100229978561, "head2_b2_w2_cosine": 1.0, "head2_b1_w1_cosine": 1.0000001192092896}
+12-05 02:39:39 s_kp_joint_none_head2_s0 layer info {"arm": "kp", "variant": "none", "head2": true, "layer": 4, "steps": 7040, "head_train_acc_last_epoch": 0.7242222222222222, "filter_cosine_to_init_mean": 0.048931047320365906, "head2_b2_w2_cosine": 1.0, "head2_b1_w1_cosine": 1.0}
+12-05 02:41:23 s_kp_joint_none_head2_s0 {"depth": 2, "logreg": {"val": 69.44, "train": 83.06666666666666, "lam": 0.03}}
+12-05 02:43:09 s_kp_joint_none_head2_s0 {"depth": 4, "shared": {"val": 64.82}, "logreg": {"val": 72.7, "train": 92.22, "lam": 0.03}}
+12-05 02:43:09 s_kp_joint_none_head2_s0 done
+12-05 02:43:09 s_kp_joint_none_head2_s0 wall 1650s
+outputs/joint_fix/ref2b/t_kp_joint_s0.json: D4 logreg val 74.30 variant=none head2=False arm=kp eta=0.03
+outputs/joint_fix/results/s_kp_joint_none_head2_s0.json: D4 logreg val 72.70 variant=none head2=True arm=kp eta=0.03
+12-05 02:43:09 FROZEN_C head=head1 (on variant none)
+12-05 02:43:10 s_dfa_joint_eta0.003_s0 start {'cmd': 'joint', 'arm': 'dfa', 'variant': 'none', 'head2': False, 'depth': 4, 'seed': 0, 'mode': 'if', 'eta': 0.003, 'epochs': 20, 'test': False, 'shared_depths': '4', 'probe_depths': '2,4', 'weights': '', 'tag': 's_dfa_joint_eta0.003_s0'}
+12-05 02:44:44 s_dfa_joint_eta0.003_s0 epoch 1 saved (68s)
+12-05 02:45:52 s_dfa_joint_eta0.003_s0 epoch 2 saved (68s)
+12-05 02:47:00 s_dfa_joint_eta0.003_s0 epoch 3 saved (68s)
+12-05 02:48:07 s_dfa_joint_eta0.003_s0 epoch 4 saved (68s)
+12-05 02:49:15 s_dfa_joint_eta0.003_s0 epoch 5 saved (68s)
+12-05 02:50:23 s_dfa_joint_eta0.003_s0 epoch 6 saved (68s)
+12-05 02:51:31 s_dfa_joint_eta0.003_s0 epoch 7 saved (68s)
+12-05 02:52:39 s_dfa_joint_eta0.003_s0 epoch 8 saved (68s)
+12-05 02:53:47 s_dfa_joint_eta0.003_s0 epoch 9 saved (68s)
+12-05 02:54:55 s_dfa_joint_eta0.003_s0 epoch 10 saved (68s)
+12-05 02:56:03 s_dfa_joint_eta0.003_s0 epoch 11 saved (68s)
+12-05 02:57:10 s_dfa_joint_eta0.003_s0 epoch 12 saved (68s)
+12-05 02:58:18 s_dfa_joint_eta0.003_s0 epoch 13 saved (68s)
+12-05 02:59:26 s_dfa_joint_eta0.003_s0 epoch 14 saved (68s)
+12-05 03:00:34 s_dfa_joint_eta0.003_s0 epoch 15 saved (68s)
+12-05 03:01:42 s_dfa_joint_eta0.003_s0 epoch 16 saved (68s)
+12-05 03:02:50 s_dfa_joint_eta0.003_s0 epoch 17 saved (68s)
+12-05 03:03:57 s_dfa_joint_eta0.003_s0 epoch 18 saved (68s)
+12-05 03:05:05 s_dfa_joint_eta0.003_s0 epoch 19 saved (68s)
+12-05 03:06:14 s_dfa_joint_eta0.003_s0 epoch 20 saved (69s)
+12-05 03:06:39 s_dfa_joint_eta0.003_s0 layer info {"arm": "dfa", "variant": "none", "head2": false, "layer": 1, "steps": 7040, "head_train_acc_last_epoch": 0.5309111111111111, "feedback_head_cosine": 0.1185832992196083, "filter_cosine_to_init_mean": 0.40952563285827637}
+12-05 03:06:39 s_dfa_joint_eta0.003_s0 layer info {"arm": "dfa", "variant": "none", "head2": false, "layer": 2, "steps": 7040, "head_train_acc_last_epoch": 0.5069111111111111, "feedback_head_cosine": 0.15979152917861938, "filter_cosine_to_init_mean": 0.5608318448066711}
+12-05 03:06:39 s_dfa_joint_eta0.003_s0 layer info {"arm": "dfa", "variant": "none", "head2": false, "layer": 3, "steps": 7040, "head_train_acc_last_epoch": 0.4351777777777778, "feedback_head_cosine": 0.19099688529968262, "filter_cosine_to_init_mean": 0.7268598675727844}
+12-05 03:06:39 s_dfa_joint_eta0.003_s0 layer info {"arm": "dfa", "variant": "none", "head2": false, "layer": 4, "steps": 7040, "head_train_acc_last_epoch": 0.2533111111111111, "feedback_head_cosine": 0.29804301261901855, "filter_cosine_to_init_mean": 0.7235190868377686}
+12-05 03:09:04 s_dfa_joint_eta0.003_s0 {"depth": 2, "logreg": {"val": 63.02, "train": 76.07555555555555, "lam": 0.01}}
+12-05 03:12:14 s_dfa_joint_eta0.003_s0 {"depth": 4, "shared": {"val": 46.5}, "logreg": {"val": 62.54, "train": 75.21333333333334, "lam": 0.03}}
+12-05 03:12:14 s_dfa_joint_eta0.003_s0 done
+12-05 03:12:14 s_dfa_joint_eta0.003_s0 wall 1744s
+12-05 03:12:15 s_dfa_joint_eta0.01_s0 start {'cmd': 'joint', 'arm': 'dfa', 'variant': 'none', 'head2': False, 'depth': 4, 'seed': 0, 'mode': 'if', 'eta': 0.01, 'epochs': 20, 'test': False, 'shared_depths': '4', 'probe_depths': '2,4', 'weights': '', 'tag': 's_dfa_joint_eta0.01_s0'}
+12-05 03:13:49 s_dfa_joint_eta0.01_s0 epoch 1 saved (68s)
+12-05 03:14:57 s_dfa_joint_eta0.01_s0 epoch 2 saved (68s)
+12-05 03:16:05 s_dfa_joint_eta0.01_s0 epoch 3 saved (68s)
+12-05 03:17:13 s_dfa_joint_eta0.01_s0 epoch 4 saved (68s)
+12-05 03:18:21 s_dfa_joint_eta0.01_s0 epoch 5 saved (68s)
+12-05 03:19:29 s_dfa_joint_eta0.01_s0 epoch 6 saved (68s)
+12-05 03:20:37 s_dfa_joint_eta0.01_s0 epoch 7 saved (68s)
+12-05 03:21:44 s_dfa_joint_eta0.01_s0 epoch 8 saved (68s)
+12-05 03:22:52 s_dfa_joint_eta0.01_s0 epoch 9 saved (68s)
+12-05 03:24:00 s_dfa_joint_eta0.01_s0 epoch 10 saved (68s)
+12-05 03:25:08 s_dfa_joint_eta0.01_s0 epoch 11 saved (68s)
+12-05 03:26:16 s_dfa_joint_eta0.01_s0 epoch 12 saved (68s)
+12-05 03:27:24 s_dfa_joint_eta0.01_s0 epoch 13 saved (68s)
+12-05 03:28:32 s_dfa_joint_eta0.01_s0 epoch 14 saved (68s)
+12-05 03:29:40 s_dfa_joint_eta0.01_s0 epoch 15 saved (68s)
+12-05 03:30:48 s_dfa_joint_eta0.01_s0 epoch 16 saved (68s)
+12-05 03:31:56 s_dfa_joint_eta0.01_s0 epoch 17 saved (68s)
+12-05 03:33:04 s_dfa_joint_eta0.01_s0 epoch 18 saved (68s)
+12-05 03:34:11 s_dfa_joint_eta0.01_s0 epoch 19 saved (68s)
+12-05 03:35:20 s_dfa_joint_eta0.01_s0 epoch 20 saved (69s)
+12-05 03:35:45 s_dfa_joint_eta0.01_s0 layer info {"arm": "dfa", "variant": "none", "head2": false, "layer": 1, "steps": 7040, "head_train_acc_last_epoch": 0.5426888888888889, "feedback_head_cosine": 0.1455126404762268, "filter_cosine_to_init_mean": 0.13836242258548737}
+12-05 03:35:45 s_dfa_joint_eta0.01_s0 layer info {"arm": "dfa", "variant": "none", "head2": false, "layer": 2, "steps": 7040, "head_train_acc_last_epoch": 0.5498888888888889, "feedback_head_cosine": 0.18621274828910828, "filter_cosine_to_init_mean": 0.23923379182815552}
+12-05 03:35:45 s_dfa_joint_eta0.01_s0 layer info {"arm": "dfa", "variant": "none", "head2": false, "layer": 3, "steps": 7040, "head_train_acc_last_epoch": 0.5608888888888889, "feedback_head_cosine": 0.261630654335022, "filter_cosine_to_init_mean": 0.38647353649139404}
+12-05 03:35:45 s_dfa_joint_eta0.01_s0 layer info {"arm": "dfa", "variant": "none", "head2": false, "layer": 4, "steps": 7040, "head_train_acc_last_epoch": 0.5351333333333333, "feedback_head_cosine": 0.4461456537246704, "filter_cosine_to_init_mean": 0.3439711928367615}
+12-05 03:38:07 s_dfa_joint_eta0.01_s0 {"depth": 2, "logreg": {"val": 64.98, "train": 76.26444444444445, "lam": 0.01}}
+12-05 03:41:03 s_dfa_joint_eta0.01_s0 {"depth": 4, "shared": {"val": 52.68}, "logreg": {"val": 64.6, "train": 78.36666666666666, "lam": 0.03}}
+12-05 03:41:03 s_dfa_joint_eta0.01_s0 done
+12-05 03:41:03 s_dfa_joint_eta0.01_s0 wall 1728s
+outputs/joint_fix/results/s_dfa_joint_eta0.003_s0.json: D4 logreg val 62.54 variant=none head2=False arm=dfa eta=0.003
+outputs/joint_fix/results/s_dfa_joint_eta0.01_s0.json: D4 logreg val 64.60 variant=none head2=False arm=dfa eta=0.01
+outputs/joint_fix/ref2b/t_dfa_joint_s0.json: D4 logreg val 65.52 variant=none head2=False arm=dfa eta=0.03
+12-05 03:41:03 FROZEN_D dfa eta=0.03
+12-05 03:41:04 t_dfa_joint_eta0.03_s1 start {'cmd': 'joint', 'arm': 'dfa', 'variant': 'none', 'head2': False, 'depth': 4, 'seed': 1, 'mode': 'if', 'eta': 0.03, 'epochs': 20, 'test': True, 'shared_depths': '1,2,3,4', 'probe_depths': '2,4', 'weights': '', 'tag': 't_dfa_joint_eta0.03_s1'}
+12-05 03:42:38 t_dfa_joint_eta0.03_s1 epoch 1 saved (68s)
+12-05 03:43:46 t_dfa_joint_eta0.03_s1 epoch 2 saved (68s)
+12-05 03:44:54 t_dfa_joint_eta0.03_s1 epoch 3 saved (68s)
+12-05 03:46:02 t_dfa_joint_eta0.03_s1 epoch 4 saved (68s)
+12-05 03:47:09 t_dfa_joint_eta0.03_s1 epoch 5 saved (68s)
+12-05 03:48:17 t_dfa_joint_eta0.03_s1 epoch 6 saved (68s)
+12-05 03:49:25 t_dfa_joint_eta0.03_s1 epoch 7 saved (68s)
+12-05 03:50:33 t_dfa_joint_eta0.03_s1 epoch 8 saved (68s)
+12-05 03:51:41 t_dfa_joint_eta0.03_s1 epoch 9 saved (68s)
+12-05 03:52:49 t_dfa_joint_eta0.03_s1 epoch 10 saved (68s)
+12-05 03:53:57 t_dfa_joint_eta0.03_s1 epoch 11 saved (68s)
+12-05 03:55:05 t_dfa_joint_eta0.03_s1 epoch 12 saved (68s)
+12-05 03:56:13 t_dfa_joint_eta0.03_s1 epoch 13 saved (68s)
+12-05 03:57:20 t_dfa_joint_eta0.03_s1 epoch 14 saved (68s)
+12-05 03:58:28 t_dfa_joint_eta0.03_s1 epoch 15 saved (68s)
+12-05 03:59:36 t_dfa_joint_eta0.03_s1 epoch 16 saved (68s)
+12-05 04:00:44 t_dfa_joint_eta0.03_s1 epoch 17 saved (68s)
+12-05 04:01:52 t_dfa_joint_eta0.03_s1 epoch 18 saved (68s)
+12-05 04:03:00 t_dfa_joint_eta0.03_s1 epoch 19 saved (68s)
+12-05 04:04:09 t_dfa_joint_eta0.03_s1 epoch 20 saved (69s)
+12-05 04:04:33 t_dfa_joint_eta0.03_s1 layer info {"arm": "dfa", "variant": "none", "head2": false, "layer": 1, "steps": 7040, "head_train_acc_last_epoch": 0.5491555555555555, "feedback_head_cosine": 0.1420290768146515, "filter_cosine_to_init_mean": 0.07730430364608765}
+12-05 04:04:33 t_dfa_joint_eta0.03_s1 layer info {"arm": "dfa", "variant": "none", "head2": false, "layer": 2, "steps": 7040, "head_train_acc_last_epoch": 0.5594444444444444, "feedback_head_cosine": 0.1821596324443817, "filter_cosine_to_init_mean": 0.18974727392196655}
+12-05 04:04:33 t_dfa_joint_eta0.03_s1 layer info {"arm": "dfa", "variant": "none", "head2": false, "layer": 3, "steps": 7040, "head_train_acc_last_epoch": 0.5959777777777778, "feedback_head_cosine": 0.2910887598991394, "filter_cosine_to_init_mean": 0.22571784257888794}
+12-05 04:04:33 t_dfa_joint_eta0.03_s1 layer info {"arm": "dfa", "variant": "none", "head2": false, "layer": 4, "steps": 7040, "head_train_acc_last_epoch": 0.6121111111111112, "feedback_head_cosine": 0.5202630758285522, "filter_cosine_to_init_mean": 0.16427576541900635}
+12-05 04:05:32 t_dfa_joint_eta0.03_s1 {"depth": 1, "shared": {"val": 50.56, "test": 49.7}}
+12-05 04:07:21 t_dfa_joint_eta0.03_s1 {"depth": 2, "shared": {"val": 51.72, "test": 51.06}, "logreg": {"val": 64.9, "test": 64.32, "train": 76.24888888888889, "lam": 0.01}}
+12-05 04:07:34 t_dfa_joint_eta0.03_s1 {"depth": 3, "shared": {"val": 53.28, "test": 53.35}}
+12-05 04:10:29 t_dfa_joint_eta0.03_s1 {"depth": 4, "shared": {"val": 54.46, "test": 55.01}, "logreg": {"val": 65.64, "test": 64.72, "train": 80.58, "lam": 0.03}}
+12-05 04:10:29 t_dfa_joint_eta0.03_s1 done
+12-05 04:10:29 t_dfa_joint_eta0.03_s1 wall 1765s
+12-05 04:10:30 t_dfa_joint_eta0.03_s2 start {'cmd': 'joint', 'arm': 'dfa', 'variant': 'none', 'head2': False, 'depth': 4, 'seed': 2, 'mode': 'if', 'eta': 0.03, 'epochs': 20, 'test': True, 'shared_depths': '1,2,3,4', 'probe_depths': '2,4', 'weights': '', 'tag': 't_dfa_joint_eta0.03_s2'}
+12-05 04:12:04 t_dfa_joint_eta0.03_s2 epoch 1 saved (68s)
+12-05 04:13:11 t_dfa_joint_eta0.03_s2 epoch 2 saved (68s)
+12-05 04:14:19 t_dfa_joint_eta0.03_s2 epoch 3 saved (68s)
+12-05 04:15:27 t_dfa_joint_eta0.03_s2 epoch 4 saved (68s)
+12-05 04:16:35 t_dfa_joint_eta0.03_s2 epoch 5 saved (68s)
+12-05 04:17:42 t_dfa_joint_eta0.03_s2 epoch 6 saved (68s)
+12-05 04:18:50 t_dfa_joint_eta0.03_s2 epoch 7 saved (68s)
+12-05 04:19:58 t_dfa_joint_eta0.03_s2 epoch 8 saved (68s)
+12-05 04:21:06 t_dfa_joint_eta0.03_s2 epoch 9 saved (68s)
+12-05 04:22:13 t_dfa_joint_eta0.03_s2 epoch 10 saved (68s)
+12-05 04:23:21 t_dfa_joint_eta0.03_s2 epoch 11 saved (68s)
+12-05 04:24:29 t_dfa_joint_eta0.03_s2 epoch 12 saved (68s)
+12-05 04:25:37 t_dfa_joint_eta0.03_s2 epoch 13 saved (68s)
+12-05 04:26:44 t_dfa_joint_eta0.03_s2 epoch 14 saved (68s)
+12-05 04:27:52 t_dfa_joint_eta0.03_s2 epoch 15 saved (68s)
+12-05 04:29:00 t_dfa_joint_eta0.03_s2 epoch 16 saved (68s)
+12-05 04:30:08 t_dfa_joint_eta0.03_s2 epoch 17 saved (68s)
+12-05 04:31:15 t_dfa_joint_eta0.03_s2 epoch 18 saved (68s)
+12-05 04:32:23 t_dfa_joint_eta0.03_s2 epoch 19 saved (68s)
+12-05 04:33:32 t_dfa_joint_eta0.03_s2 epoch 20 saved (69s)
+12-05 04:33:57 t_dfa_joint_eta0.03_s2 layer info {"arm": "dfa", "variant": "none", "head2": false, "layer": 1, "steps": 7040, "head_train_acc_last_epoch": 0.5596444444444445, "feedback_head_cosine": 0.1541997343301773, "filter_cosine_to_init_mean": 0.09304919093847275}
+12-05 04:33:57 t_dfa_joint_eta0.03_s2 layer info {"arm": "dfa", "variant": "none", "head2": false, "layer": 2, "steps": 7040, "head_train_acc_last_epoch": 0.5648666666666666, "feedback_head_cosine": 0.18351514637470245, "filter_cosine_to_init_mean": 0.13349345326423645}
+12-05 04:33:57 t_dfa_joint_eta0.03_s2 layer info {"arm": "dfa", "variant": "none", "head2": false, "layer": 3, "steps": 7040, "head_train_acc_last_epoch": 0.5883555555555555, "feedback_head_cosine": 0.28798604011535645, "filter_cosine_to_init_mean": 0.25840356945991516}
+12-05 04:33:57 t_dfa_joint_eta0.03_s2 layer info {"arm": "dfa", "variant": "none", "head2": false, "layer": 4, "steps": 7040, "head_train_acc_last_epoch": 0.5987555555555556, "feedback_head_cosine": 0.48578232526779175, "filter_cosine_to_init_mean": 0.0978115126490593}
+12-05 04:34:56 t_dfa_joint_eta0.03_s2 {"depth": 1, "shared": {"val": 51.26, "test": 51.19}}
+12-05 04:36:45 t_dfa_joint_eta0.03_s2 {"depth": 2, "shared": {"val": 52.66, "test": 52.03}, "logreg": {"val": 66.28, "test": 64.64, "train": 77.21333333333334, "lam": 0.01}}
+12-05 04:36:59 t_dfa_joint_eta0.03_s2 {"depth": 3, "shared": {"val": 53.56, "test": 53.55}}
+12-05 04:40:04 t_dfa_joint_eta0.03_s2 {"depth": 4, "shared": {"val": 55.26, "test": 54.98}, "logreg": {"val": 66.2, "test": 65.69, "train": 80.9088888888889, "lam": 0.03}}
+12-05 04:40:04 t_dfa_joint_eta0.03_s2 done
+12-05 04:40:04 t_dfa_joint_eta0.03_s2 wall 1774s
+12-05 04:40:05 t_kp_greedy20_head2_s0 start {'cmd': 'greedy2', 'arm': 'kp', 'variant': 'none', 'head2': False, 'depth': 4, 'seed': 0, 'mode': 'if', 'eta': 0.03, 'epochs': 20, 'test': True, 'shared_depths': '1,2,3,4', 'probe_depths': '2,4', 'weights': '', 'tag': 't_kp_greedy20_head2_s0'}
+12-05 04:40:49 t_kp_greedy20_head2_s0 layer 1 epoch 1 saved (44s)
+12-05 04:41:33 t_kp_greedy20_head2_s0 layer 1 epoch 2 saved (44s)
+12-05 04:42:17 t_kp_greedy20_head2_s0 layer 1 epoch 3 saved (44s)
+12-05 04:43:01 t_kp_greedy20_head2_s0 layer 1 epoch 4 saved (44s)
+12-05 04:43:45 t_kp_greedy20_head2_s0 layer 1 epoch 5 saved (44s)
+12-05 04:44:28 t_kp_greedy20_head2_s0 layer 1 epoch 6 saved (44s)
+12-05 04:45:12 t_kp_greedy20_head2_s0 layer 1 epoch 7 saved (44s)
+12-05 04:45:56 t_kp_greedy20_head2_s0 layer 1 epoch 8 saved (44s)
+12-05 04:46:40 t_kp_greedy20_head2_s0 layer 1 epoch 9 saved (44s)
+12-05 04:47:24 t_kp_greedy20_head2_s0 layer 1 epoch 10 saved (44s)
+12-05 04:48:08 t_kp_greedy20_head2_s0 layer 1 epoch 11 saved (44s)
+12-05 04:48:51 t_kp_greedy20_head2_s0 layer 1 epoch 12 saved (44s)
+12-05 04:49:35 t_kp_greedy20_head2_s0 layer 1 epoch 13 saved (44s)
+12-05 04:50:19 t_kp_greedy20_head2_s0 layer 1 epoch 14 saved (44s)
+12-05 04:51:03 t_kp_greedy20_head2_s0 layer 1 epoch 15 saved (44s)
+12-05 04:51:47 t_kp_greedy20_head2_s0 layer 1 epoch 16 saved (44s)
+12-05 04:52:31 t_kp_greedy20_head2_s0 layer 1 epoch 17 saved (44s)
+12-05 04:53:15 t_kp_greedy20_head2_s0 layer 1 epoch 18 saved (44s)
+12-05 04:53:59 t_kp_greedy20_head2_s0 layer 1 epoch 19 saved (44s)
+12-05 04:54:44 t_kp_greedy20_head2_s0 layer 1 complete, epoch 0 saved (46s)
+12-05 04:55:31 t_kp_greedy20_head2_s0 layer 2 epoch 1 saved (47s)
+12-05 04:56:18 t_kp_greedy20_head2_s0 layer 2 epoch 2 saved (47s)
+12-05 04:57:05 t_kp_greedy20_head2_s0 layer 2 epoch 3 saved (47s)
+12-05 04:57:52 t_kp_greedy20_head2_s0 layer 2 epoch 4 saved (47s)
+12-05 04:58:38 t_kp_greedy20_head2_s0 layer 2 epoch 5 saved (47s)
+12-05 04:59:25 t_kp_greedy20_head2_s0 layer 2 epoch 6 saved (47s)
+12-05 05:00:12 t_kp_greedy20_head2_s0 layer 2 epoch 7 saved (47s)
+12-05 05:00:58 t_kp_greedy20_head2_s0 layer 2 epoch 8 saved (47s)
+12-05 05:01:45 t_kp_greedy20_head2_s0 layer 2 epoch 9 saved (47s)
+12-05 05:02:32 t_kp_greedy20_head2_s0 layer 2 epoch 10 saved (47s)
+12-05 05:03:19 t_kp_greedy20_head2_s0 layer 2 epoch 11 saved (47s)
+12-05 05:04:05 t_kp_greedy20_head2_s0 layer 2 epoch 12 saved (47s)
+12-05 05:04:52 t_kp_greedy20_head2_s0 layer 2 epoch 13 saved (47s)
+12-05 05:05:39 t_kp_greedy20_head2_s0 layer 2 epoch 14 saved (47s)
+12-05 05:06:25 t_kp_greedy20_head2_s0 layer 2 epoch 15 saved (47s)
+12-05 05:07:12 t_kp_greedy20_head2_s0 layer 2 epoch 16 saved (47s)
+12-05 05:07:59 t_kp_greedy20_head2_s0 layer 2 epoch 17 saved (47s)
+12-05 05:08:46 t_kp_greedy20_head2_s0 layer 2 epoch 18 saved (47s)
+12-05 05:09:32 t_kp_greedy20_head2_s0 layer 2 epoch 19 saved (47s)
+12-05 05:10:27 t_kp_greedy20_head2_s0 layer 2 complete, epoch 0 saved (55s)
+12-05 05:11:08 t_kp_greedy20_head2_s0 layer 3 epoch 1 saved (41s)
+12-05 05:11:50 t_kp_greedy20_head2_s0 layer 3 epoch 2 saved (41s)
+12-05 05:12:31 t_kp_greedy20_head2_s0 layer 3 epoch 3 saved (41s)
+12-05 05:13:12 t_kp_greedy20_head2_s0 layer 3 epoch 4 saved (41s)
+12-05 05:13:53 t_kp_greedy20_head2_s0 layer 3 epoch 5 saved (41s)
+12-05 05:14:34 t_kp_greedy20_head2_s0 layer 3 epoch 6 saved (41s)
+12-05 05:15:15 t_kp_greedy20_head2_s0 layer 3 epoch 7 saved (41s)
+12-05 05:15:57 t_kp_greedy20_head2_s0 layer 3 epoch 8 saved (41s)
+12-05 05:16:38 t_kp_greedy20_head2_s0 layer 3 epoch 9 saved (41s)
+12-05 05:17:19 t_kp_greedy20_head2_s0 layer 3 epoch 10 saved (41s)
+12-05 05:18:00 t_kp_greedy20_head2_s0 layer 3 epoch 11 saved (41s)
+12-05 05:18:41 t_kp_greedy20_head2_s0 layer 3 epoch 12 saved (41s)
+12-05 05:19:22 t_kp_greedy20_head2_s0 layer 3 epoch 13 saved (41s)
+12-05 05:20:04 t_kp_greedy20_head2_s0 layer 3 epoch 14 saved (41s)
+12-05 05:20:45 t_kp_greedy20_head2_s0 layer 3 epoch 15 saved (41s)
+12-05 05:21:26 t_kp_greedy20_head2_s0 layer 3 epoch 16 saved (41s)
+12-05 05:22:07 t_kp_greedy20_head2_s0 layer 3 epoch 17 saved (41s)
+12-05 05:22:48 t_kp_greedy20_head2_s0 layer 3 epoch 18 saved (41s)
+12-05 05:23:30 t_kp_greedy20_head2_s0 layer 3 epoch 19 saved (41s)
+12-05 05:24:19 t_kp_greedy20_head2_s0 layer 3 complete, epoch 0 saved (50s)
+12-05 05:24:59 t_kp_greedy20_head2_s0 layer 4 epoch 1 saved (39s)
+12-05 05:25:38 t_kp_greedy20_head2_s0 layer 4 epoch 2 saved (39s)
+12-05 05:26:18 t_kp_greedy20_head2_s0 layer 4 epoch 3 saved (39s)
+12-05 05:26:57 t_kp_greedy20_head2_s0 layer 4 epoch 4 saved (39s)
+12-05 05:27:37 t_kp_greedy20_head2_s0 layer 4 epoch 5 saved (39s)
+12-05 05:28:16 t_kp_greedy20_head2_s0 layer 4 epoch 6 saved (39s)
+12-05 05:28:55 t_kp_greedy20_head2_s0 layer 4 epoch 7 saved (39s)
+12-05 05:29:35 t_kp_greedy20_head2_s0 layer 4 epoch 8 saved (39s)
+12-05 05:30:14 t_kp_greedy20_head2_s0 layer 4 epoch 9 saved (39s)
+12-05 05:30:53 t_kp_greedy20_head2_s0 layer 4 epoch 10 saved (39s)
+12-05 05:31:33 t_kp_greedy20_head2_s0 layer 4 epoch 11 saved (39s)
+12-05 05:32:12 t_kp_greedy20_head2_s0 layer 4 epoch 12 saved (39s)
+12-05 05:32:52 t_kp_greedy20_head2_s0 layer 4 epoch 13 saved (39s)
+12-05 05:33:31 t_kp_greedy20_head2_s0 layer 4 epoch 14 saved (39s)
+12-05 05:34:10 t_kp_greedy20_head2_s0 layer 4 epoch 15 saved (39s)
+12-05 05:34:50 t_kp_greedy20_head2_s0 layer 4 epoch 16 saved (39s)
+12-05 05:35:29 t_kp_greedy20_head2_s0 layer 4 epoch 17 saved (39s)
+12-05 05:36:08 t_kp_greedy20_head2_s0 layer 4 epoch 18 saved (39s)
+12-05 05:36:48 t_kp_greedy20_head2_s0 layer 4 epoch 19 saved (39s)
+12-05 05:37:36 t_kp_greedy20_head2_s0 layer 4 complete, epoch 0 saved (48s)
+12-05 05:37:36 t_kp_greedy20_head2_s0 layer info {"arm": "kp", "variant": "greedy", "head2": true, "layer": 1, "steps": 7040, "head_train_acc_last_epoch": 0.7576222222222222, "filter_cosine_to_init_mean": 0.1631740778684616, "head2_b2_w2_cosine": 1.0, "head2_b1_w1_cosine": 1.0}
+12-05 05:37:36 t_kp_greedy20_head2_s0 layer info {"arm": "kp", "variant": "greedy", "head2": true, "layer": 2, "steps": 7040, "head_train_acc_last_epoch": 0.8001555555555555, "filter_cosine_to_init_mean": 0.06882166862487793, "head2_b2_w2_cosine": 1.0, "head2_b1_w1_cosine": 1.0}
+12-05 05:37:36 t_kp_greedy20_head2_s0 layer info {"arm": "kp", "variant": "greedy", "head2": true, "layer": 3, "steps": 7040, "head_train_acc_last_epoch": 0.8810666666666667, "filter_cosine_to_init_mean": 0.13231448829174042, "head2_b2_w2_cosine": 1.0000001192092896, "head2_b1_w1_cosine": 1.0000001192092896}
+12-05 05:37:36 t_kp_greedy20_head2_s0 layer info {"arm": "kp", "variant": "greedy", "head2": true, "layer": 4, "steps": 7040, "head_train_acc_last_epoch": 0.9032, "filter_cosine_to_init_mean": 0.019938260316848755, "head2_b2_w2_cosine": 0.9999998807907104, "head2_b1_w1_cosine": 1.0000001192092896}
+12-05 05:38:35 t_kp_greedy20_head2_s0 {"depth": 1, "shared": {"val": 59.86, "test": 59.26}}
+12-05 05:39:42 t_kp_greedy20_head2_s0 {"depth": 2, "shared": {"val": 62.74, "test": 62.2}, "logreg": {"val": 70.58, "test": 70.37, "train": 84.29777777777778, "lam": 0.03}}
+12-05 05:39:55 t_kp_greedy20_head2_s0 {"depth": 3, "shared": {"val": 66.18, "test": 66.26}}
+12-05 05:41:21 t_kp_greedy20_head2_s0 {"depth": 4, "shared": {"val": 68.62, "test": 68.41}, "logreg": {"val": 76.12, "test": 75.5, "train": 97.49555555555555, "lam": 0.03}}
+12-05 05:41:21 t_kp_greedy20_head2_s0 done
+12-05 05:41:21 t_kp_greedy20_head2_s0 wall 3675s
+12-05 05:41:21 ALL_DONE

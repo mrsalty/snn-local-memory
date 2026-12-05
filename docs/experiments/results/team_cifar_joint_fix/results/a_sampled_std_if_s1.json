@@ -1,0 +1,186 @@
+{
+ "config": {
+  "mode": "if",
+  "steps": 4,
+  "theta": 2.0,
+  "epochs": 5,
+  "batch": 128,
+  "eta": 0.03,
+  "head_lr": 32.0,
+  "head_eps": 1.0,
+  "wd": 0.002,
+  "b_init": 0.01,
+  "stat_momentum": 0.99,
+  "bn_momentum": 0.9,
+  "rms_momentum": 0.99,
+  "calib_images": 10000,
+  "device": "mps"
+ },
+ "args": {
+  "cmd": "reprobe",
+  "arm": "sampled_std",
+  "variant": "none",
+  "head2": false,
+  "depth": 4,
+  "seed": 1,
+  "mode": "if",
+  "eta": 0.03,
+  "epochs": 20,
+  "test": true,
+  "shared_depths": "",
+  "probe_depths": "2,4",
+  "weights": "<step-2a worktree>/outputs/std_ladder/weights/c_sampled_std_if_s1.pt",
+  "tag": "a_sampled_std_if_s1"
+ },
+ "probe": {
+  "probe": "multinomial logistic regression + bias, standardised, L-BFGS full batch",
+  "lambdas": [
+   0.1,
+   0.03,
+   0.01,
+   0.001,
+   0.0001
+  ],
+  "max_iter_per_lambda": 500,
+  "select": "val accuracy",
+  "warm_start": "largest lam first"
+ },
+ "rows": [
+  {
+   "tag": "a_sampled_std_if_s1",
+   "regime": "step2a_greedy5",
+   "arm": "sampled_std",
+   "seed": 1,
+   "mode": "if",
+   "depth": 2,
+   "features": 8192,
+   "logreg": {
+    "lam": 0.01,
+    "loss": 1.0661855936050415,
+    "grad_norm": 0.0025675997603684664,
+    "n_iter": 313,
+    "train": 71.98222222222222,
+    "val": 60.82,
+    "test": 60.87,
+    "per_lambda": [
+     {
+      "lam": 0.1,
+      "loss": 1.4312238693237305,
+      "grad_norm": 0.0027901746798306704,
+      "n_iter": 251,
+      "train": 58.57111111111111,
+      "val": 55.5,
+      "test": 54.9
+     },
+     {
+      "lam": 0.03,
+      "loss": 1.243840217590332,
+      "grad_norm": 0.020180808380246162,
+      "n_iter": 172,
+      "train": 65.12666666666667,
+      "val": 59.04,
+      "test": 59.1
+     },
+     {
+      "lam": 0.01,
+      "loss": 1.0661855936050415,
+      "grad_norm": 0.0025675997603684664,
+      "n_iter": 313,
+      "train": 71.98222222222222,
+      "val": 60.82,
+      "test": 60.87
+     },
+     {
+      "lam": 0.001,
+      "loss": 0.6588166952133179,
+      "grad_norm": 0.03422786295413971,
+      "n_iter": 500,
+      "train": 88.50444444444445,
+      "val": 59.24,
+      "test": 58.82
+     },
+     {
+      "lam": 0.0001,
+      "loss": 0.2911298871040344,
+      "grad_norm": 0.03877715393900871,
+      "n_iter": 500,
+      "train": 99.26,
+      "val": 53.84,
+      "test": 53.86
+     }
+    ],
+    "lam_at_grid_edge": false,
+    "probe_seconds": 199.92806315422058
+   }
+  },
+  {
+   "tag": "a_sampled_std_if_s1",
+   "regime": "step2a_greedy5",
+   "arm": "sampled_std",
+   "seed": 1,
+   "mode": "if",
+   "depth": 4,
+   "features": 13312,
+   "logreg": {
+    "lam": 0.01,
+    "loss": 0.9964733719825745,
+    "grad_norm": 0.0037008454091846943,
+    "n_iter": 408,
+    "train": 76.54222222222222,
+    "val": 60.68,
+    "test": 60.38,
+    "per_lambda": [
+     {
+      "lam": 0.1,
+      "loss": 1.4002058506011963,
+      "grad_norm": 0.0148705393075943,
+      "n_iter": 331,
+      "train": 60.36888888888889,
+      "val": 55.76,
+      "test": 55.53
+     },
+     {
+      "lam": 0.03,
+      "loss": 1.1979621648788452,
+      "grad_norm": 0.004380346275866032,
+      "n_iter": 278,
+      "train": 67.86444444444444,
+      "val": 59.3,
+      "test": 58.89
+     },
+     {
+      "lam": 0.01,
+      "loss": 0.9964733719825745,
+      "grad_norm": 0.0037008454091846943,
+      "n_iter": 408,
+      "train": 76.54222222222222,
+      "val": 60.68,
+      "test": 60.38
+     },
+     {
+      "lam": 0.001,
+      "loss": 0.5223152041435242,
+      "grad_norm": 0.038381028920412064,
+      "n_iter": 500,
+      "train": 96.12444444444445,
+      "val": 58.46,
+      "test": 57.85
+     },
+     {
+      "lam": 0.0001,
+      "loss": 0.16913962364196777,
+      "grad_norm": 0.021226532757282257,
+      "n_iter": 500,
+      "train": 99.92,
+      "val": 54.92,
+      "test": 55.18
+     }
+    ],
+    "lam_at_grid_edge": false,
+    "probe_seconds": 333.8613328933716
+   }
+  }
+ ],
+ "encode_seconds": 98.77982187271118,
+ "done": true
+}

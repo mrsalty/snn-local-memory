@@ -1,0 +1,291 @@
+{
+ "config": {
+  "mode": "if",
+  "steps": 4,
+  "theta": 2.0,
+  "epochs": 20,
+  "batch": 128,
+  "eta": 0.03,
+  "head_lr": 32.0,
+  "head_eps": 1.0,
+  "wd": 0.002,
+  "b_init": 0.01,
+  "stat_momentum": 0.99,
+  "bn_momentum": 0.9,
+  "rms_momentum": 0.99,
+  "calib_images": 10000,
+  "device": "mps"
+ },
+ "args": {
+  "cmd": "joint",
+  "arm": "dfa",
+  "variant": "none",
+  "head2": false,
+  "depth": 4,
+  "seed": 2,
+  "mode": "if",
+  "eta": 0.03,
+  "epochs": 20,
+  "test": true,
+  "shared_depths": "1,2,3,4",
+  "probe_depths": "2,4",
+  "weights": "",
+  "tag": "t_dfa_joint_eta0.03_s2"
+ },
+ "readout_shared": {
+  "rule": "softmax-delta (normalised)",
+  "epochs": 20,
+  "lr": 0.5,
+  "eps": 1.0,
+  "batch": 128,
+  "standardise": "train mean/std"
+ },
+ "probe": {
+  "probe": "multinomial logistic regression + bias, standardised, L-BFGS full batch",
+  "lambdas": [
+   0.1,
+   0.03,
+   0.01,
+   0.001,
+   0.0001
+  ],
+  "max_iter_per_lambda": 500,
+  "select": "val accuracy",
+  "warm_start": "largest lam first"
+ },
+ "layer_info": [
+  {
+   "arm": "dfa",
+   "variant": "none",
+   "head2": false,
+   "layer": 1,
+   "steps": 7040,
+   "head_train_acc_last_epoch": 0.5596444444444445,
+   "feedback_head_cosine": 0.1541997343301773,
+   "filter_cosine_to_init_mean": 0.09304919093847275
+  },
+  {
+   "arm": "dfa",
+   "variant": "none",
+   "head2": false,
+   "layer": 2,
+   "steps": 7040,
+   "head_train_acc_last_epoch": 0.5648666666666666,
+   "feedback_head_cosine": 0.18351514637470245,
+   "filter_cosine_to_init_mean": 0.13349345326423645
+  },
+  {
+   "arm": "dfa",
+   "variant": "none",
+   "head2": false,
+   "layer": 3,
+   "steps": 7040,
+   "head_train_acc_last_epoch": 0.5883555555555555,
+   "feedback_head_cosine": 0.28798604011535645,
+   "filter_cosine_to_init_mean": 0.25840356945991516
+  },
+  {
+   "arm": "dfa",
+   "variant": "none",
+   "head2": false,
+   "layer": 4,
+   "steps": 7040,
+   "head_train_acc_last_epoch": 0.5987555555555556,
+   "feedback_head_cosine": 0.48578232526779175,
+   "filter_cosine_to_init_mean": 0.0978115126490593
+  }
+ ],
+ "train_seconds_this_launch": 1381.1410779953003,
+ "rows": [
+  {
+   "tag": "t_dfa_joint_eta0.03_s2",
+   "regime": "joint",
+   "arm": "dfa",
+   "variant": "none",
+   "head2": false,
+   "seed": 2,
+   "mode": "if",
+   "eta": 0.03,
+   "epochs": 20,
+   "depth": 1,
+   "features": 4096,
+   "shared": {
+    "val": 51.26,
+    "test": 51.19,
+    "seconds": 6.430302858352661
+   }
+  },
+  {
+   "tag": "t_dfa_joint_eta0.03_s2",
+   "regime": "joint",
+   "arm": "dfa",
+   "variant": "none",
+   "head2": false,
+   "seed": 2,
+   "mode": "if",
+   "eta": 0.03,
+   "epochs": 20,
+   "depth": 2,
+   "features": 8192,
+   "shared": {
+    "val": 52.66,
+    "test": 52.03,
+    "seconds": 9.382918119430542
+   },
+   "logreg": {
+    "lam": 0.01,
+    "loss": 0.8613733053207397,
+    "grad_norm": 0.0022410117089748383,
+    "n_iter": 228,
+    "train": 77.21333333333334,
+    "val": 66.28,
+    "test": 64.64,
+    "per_lambda": [
+     {
+      "lam": 0.1,
+      "loss": 1.171812653541565,
+      "grad_norm": 0.0027309407014399767,
+      "n_iter": 205,
+      "train": 66.84,
+      "val": 63.72,
+      "test": 63.22
+     },
+     {
+      "lam": 0.03,
+      "loss": 1.006537675857544,
+      "grad_norm": 0.0022387304343283176,
+      "n_iter": 194,
+      "train": 71.95777777777778,
+      "val": 65.62,
+      "test": 64.81
+     },
+     {
+      "lam": 0.01,
+      "loss": 0.8613733053207397,
+      "grad_norm": 0.0022410117089748383,
+      "n_iter": 228,
+      "train": 77.21333333333334,
+      "val": 66.28,
+      "test": 64.64
+     },
+     {
+      "lam": 0.001,
+      "loss": 0.5391782522201538,
+      "grad_norm": 0.0049579995684325695,
+      "n_iter": 500,
+      "train": 90.06666666666666,
+      "val": 62.32,
+      "test": 61.78
+     },
+     {
+      "lam": 0.0001,
+      "loss": 0.23483097553253174,
+      "grad_norm": 0.010113283060491085,
+      "n_iter": 500,
+      "train": 99.66222222222223,
+      "val": 57.72,
+      "test": 56.77
+     }
+    ],
+    "lam_at_grid_edge": false,
+    "probe_seconds": 100.3105309009552
+   }
+  },
+  {
+   "tag": "t_dfa_joint_eta0.03_s2",
+   "regime": "joint",
+   "arm": "dfa",
+   "variant": "none",
+   "head2": false,
+   "seed": 2,
+   "mode": "if",
+   "eta": 0.03,
+   "epochs": 20,
+   "depth": 3,
+   "features": 12288,
+   "shared": {
+    "val": 53.56,
+    "test": 53.55,
+    "seconds": 13.837939977645874
+   }
+  },
+  {
+   "tag": "t_dfa_joint_eta0.03_s2",
+   "regime": "joint",
+   "arm": "dfa",
+   "variant": "none",
+   "head2": false,
+   "seed": 2,
+   "mode": "if",
+   "eta": 0.03,
+   "epochs": 20,
+   "depth": 4,
+   "features": 13312,
+   "shared": {
+    "val": 55.26,
+    "test": 54.98,
+    "seconds": 13.046578884124756
+   },
+   "logreg": {
+    "lam": 0.03,
+    "loss": 0.8094007968902588,
+    "grad_norm": 0.004158367868512869,
+    "n_iter": 264,
+    "train": 80.9088888888889,
+    "val": 66.2,
+    "test": 65.69,
+    "per_lambda": [
+     {
+      "lam": 0.1,
+      "loss": 0.9976236820220947,
+      "grad_norm": 0.0022073017898947,
+      "n_iter": 267,
+      "train": 73.24444444444444,
+      "val": 65.62,
+      "test": 64.85
+     },
+     {
+      "lam": 0.03,
+      "loss": 0.8094007968902588,
+      "grad_norm": 0.004158367868512869,
+      "n_iter": 264,
+      "train": 80.9088888888889,
+      "val": 66.2,
+      "test": 65.69
+     },
+     {
+      "lam": 0.01,
+      "loss": 0.6252787113189697,
+      "grad_norm": 0.0015479405410587788,
+      "n_iter": 295,
+      "train": 88.68666666666667,
+      "val": 65.54,
+      "test": 64.97
+     },
+     {
+      "lam": 0.001,
+      "loss": 0.25894153118133545,
+      "grad_norm": 0.0023226614575833082,
+      "n_iter": 500,
+      "train": 99.86444444444444,
+      "val": 61.58,
+      "test": 61.11
+     },
+     {
+      "lam": 0.0001,
+      "loss": 0.06783976405858994,
+      "grad_norm": 0.0012537676375359297,
+      "n_iter": 500,
+      "train": 100.0,
+      "val": 59.76,
+      "test": 59.25
+     }
+    ],
+    "lam_at_grid_edge": false,
+    "probe_seconds": 171.85978531837463
+   }
+  }
+ ],
+ "encode_seconds": 52.18133187294006,
+ "done": true
+}

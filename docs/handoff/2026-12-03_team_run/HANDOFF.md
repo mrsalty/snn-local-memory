@@ -324,3 +324,17 @@ Each team was a scripted multi-agent workflow. Every experimenter worked in its 
   - fix joint-training underfitting in the upper layers (staggered start, re-initialisation, per-layer eta);
   - a richer local head;
   - an eta-screened DFA control.
+
+## Update: step 2c completed
+
+- **Step 2c (fixing joint training)**: `docs/experiments/team_cifar_joint_fix.md`.
+  - None of the joint fixes (lower layer-1 eta, staggered start, upper-layer re-initialisation) moved validation by more than 0.5 pt.
+  - A 2-layer local head fits better locally but probes worse.
+  - Tuned DFA reaches 64.9 at D4 (KP joint beats it by ~9 pt on all seeds).
+  - Best local recipe: greedy-20, 75.65 ± 0.39 at D4, a gap of 7.1 pt to R2-long that still grows from D2 to D4. The online-compatible joint recipe: 73.82.
+  - Reviewer: ACCEPT with corrections (applied). VGG-8 and augmentation stay NO-GO.
+- **Suggested step 2d**:
+  - feed the upper layers from a slowly updated (EMA) copy of the lower layers, to test the moving-input hypothesis;
+  - a joint control matched in data passes (80 epochs), to separate jointness from data seen;
+  - a different local objective at fixed head capacity (fixed random-projection head, or a similarity/predictive loss);
+  - add R2-long probe seeds 1-2.

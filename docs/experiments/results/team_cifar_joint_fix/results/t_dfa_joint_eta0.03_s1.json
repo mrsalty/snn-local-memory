@@ -1,0 +1,291 @@
+{
+ "config": {
+  "mode": "if",
+  "steps": 4,
+  "theta": 2.0,
+  "epochs": 20,
+  "batch": 128,
+  "eta": 0.03,
+  "head_lr": 32.0,
+  "head_eps": 1.0,
+  "wd": 0.002,
+  "b_init": 0.01,
+  "stat_momentum": 0.99,
+  "bn_momentum": 0.9,
+  "rms_momentum": 0.99,
+  "calib_images": 10000,
+  "device": "mps"
+ },
+ "args": {
+  "cmd": "joint",
+  "arm": "dfa",
+  "variant": "none",
+  "head2": false,
+  "depth": 4,
+  "seed": 1,
+  "mode": "if",
+  "eta": 0.03,
+  "epochs": 20,
+  "test": true,
+  "shared_depths": "1,2,3,4",
+  "probe_depths": "2,4",
+  "weights": "",
+  "tag": "t_dfa_joint_eta0.03_s1"
+ },
+ "readout_shared": {
+  "rule": "softmax-delta (normalised)",
+  "epochs": 20,
+  "lr": 0.5,
+  "eps": 1.0,
+  "batch": 128,
+  "standardise": "train mean/std"
+ },
+ "probe": {
+  "probe": "multinomial logistic regression + bias, standardised, L-BFGS full batch",
+  "lambdas": [
+   0.1,
+   0.03,
+   0.01,
+   0.001,
+   0.0001
+  ],
+  "max_iter_per_lambda": 500,
+  "select": "val accuracy",
+  "warm_start": "largest lam first"
+ },
+ "layer_info": [
+  {
+   "arm": "dfa",
+   "variant": "none",
+   "head2": false,
+   "layer": 1,
+   "steps": 7040,
+   "head_train_acc_last_epoch": 0.5491555555555555,
+   "feedback_head_cosine": 0.1420290768146515,
+   "filter_cosine_to_init_mean": 0.07730430364608765
+  },
+  {
+   "arm": "dfa",
+   "variant": "none",
+   "head2": false,
+   "layer": 2,
+   "steps": 7040,
+   "head_train_acc_last_epoch": 0.5594444444444444,
+   "feedback_head_cosine": 0.1821596324443817,
+   "filter_cosine_to_init_mean": 0.18974727392196655
+  },
+  {
+   "arm": "dfa",
+   "variant": "none",
+   "head2": false,
+   "layer": 3,
+   "steps": 7040,
+   "head_train_acc_last_epoch": 0.5959777777777778,
+   "feedback_head_cosine": 0.2910887598991394,
+   "filter_cosine_to_init_mean": 0.22571784257888794
+  },
+  {
+   "arm": "dfa",
+   "variant": "none",
+   "head2": false,
+   "layer": 4,
+   "steps": 7040,
+   "head_train_acc_last_epoch": 0.6121111111111112,
+   "feedback_head_cosine": 0.5202630758285522,
+   "filter_cosine_to_init_mean": 0.16427576541900635
+  }
+ ],
+ "train_seconds_this_launch": 1383.3829028606415,
+ "rows": [
+  {
+   "tag": "t_dfa_joint_eta0.03_s1",
+   "regime": "joint",
+   "arm": "dfa",
+   "variant": "none",
+   "head2": false,
+   "seed": 1,
+   "mode": "if",
+   "eta": 0.03,
+   "epochs": 20,
+   "depth": 1,
+   "features": 4096,
+   "shared": {
+    "val": 50.56,
+    "test": 49.7,
+    "seconds": 6.520096063613892
+   }
+  },
+  {
+   "tag": "t_dfa_joint_eta0.03_s1",
+   "regime": "joint",
+   "arm": "dfa",
+   "variant": "none",
+   "head2": false,
+   "seed": 1,
+   "mode": "if",
+   "eta": 0.03,
+   "epochs": 20,
+   "depth": 2,
+   "features": 8192,
+   "shared": {
+    "val": 51.72,
+    "test": 51.06,
+    "seconds": 9.47652006149292
+   },
+   "logreg": {
+    "lam": 0.01,
+    "loss": 0.8831933736801147,
+    "grad_norm": 0.001577872782945633,
+    "n_iter": 240,
+    "train": 76.24888888888889,
+    "val": 64.9,
+    "test": 64.32,
+    "per_lambda": [
+     {
+      "lam": 0.1,
+      "loss": 1.1919267177581787,
+      "grad_norm": 0.00920139066874981,
+      "n_iter": 201,
+      "train": 66.16222222222223,
+      "val": 63.06,
+      "test": 62.16
+     },
+     {
+      "lam": 0.03,
+      "loss": 1.0263872146606445,
+      "grad_norm": 0.0019965232349932194,
+      "n_iter": 200,
+      "train": 70.97333333333333,
+      "val": 64.72,
+      "test": 63.79
+     },
+     {
+      "lam": 0.01,
+      "loss": 0.8831933736801147,
+      "grad_norm": 0.001577872782945633,
+      "n_iter": 240,
+      "train": 76.24888888888889,
+      "val": 64.9,
+      "test": 64.32
+     },
+     {
+      "lam": 0.001,
+      "loss": 0.5635921955108643,
+      "grad_norm": 0.006034825462847948,
+      "n_iter": 500,
+      "train": 89.16444444444444,
+      "val": 62.3,
+      "test": 61.54
+     },
+     {
+      "lam": 0.0001,
+      "loss": 0.2518879175186157,
+      "grad_norm": 0.01595512218773365,
+      "n_iter": 500,
+      "train": 99.53555555555556,
+      "val": 57.64,
+      "test": 56.75
+     }
+    ],
+    "lam_at_grid_edge": false,
+    "probe_seconds": 99.4285249710083
+   }
+  },
+  {
+   "tag": "t_dfa_joint_eta0.03_s1",
+   "regime": "joint",
+   "arm": "dfa",
+   "variant": "none",
+   "head2": false,
+   "seed": 1,
+   "mode": "if",
+   "eta": 0.03,
+   "epochs": 20,
+   "depth": 3,
+   "features": 12288,
+   "shared": {
+    "val": 53.28,
+    "test": 53.35,
+    "seconds": 12.92708683013916
+   }
+  },
+  {
+   "tag": "t_dfa_joint_eta0.03_s1",
+   "regime": "joint",
+   "arm": "dfa",
+   "variant": "none",
+   "head2": false,
+   "seed": 1,
+   "mode": "if",
+   "eta": 0.03,
+   "epochs": 20,
+   "depth": 4,
+   "features": 13312,
+   "shared": {
+    "val": 54.46,
+    "test": 55.01,
+    "seconds": 13.364666223526001
+   },
+   "logreg": {
+    "lam": 0.03,
+    "loss": 0.8085277676582336,
+    "grad_norm": 0.0019112200243398547,
+    "n_iter": 285,
+    "train": 80.58,
+    "val": 65.64,
+    "test": 64.72,
+    "per_lambda": [
+     {
+      "lam": 0.1,
+      "loss": 0.9926376342773438,
+      "grad_norm": 0.016371876001358032,
+      "n_iter": 199,
+      "train": 73.19111111111111,
+      "val": 64.9,
+      "test": 64.23
+     },
+     {
+      "lam": 0.03,
+      "loss": 0.8085277676582336,
+      "grad_norm": 0.0019112200243398547,
+      "n_iter": 285,
+      "train": 80.58,
+      "val": 65.64,
+      "test": 64.72
+     },
+     {
+      "lam": 0.01,
+      "loss": 0.6287822723388672,
+      "grad_norm": 0.0074185519479215145,
+      "n_iter": 261,
+      "train": 88.31333333333333,
+      "val": 65.2,
+      "test": 63.66
+     },
+     {
+      "lam": 0.001,
+      "loss": 0.26586100459098816,
+      "grad_norm": 0.0019711670465767384,
+      "n_iter": 500,
+      "train": 99.79777777777778,
+      "val": 61.68,
+      "test": 60.08
+     },
+     {
+      "lam": 0.0001,
+      "loss": 0.07063109427690506,
+      "grad_norm": 0.0022381478920578957,
+      "n_iter": 500,
+      "train": 100.0,
+      "val": 60.4,
+      "test": 58.42
+     }
+    ],
+    "lam_at_grid_edge": false,
+    "probe_seconds": 162.06764698028564
+   }
+  }
+ ],
+ "encode_seconds": 52.066935777664185,
+ "done": true
+}

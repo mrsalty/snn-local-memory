@@ -1,0 +1,186 @@
+{
+ "config": {
+  "mode": "if",
+  "steps": 4,
+  "theta": 2.0,
+  "epochs": 5,
+  "batch": 128,
+  "eta": 0.03,
+  "head_lr": 32.0,
+  "head_eps": 1.0,
+  "wd": 0.002,
+  "b_init": 0.01,
+  "stat_momentum": 0.99,
+  "bn_momentum": 0.9,
+  "rms_momentum": 0.99,
+  "calib_images": 10000,
+  "device": "mps"
+ },
+ "args": {
+  "cmd": "reprobe",
+  "arm": "dfa_std",
+  "variant": "none",
+  "head2": false,
+  "depth": 4,
+  "seed": 0,
+  "mode": "if",
+  "eta": 0.03,
+  "epochs": 20,
+  "test": true,
+  "shared_depths": "",
+  "probe_depths": "2,4",
+  "weights": "<step-2a worktree>/outputs/std_ladder/weights/c_dfa_std_if_s0.pt",
+  "tag": "a_dfa_std_if_s0"
+ },
+ "probe": {
+  "probe": "multinomial logistic regression + bias, standardised, L-BFGS full batch",
+  "lambdas": [
+   0.1,
+   0.03,
+   0.01,
+   0.001,
+   0.0001
+  ],
+  "max_iter_per_lambda": 500,
+  "select": "val accuracy",
+  "warm_start": "largest lam first"
+ },
+ "rows": [
+  {
+   "tag": "a_dfa_std_if_s0",
+   "regime": "step2a_greedy5",
+   "arm": "dfa_std",
+   "seed": 0,
+   "mode": "if",
+   "depth": 2,
+   "features": 8192,
+   "logreg": {
+    "lam": 0.01,
+    "loss": 0.7990855574607849,
+    "grad_norm": 0.0015107295475900173,
+    "n_iter": 227,
+    "train": 80.10444444444444,
+    "val": 66.62,
+    "test": 65.87,
+    "per_lambda": [
+     {
+      "lam": 0.1,
+      "loss": 1.1148420572280884,
+      "grad_norm": 0.005816551391035318,
+      "n_iter": 218,
+      "train": 68.60888888888888,
+      "val": 64.66,
+      "test": 64.09
+     },
+     {
+      "lam": 0.03,
+      "loss": 0.951036810874939,
+      "grad_norm": 0.0016746539622545242,
+      "n_iter": 203,
+      "train": 74.18444444444444,
+      "val": 66.2,
+      "test": 65.53
+     },
+     {
+      "lam": 0.01,
+      "loss": 0.7990855574607849,
+      "grad_norm": 0.0015107295475900173,
+      "n_iter": 227,
+      "train": 80.10444444444444,
+      "val": 66.62,
+      "test": 65.87
+     },
+     {
+      "lam": 0.001,
+      "loss": 0.4576877951622009,
+      "grad_norm": 0.0030369306914508343,
+      "n_iter": 500,
+      "train": 93.79555555555555,
+      "val": 63.18,
+      "test": 62.29
+     },
+     {
+      "lam": 0.0001,
+      "loss": 0.17190474271774292,
+      "grad_norm": 0.01945341005921364,
+      "n_iter": 500,
+      "train": 99.96666666666667,
+      "val": 59.48,
+      "test": 58.54
+     }
+    ],
+    "lam_at_grid_edge": false,
+    "probe_seconds": 197.44963312149048
+   }
+  },
+  {
+   "tag": "a_dfa_std_if_s0",
+   "regime": "step2a_greedy5",
+   "arm": "dfa_std",
+   "seed": 0,
+   "mode": "if",
+   "depth": 4,
+   "features": 13312,
+   "logreg": {
+    "lam": 0.01,
+    "loss": 0.5885283946990967,
+    "grad_norm": 0.0017406303668394685,
+    "n_iter": 277,
+    "train": 90.21111111111111,
+    "val": 67.6,
+    "test": 66.62,
+    "per_lambda": [
+     {
+      "lam": 0.1,
+      "loss": 0.9514205455780029,
+      "grad_norm": 0.00509033165872097,
+      "n_iter": 265,
+      "train": 74.05333333333333,
+      "val": 65.98,
+      "test": 66.18
+     },
+     {
+      "lam": 0.03,
+      "loss": 0.7714157104492188,
+      "grad_norm": 0.0020022718235850334,
+      "n_iter": 280,
+      "train": 82.10888888888888,
+      "val": 67.46,
+      "test": 67.42
+     },
+     {
+      "lam": 0.01,
+      "loss": 0.5885283946990967,
+      "grad_norm": 0.0017406303668394685,
+      "n_iter": 277,
+      "train": 90.21111111111111,
+      "val": 67.6,
+      "test": 66.62
+     },
+     {
+      "lam": 0.001,
+      "loss": 0.2297159731388092,
+      "grad_norm": 0.002358516678214073,
+      "n_iter": 500,
+      "train": 99.95777777777778,
+      "val": 64.28,
+      "test": 63.94
+     },
+     {
+      "lam": 0.0001,
+      "loss": 0.05750959366559982,
+      "grad_norm": 0.0007372712716460228,
+      "n_iter": 460,
+      "train": 100.0,
+      "val": 63.0,
+      "test": 62.41
+     }
+    ],
+    "lam_at_grid_edge": false,
+    "probe_seconds": 323.91621708869934
+   }
+  }
+ ],
+ "encode_seconds": 88.6608829498291,
+ "done": true
+}
