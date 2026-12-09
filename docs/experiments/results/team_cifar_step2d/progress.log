@@ -1,0 +1,358 @@
+# Timestamps rewritten as elapsed time since the protocol line (h:mm:ss); otherwise verbatim.
++00:00:00 protocol docs/experiments/team_cifar_step2d_protocol.md sha256 90ec82af4c1cc6b1707a94e07acc1d8d1299406a6fb2896d398155f24ea6191b
++00:04:44 smoke joint tau=None: 0.200s/step -> 70s/epoch
++00:04:53 smoke joint tau=0.999: 0.300s/step -> 106s/epoch
++00:04:56 smoke greedy L1 pred: 0.123s/step -> 43s/epoch
++00:05:00 smoke greedy L1 frozenhead: 0.123s/step -> 43s/epoch
++00:05:04 smoke greedy L1 predsim: 0.128s/step -> 45s/epoch
++00:06:10 queue start pid 75816
++00:06:11 s_greedy20_frozenhead_s0 start {'cmd': 'greedy', 'objective': 'frozenhead', 'tau': 0.0, 'depth': 4, 'seed': 0, 'mode': 'if', 'eta': 0.03, 'epochs': 20, 'test': False, 'shared_depths': '4', 'probe_depths': '2,4', 'batches': 20, 'tag': 's_greedy20_frozenhead_s0'}
++00:06:54 s_greedy20_frozenhead_s0 layer 1 epoch 1 saved (44s)
++00:07:45 s_greedy20_frozenhead_s0 layer 1 epoch 2 saved (51s)
++00:08:37 s_greedy20_frozenhead_s0 layer 1 epoch 3 saved (52s)
++00:09:20 s_greedy20_frozenhead_s0 layer 1 epoch 4 saved (43s)
++00:10:03 s_greedy20_frozenhead_s0 layer 1 epoch 5 saved (43s)
++00:10:46 s_greedy20_frozenhead_s0 layer 1 epoch 6 saved (43s)
++00:11:29 s_greedy20_frozenhead_s0 layer 1 epoch 7 saved (43s)
++00:12:12 s_greedy20_frozenhead_s0 layer 1 epoch 8 saved (43s)
++00:12:55 s_greedy20_frozenhead_s0 layer 1 epoch 9 saved (43s)
++00:13:38 s_greedy20_frozenhead_s0 layer 1 epoch 10 saved (43s)
++00:14:21 s_greedy20_frozenhead_s0 layer 1 epoch 11 saved (43s)
++00:15:04 s_greedy20_frozenhead_s0 layer 1 epoch 12 saved (43s)
++00:15:47 s_greedy20_frozenhead_s0 layer 1 epoch 13 saved (43s)
++00:16:30 s_greedy20_frozenhead_s0 layer 1 epoch 14 saved (43s)
++00:17:13 s_greedy20_frozenhead_s0 layer 1 epoch 15 saved (43s)
++00:17:56 s_greedy20_frozenhead_s0 layer 1 epoch 16 saved (43s)
++00:18:39 s_greedy20_frozenhead_s0 layer 1 epoch 17 saved (43s)
++00:19:22 s_greedy20_frozenhead_s0 layer 1 epoch 18 saved (43s)
++00:20:05 s_greedy20_frozenhead_s0 layer 1 epoch 19 saved (43s)
++00:20:50 s_greedy20_frozenhead_s0 layer 1 complete, epoch 0 saved (45s)
++00:21:36 s_greedy20_frozenhead_s0 layer 2 epoch 1 saved (46s)
++00:22:22 s_greedy20_frozenhead_s0 layer 2 epoch 2 saved (46s)
++00:23:08 s_greedy20_frozenhead_s0 layer 2 epoch 3 saved (46s)
++00:23:54 s_greedy20_frozenhead_s0 layer 2 epoch 4 saved (46s)
++00:24:40 s_greedy20_frozenhead_s0 layer 2 epoch 5 saved (46s)
++00:25:26 s_greedy20_frozenhead_s0 layer 2 epoch 6 saved (46s)
++00:26:12 s_greedy20_frozenhead_s0 layer 2 epoch 7 saved (46s)
++00:26:58 s_greedy20_frozenhead_s0 layer 2 epoch 8 saved (46s)
++00:27:44 s_greedy20_frozenhead_s0 layer 2 epoch 9 saved (46s)
++00:28:30 s_greedy20_frozenhead_s0 layer 2 epoch 10 saved (46s)
++00:29:16 s_greedy20_frozenhead_s0 layer 2 epoch 11 saved (46s)
++00:30:02 s_greedy20_frozenhead_s0 layer 2 epoch 12 saved (46s)
++00:30:47 s_greedy20_frozenhead_s0 layer 2 epoch 13 saved (46s)
++00:31:33 s_greedy20_frozenhead_s0 layer 2 epoch 14 saved (46s)
++00:32:19 s_greedy20_frozenhead_s0 layer 2 epoch 15 saved (46s)
++00:33:05 s_greedy20_frozenhead_s0 layer 2 epoch 16 saved (46s)
++00:33:51 s_greedy20_frozenhead_s0 layer 2 epoch 17 saved (46s)
++00:34:37 s_greedy20_frozenhead_s0 layer 2 epoch 18 saved (46s)
++00:35:23 s_greedy20_frozenhead_s0 layer 2 epoch 19 saved (46s)
++00:36:17 s_greedy20_frozenhead_s0 layer 2 complete, epoch 0 saved (53s)
++00:36:58 s_greedy20_frozenhead_s0 layer 3 epoch 1 saved (40s)
++00:37:38 s_greedy20_frozenhead_s0 layer 3 epoch 2 saved (41s)
++00:38:19 s_greedy20_frozenhead_s0 layer 3 epoch 3 saved (40s)
++00:38:59 s_greedy20_frozenhead_s0 layer 3 epoch 4 saved (40s)
++00:39:39 s_greedy20_frozenhead_s0 layer 3 epoch 5 saved (40s)
++00:40:20 s_greedy20_frozenhead_s0 layer 3 epoch 6 saved (40s)
++00:41:00 s_greedy20_frozenhead_s0 layer 3 epoch 7 saved (40s)
++00:41:41 s_greedy20_frozenhead_s0 layer 3 epoch 8 saved (40s)
++00:42:21 s_greedy20_frozenhead_s0 layer 3 epoch 9 saved (40s)
++00:43:01 s_greedy20_frozenhead_s0 layer 3 epoch 10 saved (40s)
++00:43:42 s_greedy20_frozenhead_s0 layer 3 epoch 11 saved (40s)
++00:44:22 s_greedy20_frozenhead_s0 layer 3 epoch 12 saved (40s)
++00:45:03 s_greedy20_frozenhead_s0 layer 3 epoch 13 saved (40s)
++00:45:43 s_greedy20_frozenhead_s0 layer 3 epoch 14 saved (40s)
++00:46:24 s_greedy20_frozenhead_s0 layer 3 epoch 15 saved (40s)
++00:47:04 s_greedy20_frozenhead_s0 layer 3 epoch 16 saved (40s)
++00:47:44 s_greedy20_frozenhead_s0 layer 3 epoch 17 saved (40s)
++00:48:25 s_greedy20_frozenhead_s0 layer 3 epoch 18 saved (40s)
++00:49:05 s_greedy20_frozenhead_s0 layer 3 epoch 19 saved (40s)
++00:49:55 s_greedy20_frozenhead_s0 layer 3 complete, epoch 0 saved (49s)
++00:50:34 s_greedy20_frozenhead_s0 layer 4 epoch 1 saved (39s)
++00:51:14 s_greedy20_frozenhead_s0 layer 4 epoch 2 saved (39s)
++00:51:53 s_greedy20_frozenhead_s0 layer 4 epoch 3 saved (39s)
++00:52:32 s_greedy20_frozenhead_s0 layer 4 epoch 4 saved (39s)
++00:53:12 s_greedy20_frozenhead_s0 layer 4 epoch 5 saved (39s)
++00:53:51 s_greedy20_frozenhead_s0 layer 4 epoch 6 saved (39s)
++00:54:30 s_greedy20_frozenhead_s0 layer 4 epoch 7 saved (39s)
++00:55:10 s_greedy20_frozenhead_s0 layer 4 epoch 8 saved (39s)
++00:55:49 s_greedy20_frozenhead_s0 layer 4 epoch 9 saved (39s)
++00:56:28 s_greedy20_frozenhead_s0 layer 4 epoch 10 saved (39s)
++00:57:08 s_greedy20_frozenhead_s0 layer 4 epoch 11 saved (39s)
++00:57:47 s_greedy20_frozenhead_s0 layer 4 epoch 12 saved (39s)
++00:58:26 s_greedy20_frozenhead_s0 layer 4 epoch 13 saved (39s)
++00:59:06 s_greedy20_frozenhead_s0 layer 4 epoch 14 saved (39s)
++00:59:45 s_greedy20_frozenhead_s0 layer 4 epoch 15 saved (39s)
++01:00:24 s_greedy20_frozenhead_s0 layer 4 epoch 16 saved (39s)
++01:01:04 s_greedy20_frozenhead_s0 layer 4 epoch 17 saved (39s)
++01:01:43 s_greedy20_frozenhead_s0 layer 4 epoch 18 saved (39s)
++01:02:22 s_greedy20_frozenhead_s0 layer 4 epoch 19 saved (39s)
++01:03:11 s_greedy20_frozenhead_s0 layer 4 complete, epoch 0 saved (49s)
++01:03:11 s_greedy20_frozenhead_s0 layer info {"arm": "kp", "objective": "frozenhead", "regime": "greedy", "layer": 1, "steps": 7040, "head_train_acc_last_epoch": 0.15575555555555556, "feedback_head_cosine": 1.0000001192092896, "filter_cosine_to_init_mean": 0.01916847564280033}
++01:03:11 s_greedy20_frozenhead_s0 layer info {"arm": "kp", "objective": "frozenhead", "regime": "greedy", "layer": 2, "steps": 7040, "head_train_acc_last_epoch": 0.16235555555555556, "feedback_head_cosine": 1.0, "filter_cosine_to_init_mean": 0.06114683300256729}
++01:03:11 s_greedy20_frozenhead_s0 layer info {"arm": "kp", "objective": "frozenhead", "regime": "greedy", "layer": 3, "steps": 7040, "head_train_acc_last_epoch": 0.3581111111111111, "feedback_head_cosine": 1.0, "filter_cosine_to_init_mean": 0.018346300348639488}
++01:03:11 s_greedy20_frozenhead_s0 layer info {"arm": "kp", "objective": "frozenhead", "regime": "greedy", "layer": 4, "steps": 7040, "head_train_acc_last_epoch": 0.46315555555555554, "feedback_head_cosine": 0.9999998807907104, "filter_cosine_to_init_mean": 0.015944309532642365}
++01:05:33 s_greedy20_frozenhead_s0 {"depth": 2, "logreg": {"val": 57.32, "train": 66.99333333333334, "lam": 0.01}}
++01:08:25 s_greedy20_frozenhead_s0 {"depth": 4, "shared": {"val": 43.56}, "logreg": {"val": 55.6, "train": 72.52444444444444, "lam": 0.03}}
++01:08:25 s_greedy20_frozenhead_s0 done
++01:08:25 s_greedy20_frozenhead_s0 wall 3734s
++01:08:26 s_greedy20_predsim_s0 start {'cmd': 'greedy', 'objective': 'predsim', 'tau': 0.0, 'depth': 4, 'seed': 0, 'mode': 'if', 'eta': 0.03, 'epochs': 20, 'test': False, 'shared_depths': '4', 'probe_depths': '2,4', 'batches': 20, 'tag': 's_greedy20_predsim_s0'}
++01:09:10 s_greedy20_predsim_s0 layer 1 epoch 1 saved (44s)
++01:09:54 s_greedy20_predsim_s0 layer 1 epoch 2 saved (44s)
++01:10:38 s_greedy20_predsim_s0 layer 1 epoch 3 saved (44s)
++01:11:21 s_greedy20_predsim_s0 layer 1 epoch 4 saved (44s)
++01:12:05 s_greedy20_predsim_s0 layer 1 epoch 5 saved (44s)
++01:12:48 s_greedy20_predsim_s0 layer 1 epoch 6 saved (44s)
++01:13:32 s_greedy20_predsim_s0 layer 1 epoch 7 saved (44s)
++01:14:16 s_greedy20_predsim_s0 layer 1 epoch 8 saved (44s)
++01:14:59 s_greedy20_predsim_s0 layer 1 epoch 9 saved (44s)
++01:15:43 s_greedy20_predsim_s0 layer 1 epoch 10 saved (44s)
++01:16:27 s_greedy20_predsim_s0 layer 1 epoch 11 saved (44s)
++01:17:11 s_greedy20_predsim_s0 layer 1 epoch 12 saved (44s)
++01:17:54 s_greedy20_predsim_s0 layer 1 epoch 13 saved (44s)
++01:18:38 s_greedy20_predsim_s0 layer 1 epoch 14 saved (44s)
++01:19:22 s_greedy20_predsim_s0 layer 1 epoch 15 saved (44s)
++01:20:05 s_greedy20_predsim_s0 layer 1 epoch 16 saved (44s)
++01:20:49 s_greedy20_predsim_s0 layer 1 epoch 17 saved (44s)
++01:21:33 s_greedy20_predsim_s0 layer 1 epoch 18 saved (44s)
++01:22:16 s_greedy20_predsim_s0 layer 1 epoch 19 saved (44s)
++01:23:02 s_greedy20_predsim_s0 layer 1 complete, epoch 0 saved (45s)
++01:23:48 s_greedy20_predsim_s0 layer 2 epoch 1 saved (47s)
++01:24:35 s_greedy20_predsim_s0 layer 2 epoch 2 saved (47s)
++01:25:22 s_greedy20_predsim_s0 layer 2 epoch 3 saved (47s)
++01:26:08 s_greedy20_predsim_s0 layer 2 epoch 4 saved (47s)
++01:26:55 s_greedy20_predsim_s0 layer 2 epoch 5 saved (47s)
++01:27:42 s_greedy20_predsim_s0 layer 2 epoch 6 saved (47s)
++01:28:28 s_greedy20_predsim_s0 layer 2 epoch 7 saved (47s)
++01:29:15 s_greedy20_predsim_s0 layer 2 epoch 8 saved (47s)
++01:30:02 s_greedy20_predsim_s0 layer 2 epoch 9 saved (47s)
++01:30:49 s_greedy20_predsim_s0 layer 2 epoch 10 saved (47s)
++01:31:35 s_greedy20_predsim_s0 layer 2 epoch 11 saved (47s)
++01:32:22 s_greedy20_predsim_s0 layer 2 epoch 12 saved (47s)
++01:33:09 s_greedy20_predsim_s0 layer 2 epoch 13 saved (47s)
++01:33:55 s_greedy20_predsim_s0 layer 2 epoch 14 saved (47s)
++01:34:42 s_greedy20_predsim_s0 layer 2 epoch 15 saved (47s)
++01:35:29 s_greedy20_predsim_s0 layer 2 epoch 16 saved (47s)
++01:36:15 s_greedy20_predsim_s0 layer 2 epoch 17 saved (47s)
++01:37:02 s_greedy20_predsim_s0 layer 2 epoch 18 saved (47s)
++01:37:49 s_greedy20_predsim_s0 layer 2 epoch 19 saved (47s)
++01:38:43 s_greedy20_predsim_s0 layer 2 complete, epoch 0 saved (54s)
++01:39:24 s_greedy20_predsim_s0 layer 3 epoch 1 saved (41s)
++01:40:05 s_greedy20_predsim_s0 layer 3 epoch 2 saved (41s)
++01:40:46 s_greedy20_predsim_s0 layer 3 epoch 3 saved (41s)
++01:41:27 s_greedy20_predsim_s0 layer 3 epoch 4 saved (41s)
++01:42:08 s_greedy20_predsim_s0 layer 3 epoch 5 saved (41s)
++01:42:49 s_greedy20_predsim_s0 layer 3 epoch 6 saved (41s)
++01:43:29 s_greedy20_predsim_s0 layer 3 epoch 7 saved (41s)
++01:44:10 s_greedy20_predsim_s0 layer 3 epoch 8 saved (41s)
++01:44:51 s_greedy20_predsim_s0 layer 3 epoch 9 saved (41s)
++01:45:32 s_greedy20_predsim_s0 layer 3 epoch 10 saved (41s)
++01:46:13 s_greedy20_predsim_s0 layer 3 epoch 11 saved (41s)
++01:46:54 s_greedy20_predsim_s0 layer 3 epoch 12 saved (41s)
++01:47:35 s_greedy20_predsim_s0 layer 3 epoch 13 saved (41s)
++01:48:16 s_greedy20_predsim_s0 layer 3 epoch 14 saved (41s)
++01:48:57 s_greedy20_predsim_s0 layer 3 epoch 15 saved (41s)
++01:49:38 s_greedy20_predsim_s0 layer 3 epoch 16 saved (41s)
++01:50:19 s_greedy20_predsim_s0 layer 3 epoch 17 saved (41s)
++01:50:59 s_greedy20_predsim_s0 layer 3 epoch 18 saved (41s)
++01:51:40 s_greedy20_predsim_s0 layer 3 epoch 19 saved (41s)
++01:52:30 s_greedy20_predsim_s0 layer 3 complete, epoch 0 saved (50s)
++01:53:10 s_greedy20_predsim_s0 layer 4 epoch 1 saved (39s)
++01:53:49 s_greedy20_predsim_s0 layer 4 epoch 2 saved (39s)
++01:54:29 s_greedy20_predsim_s0 layer 4 epoch 3 saved (39s)
++01:55:08 s_greedy20_predsim_s0 layer 4 epoch 4 saved (39s)
++01:55:48 s_greedy20_predsim_s0 layer 4 epoch 5 saved (39s)
++01:56:27 s_greedy20_predsim_s0 layer 4 epoch 6 saved (39s)
++01:57:07 s_greedy20_predsim_s0 layer 4 epoch 7 saved (39s)
++01:57:46 s_greedy20_predsim_s0 layer 4 epoch 8 saved (39s)
++01:58:25 s_greedy20_predsim_s0 layer 4 epoch 9 saved (39s)
++01:59:05 s_greedy20_predsim_s0 layer 4 epoch 10 saved (39s)
++01:59:44 s_greedy20_predsim_s0 layer 4 epoch 11 saved (39s)
++02:00:23 s_greedy20_predsim_s0 layer 4 epoch 12 saved (39s)
++02:01:02 s_greedy20_predsim_s0 layer 4 epoch 13 saved (39s)
++02:01:41 s_greedy20_predsim_s0 layer 4 epoch 14 saved (39s)
++02:02:20 s_greedy20_predsim_s0 layer 4 epoch 15 saved (39s)
++02:02:59 s_greedy20_predsim_s0 layer 4 epoch 16 saved (39s)
++02:03:38 s_greedy20_predsim_s0 layer 4 epoch 17 saved (39s)
++02:04:18 s_greedy20_predsim_s0 layer 4 epoch 18 saved (39s)
++02:04:57 s_greedy20_predsim_s0 layer 4 epoch 19 saved (39s)
++02:05:45 s_greedy20_predsim_s0 layer 4 complete, epoch 0 saved (48s)
++02:05:45 s_greedy20_predsim_s0 layer info {"arm": "kp", "objective": "predsim", "regime": "greedy", "layer": 1, "steps": 7040, "head_train_acc_last_epoch": 0.6208222222222223, "feedback_head_cosine": 1.0000001192092896, "filter_cosine_to_init_mean": 0.32739412784576416}
++02:05:45 s_greedy20_predsim_s0 layer info {"arm": "kp", "objective": "predsim", "regime": "greedy", "layer": 2, "steps": 7040, "head_train_acc_last_epoch": 0.6482222222222223, "feedback_head_cosine": 1.0, "filter_cosine_to_init_mean": 0.21548673510551453}
++02:05:45 s_greedy20_predsim_s0 layer info {"arm": "kp", "objective": "predsim", "regime": "greedy", "layer": 3, "steps": 7040, "head_train_acc_last_epoch": 0.6911111111111111, "feedback_head_cosine": 1.0, "filter_cosine_to_init_mean": 0.12633369863033295}
++02:05:45 s_greedy20_predsim_s0 layer info {"arm": "kp", "objective": "predsim", "regime": "greedy", "layer": 4, "steps": 7040, "head_train_acc_last_epoch": 0.6966, "feedback_head_cosine": 1.0, "filter_cosine_to_init_mean": 0.4066615700721741}
++02:07:28 s_greedy20_predsim_s0 {"depth": 2, "logreg": {"val": 68.36, "train": 81.61555555555556, "lam": 0.03}}
++02:09:15 s_greedy20_predsim_s0 {"depth": 4, "shared": {"val": 64.98}, "logreg": {"val": 70.82, "train": 90.55333333333333, "lam": 0.03}}
++02:09:15 s_greedy20_predsim_s0 done
++02:09:15 s_greedy20_predsim_s0 wall 3649s
+outputs/step2d/ref/t_kp_greedy20_s0.json: D4 logreg val 76.24 -> pred
+outputs/step2d/results/s_greedy20_frozenhead_s0.json: D4 logreg val 55.60 -> frozenhead
+outputs/step2d/results/s_greedy20_predsim_s0.json: D4 logreg val 70.82 -> predsim
++02:09:16 FROZEN_P2 objective=pred
++02:09:16 PART2_DONE
++02:09:17 s_joint_ema0.99_s0 start {'cmd': 'joint', 'objective': 'pred', 'tau': 0.99, 'depth': 4, 'seed': 0, 'mode': 'if', 'eta': 0.03, 'epochs': 20, 'test': False, 'shared_depths': '4', 'probe_depths': '2,4', 'batches': 20, 'tag': 's_joint_ema0.99_s0'}
++02:11:27 s_joint_ema0.99_s0 epoch 1 saved (105s)
++02:13:11 s_joint_ema0.99_s0 epoch 2 saved (105s)
++02:14:56 s_joint_ema0.99_s0 epoch 3 saved (105s)
++02:16:41 s_joint_ema0.99_s0 epoch 4 saved (105s)
++02:18:25 s_joint_ema0.99_s0 epoch 5 saved (105s)
++02:20:10 s_joint_ema0.99_s0 epoch 6 saved (105s)
++02:21:55 s_joint_ema0.99_s0 epoch 7 saved (105s)
++02:23:39 s_joint_ema0.99_s0 epoch 8 saved (105s)
++02:25:24 s_joint_ema0.99_s0 epoch 9 saved (105s)
++02:27:09 s_joint_ema0.99_s0 epoch 10 saved (105s)
++02:28:54 s_joint_ema0.99_s0 epoch 11 saved (105s)
++02:30:39 s_joint_ema0.99_s0 epoch 12 saved (105s)
++02:32:24 s_joint_ema0.99_s0 epoch 13 saved (105s)
++02:34:08 s_joint_ema0.99_s0 epoch 14 saved (105s)
++02:35:53 s_joint_ema0.99_s0 epoch 15 saved (105s)
++02:37:38 s_joint_ema0.99_s0 epoch 16 saved (105s)
++02:39:23 s_joint_ema0.99_s0 epoch 17 saved (105s)
++02:41:08 s_joint_ema0.99_s0 epoch 18 saved (105s)
++02:42:53 s_joint_ema0.99_s0 epoch 19 saved (105s)
++02:44:39 s_joint_ema0.99_s0 epoch 20 saved (106s)
++02:45:04 s_joint_ema0.99_s0 layer info {"arm": "kp", "objective": "pred", "regime": "joint", "tau": 0.99, "layer": 1, "steps": 7040, "head_train_acc_last_epoch": 0.6278444444444444, "feedback_head_cosine": 0.9999999403953552, "filter_cosine_to_init_mean": 0.1781357377767563, "ema_online_filter_cosine_mean": 0.9999998807907104}
++02:45:04 s_joint_ema0.99_s0 layer info {"arm": "kp", "objective": "pred", "regime": "joint", "tau": 0.99, "layer": 2, "steps": 7040, "head_train_acc_last_epoch": 0.6707555555555555, "feedback_head_cosine": 0.9999999403953552, "filter_cosine_to_init_mean": 0.035173140466213226, "ema_online_filter_cosine_mean": 1.0}
++02:45:04 s_joint_ema0.99_s0 layer info {"arm": "kp", "objective": "pred", "regime": "joint", "tau": 0.99, "layer": 3, "steps": 7040, "head_train_acc_last_epoch": 0.7083777777777778, "feedback_head_cosine": 1.0, "filter_cosine_to_init_mean": 0.0907275453209877, "ema_online_filter_cosine_mean": 1.0}
++02:45:04 s_joint_ema0.99_s0 layer info {"arm": "kp", "objective": "pred", "regime": "joint", "tau": 0.99, "layer": 4, "steps": 7040, "head_train_acc_last_epoch": 0.7378444444444444, "feedback_head_cosine": 1.0, "filter_cosine_to_init_mean": 0.09896618127822876}
++02:47:15 s_joint_ema0.99_s0 {"depth": 2, "logreg": {"val": 72.16, "train": 87.62666666666667, "lam": 0.01}}
++02:49:26 s_joint_ema0.99_s0 {"depth": 4, "shared": {"val": 67.92}, "logreg": {"val": 75.44, "train": 96.22, "lam": 0.01}}
++02:49:26 s_joint_ema0.99_s0 done
++02:49:26 s_joint_ema0.99_s0 wall 2410s
++02:49:27 s_joint_ema0.999_s0 start {'cmd': 'joint', 'objective': 'pred', 'tau': 0.999, 'depth': 4, 'seed': 0, 'mode': 'if', 'eta': 0.03, 'epochs': 20, 'test': False, 'shared_depths': '4', 'probe_depths': '2,4', 'batches': 20, 'tag': 's_joint_ema0.999_s0'}
++02:51:38 s_joint_ema0.999_s0 epoch 1 saved (105s)
++02:53:22 s_joint_ema0.999_s0 epoch 2 saved (105s)
++02:55:07 s_joint_ema0.999_s0 epoch 3 saved (105s)
++02:56:52 s_joint_ema0.999_s0 epoch 4 saved (105s)
++02:58:37 s_joint_ema0.999_s0 epoch 5 saved (105s)
++03:00:22 s_joint_ema0.999_s0 epoch 6 saved (105s)
++03:02:06 s_joint_ema0.999_s0 epoch 7 saved (105s)
++03:03:51 s_joint_ema0.999_s0 epoch 8 saved (105s)
++03:05:36 s_joint_ema0.999_s0 epoch 9 saved (105s)
++03:07:21 s_joint_ema0.999_s0 epoch 10 saved (105s)
++03:09:06 s_joint_ema0.999_s0 epoch 11 saved (105s)
++03:10:50 s_joint_ema0.999_s0 epoch 12 saved (105s)
++03:12:35 s_joint_ema0.999_s0 epoch 13 saved (105s)
++03:14:20 s_joint_ema0.999_s0 epoch 14 saved (105s)
++03:16:05 s_joint_ema0.999_s0 epoch 15 saved (105s)
++03:17:50 s_joint_ema0.999_s0 epoch 16 saved (105s)
++03:19:34 s_joint_ema0.999_s0 epoch 17 saved (105s)
++03:21:19 s_joint_ema0.999_s0 epoch 18 saved (105s)
++03:23:04 s_joint_ema0.999_s0 epoch 19 saved (105s)
++03:24:50 s_joint_ema0.999_s0 epoch 20 saved (106s)
++03:25:15 s_joint_ema0.999_s0 layer info {"arm": "kp", "objective": "pred", "regime": "joint", "tau": 0.999, "layer": 1, "steps": 7040, "head_train_acc_last_epoch": 0.6278444444444444, "feedback_head_cosine": 0.9999999403953552, "filter_cosine_to_init_mean": 0.1781357377767563, "ema_online_filter_cosine_mean": 0.9981615543365479}
++03:25:15 s_joint_ema0.999_s0 layer info {"arm": "kp", "objective": "pred", "regime": "joint", "tau": 0.999, "layer": 2, "steps": 7040, "head_train_acc_last_epoch": 0.6668666666666667, "feedback_head_cosine": 1.0, "filter_cosine_to_init_mean": 0.040220048278570175, "ema_online_filter_cosine_mean": 0.9961079359054565}
++03:25:15 s_joint_ema0.999_s0 layer info {"arm": "kp", "objective": "pred", "regime": "joint", "tau": 0.999, "layer": 3, "steps": 7040, "head_train_acc_last_epoch": 0.6852222222222222, "feedback_head_cosine": 0.9999999403953552, "filter_cosine_to_init_mean": 0.14613580703735352, "ema_online_filter_cosine_mean": 0.997326135635376}
++03:25:15 s_joint_ema0.999_s0 layer info {"arm": "kp", "objective": "pred", "regime": "joint", "tau": 0.999, "layer": 4, "steps": 7040, "head_train_acc_last_epoch": 0.6565333333333333, "feedback_head_cosine": 1.0, "filter_cosine_to_init_mean": 0.32801124453544617}
++03:27:26 s_joint_ema0.999_s0 {"depth": 2, "logreg": {"val": 71.74, "train": 87.2688888888889, "lam": 0.01}}
++03:29:58 s_joint_ema0.999_s0 {"depth": 4, "shared": {"val": 64.44}, "logreg": {"val": 73.74, "train": 87.46666666666667, "lam": 0.03}}
++03:29:58 s_joint_ema0.999_s0 done
++03:29:58 s_joint_ema0.999_s0 wall 2430s
+outputs/step2d/ref/t_kp_joint_s0.json: D4 logreg val 74.30 -> none
+outputs/step2d/results/s_joint_ema0.99_s0.json: D4 logreg val 75.44 -> 0.99
+outputs/step2d/results/s_joint_ema0.999_s0.json: D4 logreg val 73.74 -> 0.999
++03:29:58 FROZEN_P1 tau=0.99
++03:29:59 t_joint_ema0.99_s0 loaded final layers (t_joint_ema0.99_s0_final.pt)
++03:30:57 t_joint_ema0.99_s0 {"depth": 1, "shared": {"val": 59.32, "test": 58.83}}
++03:32:35 t_joint_ema0.99_s0 {"depth": 2, "shared": {"val": 63.12, "test": 62.27}, "logreg": {"val": 72.16, "test": 71.64, "train": 87.62666666666667, "lam": 0.01}}
++03:32:48 t_joint_ema0.99_s0 {"depth": 3, "shared": {"val": 66.42, "test": 65.66}}
++03:35:01 t_joint_ema0.99_s0 {"depth": 4, "shared": {"val": 67.92, "test": 67.4}, "logreg": {"val": 75.44, "test": 74.98, "train": 96.22, "lam": 0.01}}
++03:35:01 t_joint_ema0.99_s0 done
++03:35:01 t_joint_ema0.99_s0 wall 302s
++03:35:02 t_joint_ema0.99_s1 start {'cmd': 'joint', 'objective': 'pred', 'tau': 0.99, 'depth': 4, 'seed': 1, 'mode': 'if', 'eta': 0.03, 'epochs': 20, 'test': True, 'shared_depths': '1,2,3,4', 'probe_depths': '2,4', 'batches': 20, 'tag': 't_joint_ema0.99_s1'}
++03:37:12 t_joint_ema0.99_s1 epoch 1 saved (105s)
++03:38:57 t_joint_ema0.99_s1 epoch 2 saved (104s)
++03:40:41 t_joint_ema0.99_s1 epoch 3 saved (104s)
++03:42:26 t_joint_ema0.99_s1 epoch 4 saved (104s)
++03:44:10 t_joint_ema0.99_s1 epoch 5 saved (104s)
++03:45:55 t_joint_ema0.99_s1 epoch 6 saved (105s)
++03:47:39 t_joint_ema0.99_s1 epoch 7 saved (105s)
++03:49:24 t_joint_ema0.99_s1 epoch 8 saved (104s)
++03:51:08 t_joint_ema0.99_s1 epoch 9 saved (105s)
++03:52:53 t_joint_ema0.99_s1 epoch 10 saved (105s)
++03:54:37 t_joint_ema0.99_s1 epoch 11 saved (104s)
++03:56:22 t_joint_ema0.99_s1 epoch 12 saved (105s)
++03:58:07 t_joint_ema0.99_s1 epoch 13 saved (105s)
++03:59:51 t_joint_ema0.99_s1 epoch 14 saved (104s)
++04:01:36 t_joint_ema0.99_s1 epoch 15 saved (104s)
++04:03:20 t_joint_ema0.99_s1 epoch 16 saved (105s)
++04:05:05 t_joint_ema0.99_s1 epoch 17 saved (105s)
++04:06:49 t_joint_ema0.99_s1 epoch 18 saved (105s)
++04:08:34 t_joint_ema0.99_s1 epoch 19 saved (105s)
++04:10:19 t_joint_ema0.99_s1 epoch 20 saved (105s)
++04:10:44 t_joint_ema0.99_s1 layer info {"arm": "kp", "objective": "pred", "regime": "joint", "tau": 0.99, "layer": 1, "steps": 7040, "head_train_acc_last_epoch": 0.6276444444444444, "feedback_head_cosine": 1.0000001192092896, "filter_cosine_to_init_mean": 0.1814611256122589, "ema_online_filter_cosine_mean": 0.9999998807907104}
++04:10:44 t_joint_ema0.99_s1 layer info {"arm": "kp", "objective": "pred", "regime": "joint", "tau": 0.99, "layer": 2, "steps": 7040, "head_train_acc_last_epoch": 0.6718444444444445, "feedback_head_cosine": 0.9999999403953552, "filter_cosine_to_init_mean": 0.023503020405769348, "ema_online_filter_cosine_mean": 1.0}
++04:10:44 t_joint_ema0.99_s1 layer info {"arm": "kp", "objective": "pred", "regime": "joint", "tau": 0.99, "layer": 3, "steps": 7040, "head_train_acc_last_epoch": 0.7114444444444444, "feedback_head_cosine": 0.9999998807907104, "filter_cosine_to_init_mean": 0.06592786312103271, "ema_online_filter_cosine_mean": 1.0}
++04:10:44 t_joint_ema0.99_s1 layer info {"arm": "kp", "objective": "pred", "regime": "joint", "tau": 0.99, "layer": 4, "steps": 7040, "head_train_acc_last_epoch": 0.7373111111111111, "feedback_head_cosine": 1.0, "filter_cosine_to_init_mean": 0.124691903591156}
++04:11:42 t_joint_ema0.99_s1 {"depth": 1, "shared": {"val": 59.24, "test": 58.71}}
++04:13:19 t_joint_ema0.99_s1 {"depth": 2, "shared": {"val": 62.76, "test": 62.47}, "logreg": {"val": 71.46, "test": 71.25, "train": 87.65333333333334, "lam": 0.01}}
++04:13:32 t_joint_ema0.99_s1 {"depth": 3, "shared": {"val": 66.04, "test": 65.8}}
++04:15:41 t_joint_ema0.99_s1 {"depth": 4, "shared": {"val": 67.4, "test": 67.31}, "logreg": {"val": 75.2, "test": 74.76, "train": 89.72666666666667, "lam": 0.03}}
++04:15:41 t_joint_ema0.99_s1 done
++04:15:41 t_joint_ema0.99_s1 wall 2439s
++04:15:43 t_joint_ema0.99_s2 start {'cmd': 'joint', 'objective': 'pred', 'tau': 0.99, 'depth': 4, 'seed': 2, 'mode': 'if', 'eta': 0.03, 'epochs': 20, 'test': True, 'shared_depths': '1,2,3,4', 'probe_depths': '2,4', 'batches': 20, 'tag': 't_joint_ema0.99_s2'}
++04:17:52 t_joint_ema0.99_s2 epoch 1 saved (104s)
++04:19:36 t_joint_ema0.99_s2 epoch 2 saved (104s)
++04:21:21 t_joint_ema0.99_s2 epoch 3 saved (104s)
++04:23:05 t_joint_ema0.99_s2 epoch 4 saved (104s)
++04:24:49 t_joint_ema0.99_s2 epoch 5 saved (104s)
++04:26:34 t_joint_ema0.99_s2 epoch 6 saved (104s)
++04:28:18 t_joint_ema0.99_s2 epoch 7 saved (104s)
++04:30:02 t_joint_ema0.99_s2 epoch 8 saved (104s)
++04:31:47 t_joint_ema0.99_s2 epoch 9 saved (104s)
++04:33:31 t_joint_ema0.99_s2 epoch 10 saved (104s)
++04:35:15 t_joint_ema0.99_s2 epoch 11 saved (104s)
++04:37:00 t_joint_ema0.99_s2 epoch 12 saved (104s)
++04:38:44 t_joint_ema0.99_s2 epoch 13 saved (104s)
++04:40:28 t_joint_ema0.99_s2 epoch 14 saved (104s)
++04:42:12 t_joint_ema0.99_s2 epoch 15 saved (104s)
++04:43:57 t_joint_ema0.99_s2 epoch 16 saved (104s)
++04:45:41 t_joint_ema0.99_s2 epoch 17 saved (104s)
++04:47:25 t_joint_ema0.99_s2 epoch 18 saved (104s)
++04:49:10 t_joint_ema0.99_s2 epoch 19 saved (104s)
++04:50:55 t_joint_ema0.99_s2 epoch 20 saved (105s)
++04:51:20 t_joint_ema0.99_s2 layer info {"arm": "kp", "objective": "pred", "regime": "joint", "tau": 0.99, "layer": 1, "steps": 7040, "head_train_acc_last_epoch": 0.6277333333333334, "feedback_head_cosine": 1.0, "filter_cosine_to_init_mean": 0.1858898550271988, "ema_online_filter_cosine_mean": 0.9999997615814209}
++04:51:20 t_joint_ema0.99_s2 layer info {"arm": "kp", "objective": "pred", "regime": "joint", "tau": 0.99, "layer": 2, "steps": 7040, "head_train_acc_last_epoch": 0.6703777777777777, "feedback_head_cosine": 1.0, "filter_cosine_to_init_mean": 0.02864697016775608, "ema_online_filter_cosine_mean": 1.0}
++04:51:20 t_joint_ema0.99_s2 layer info {"arm": "kp", "objective": "pred", "regime": "joint", "tau": 0.99, "layer": 3, "steps": 7040, "head_train_acc_last_epoch": 0.7061111111111111, "feedback_head_cosine": 1.0, "filter_cosine_to_init_mean": 0.09089180827140808, "ema_online_filter_cosine_mean": 1.0}
++04:51:20 t_joint_ema0.99_s2 layer info {"arm": "kp", "objective": "pred", "regime": "joint", "tau": 0.99, "layer": 4, "steps": 7040, "head_train_acc_last_epoch": 0.7270888888888889, "feedback_head_cosine": 1.0, "filter_cosine_to_init_mean": 0.12707440555095673}
++04:52:18 t_joint_ema0.99_s2 {"depth": 1, "shared": {"val": 59.26, "test": 58.5}}
++04:53:54 t_joint_ema0.99_s2 {"depth": 2, "shared": {"val": 62.64, "test": 61.93}, "logreg": {"val": 71.78, "test": 71.92, "train": 87.7, "lam": 0.01}}
++04:54:06 t_joint_ema0.99_s2 {"depth": 3, "shared": {"val": 65.66, "test": 65.45}}
++04:56:19 t_joint_ema0.99_s2 {"depth": 4, "shared": {"val": 67.22, "test": 67.06}, "logreg": {"val": 74.98, "test": 74.43, "train": 96.0911111111111, "lam": 0.01}}
++04:56:19 t_joint_ema0.99_s2 done
++04:56:19 t_joint_ema0.99_s2 wall 2437s
++04:56:20 PART1_DONE
+outputs/step2d/results/s_greedy20_frozenhead_s0.json: D4 logreg val 55.60 -> frozenhead
+outputs/step2d/results/s_greedy20_predsim_s0.json: D4 logreg val 70.82 -> predsim
++04:56:20 descriptive joint objective=predsim
++04:56:21 d_joint_predsim_s0 start {'cmd': 'joint', 'objective': 'predsim', 'tau': 0.0, 'depth': 4, 'seed': 0, 'mode': 'if', 'eta': 0.03, 'epochs': 20, 'test': True, 'shared_depths': '1,2,3,4', 'probe_depths': '2,4', 'batches': 20, 'tag': 'd_joint_predsim_s0'}
++04:57:54 d_joint_predsim_s0 epoch 1 saved (68s)
++04:59:02 d_joint_predsim_s0 epoch 2 saved (68s)
++05:00:11 d_joint_predsim_s0 epoch 3 saved (68s)
++05:01:19 d_joint_predsim_s0 epoch 4 saved (68s)
++05:02:27 d_joint_predsim_s0 epoch 5 saved (68s)
++05:03:36 d_joint_predsim_s0 epoch 6 saved (68s)
++05:04:44 d_joint_predsim_s0 epoch 7 saved (68s)
++05:05:52 d_joint_predsim_s0 epoch 8 saved (68s)
++05:07:00 d_joint_predsim_s0 epoch 9 saved (68s)
++05:08:09 d_joint_predsim_s0 epoch 10 saved (68s)
++05:09:17 d_joint_predsim_s0 epoch 11 saved (68s)
++05:10:25 d_joint_predsim_s0 epoch 12 saved (68s)
++05:11:33 d_joint_predsim_s0 epoch 13 saved (68s)
++05:12:42 d_joint_predsim_s0 epoch 14 saved (68s)
++05:13:50 d_joint_predsim_s0 epoch 15 saved (68s)
++05:14:58 d_joint_predsim_s0 epoch 16 saved (68s)
++05:16:07 d_joint_predsim_s0 epoch 17 saved (68s)
++05:17:15 d_joint_predsim_s0 epoch 18 saved (68s)
++05:18:23 d_joint_predsim_s0 epoch 19 saved (68s)
++05:19:32 d_joint_predsim_s0 epoch 20 saved (69s)
++05:19:57 d_joint_predsim_s0 layer info {"arm": "kp", "objective": "predsim", "regime": "joint", "tau": null, "layer": 1, "steps": 7040, "head_train_acc_last_epoch": 0.6208222222222223, "feedback_head_cosine": 1.0000001192092896, "filter_cosine_to_init_mean": 0.32739412784576416}
++05:19:57 d_joint_predsim_s0 layer info {"arm": "kp", "objective": "predsim", "regime": "joint", "tau": null, "layer": 2, "steps": 7040, "head_train_acc_last_epoch": 0.6322666666666666, "feedback_head_cosine": 1.0, "filter_cosine_to_init_mean": 0.21341019868850708}
++05:19:57 d_joint_predsim_s0 layer info {"arm": "kp", "objective": "predsim", "regime": "joint", "tau": null, "layer": 3, "steps": 7040, "head_train_acc_last_epoch": 0.6553777777777777, "feedback_head_cosine": 0.9999998807907104, "filter_cosine_to_init_mean": 0.17351503670215607}
++05:19:57 d_joint_predsim_s0 layer info {"arm": "kp", "objective": "predsim", "regime": "joint", "tau": null, "layer": 4, "steps": 7040, "head_train_acc_last_epoch": 0.6266888888888889, "feedback_head_cosine": 1.0, "filter_cosine_to_init_mean": 0.501954972743988}
++05:20:55 d_joint_predsim_s0 {"depth": 1, "shared": {"val": 58.44, "test": 58.43}}
++05:22:07 d_joint_predsim_s0 {"depth": 2, "shared": {"val": 60.62, "test": 59.73}, "logreg": {"val": 67.34, "test": 67.45, "train": 80.92888888888889, "lam": 0.03}}
++05:22:20 d_joint_predsim_s0 {"depth": 3, "shared": {"val": 61.88, "test": 61.07}}
++05:24:03 d_joint_predsim_s0 {"depth": 4, "shared": {"val": 62.18, "test": 61.91}, "logreg": {"val": 69.32, "test": 69.01, "train": 80.52666666666667, "lam": 0.1}}
++05:24:03 d_joint_predsim_s0 done
++05:24:03 d_joint_predsim_s0 wall 1663s
++05:24:04 ALL_DONE

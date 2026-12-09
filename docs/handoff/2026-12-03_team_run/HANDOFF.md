@@ -338,3 +338,15 @@ Each team was a scripted multi-agent workflow. Every experimenter worked in its 
   - a joint control matched in data passes (80 epochs), to separate jointness from data seen;
   - a different local objective at fixed head capacity (fixed random-projection head, or a similarity/predictive loss);
   - add R2-long probe seeds 1-2.
+
+## Update: step 2d completed
+
+- **Step 2d**: `docs/experiments/team_cifar_step2d.md`, with the protocol in `team_cifar_step2d_protocol.md`.
+- **Moving input.** Feeding each upper layer from an EMA copy (tau 0.99) of the lower layers lifts joint local training to 74.72 ± 0.28 at D4.
+  - That is +0.9 pt over plain joint on every seed, but still ~0.9 pt below greedy-20 (75.65).
+  - The gap to R2-long is 8.0 at D4 against 6.1 at D2, so it still grows with depth.
+- **Local objectives.** Both alternatives lost to the plain prediction objective:
+  - a fixed random head falls below the no-learning floor;
+  - a predsim-style similarity loss reaches 70.8 against 76.2 on validation. It is untuned (single beta), and no implementation error was found.
+- **Gates.** All four fail. Reviewer: ACCEPT with corrections (applied).
+- **Recommended next.** Close out the supervised-local track with a data-pass-matched joint control (80 epochs, with and without EMA). Optionally run a predsim beta check. Then move to the self-supervised local track, using greedy-20 and EMA-joint as references.
