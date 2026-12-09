@@ -41,12 +41,12 @@ from snn.local_joint import (
 )
 from snn.local_ladder import grid_unpool
 from snn.local_std import (
+    LayerInputCache,
     StdConfig,
     StdLayer,
     block_forward,
     calibrate,
     code_input,
-    layer_input,
     local_weight_grad,
     sampled_dictionary,
 )
@@ -177,12 +177,13 @@ def train_greedy_obj(images, labels, cfg: StdConfig, *, objective: str, depth: i
             st, start = init_state_obj(w0, images.shape[-1] // 2 ** (layer + 1), cfg,
                                        seed * 10 + layer, objective), 0
         cur = None
+        inputs = LayerInputCache(images, lower, cfg)
         te = time.time()
         for epoch in range(start, cfg.epochs):
             last = epoch == cfg.epochs - 1
             te = time.time()
             for ids in epoch_batches(len(images), cfg.batch, seed * 10 + layer, epoch):
-                x = layer_input(images[ids], lower, cfg)
+                x = inputs(ids)
                 layer_step_obj(st, x, labels[ids].to(dev), cfg, objective=objective,
                                eta_t=cosine_eta(cfg.eta, st.step, n_steps), track=last)
             if on_epoch is not None and epoch + 1 < cfg.epochs:

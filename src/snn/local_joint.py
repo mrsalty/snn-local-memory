@@ -28,12 +28,12 @@ from snn.cifar import onoff
 from snn.cifar_ladder import grid_of, readout_pool
 from snn.local_ladder import RunningStats, grid_unpool
 from snn.local_std import (
+    LayerInputCache,
     StdConfig,
     StdLayer,
     block_forward,
     calibrate,
     code_input,
-    layer_input,
     local_weight_grad,
     sampled_dictionary,
 )
@@ -238,11 +238,12 @@ def train_greedy_cosine(images, labels, cfg: StdConfig, *, arm: str, depth: int,
             st, start = init_state(w0, images.shape[-1] // 2 ** (layer + 1), cfg,
                                    seed * 10 + layer), 0
         cur = None
+        inputs = LayerInputCache(images, lower, cfg)
         for epoch in range(start, cfg.epochs):
             last = epoch == cfg.epochs - 1
             te = time.time()
             for ids in epoch_batches(len(images), cfg.batch, seed * 10 + layer, epoch):
-                x = layer_input(images[ids], lower, cfg)
+                x = inputs(ids)
                 layer_step(st, x, labels[ids].to(dev), cfg, arm=arm,
                            eta_t=cosine_eta(cfg.eta, st.step, n_steps), track=last)
             if on_epoch is not None and epoch + 1 < cfg.epochs:

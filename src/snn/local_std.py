@@ -133,6 +133,51 @@ def layer_input(images: Tensor, lower: list[StdLayer], cfg: StdConfig) -> Tensor
     return std_forward(p, lower, cfg)[-1]
 
 
+class LayerInputCache:
+    """Frozen lower-layer output for every training image, computed once.
+
+    Greedy training recomputes the frozen layers below the one being trained on every
+    minibatch; this computes them once and serves ``layer_input(images[ids], lower, cfg)``
+    from memory. In IF mode the layer output is ``count / steps`` with an integer count,
+    so it is stored losslessly as uint8 counts. Analog outputs are cached as float32 only
+    when they fit in ``max_bytes``; otherwise (and for layer 1, whose input is cheap) the
+    cache falls back to computing ``layer_input`` directly.
+    """
+
+    def __init__(self, images: Tensor, lower: list[StdLayer], cfg: StdConfig, *,
+                 chunk: int = 500, max_bytes: float = 6e9):
+        self.images, self.lower, self.cfg = images, lower, cfg
+        self.data: Tensor | None = None
+        if not lower:
+            return
+        probe = layer_input(images[:1], lower, cfg)
+        per_image = probe[0].numel()
+        lossless = cfg.mode == "if"
+        nbytes = per_image * len(images) * (1 if lossless else 4)
+        if nbytes > max_bytes:
+            return
+        data = torch.empty((len(images), *probe.shape[1:]),
+                           dtype=torch.uint8 if lossless else torch.float32)
+        for start in range(0, len(images), chunk):
+            x = layer_input(images[start:start + chunk], lower, cfg)
+            if lossless:
+                counts = (x * cfg.steps).round()
+                if not torch.equal(counts / cfg.steps, x):
+                    raise ValueError("IF layer output is not count / steps")
+                data[start:start + chunk] = counts.to(torch.uint8).cpu()
+            else:
+                data[start:start + chunk] = x.cpu()
+        self.data = data
+
+    def __call__(self, ids: Tensor) -> Tensor:
+        if self.data is None:
+            return layer_input(self.images[ids], self.lower, self.cfg)
+        x = self.data[ids].to(self.cfg.device)
+        if self.data.dtype == torch.uint8:
+            return x.float() / self.cfg.steps
+        return x
+
+
 def local_weight_grad(x: Tensor, w: Tensor, z: Tensor, idx: Tensor, d_y: Tensor, var: Tensor,
                       mode: str, theta: float) -> Tensor:
     """Local backward of one block: max-pool switches, activation derivative, 1/sd."""
@@ -204,8 +249,9 @@ def train_layer_std(images, labels, lower, w0, cfg: StdConfig, *, arm: str, seed
     per_epoch = math.ceil(len(images) / cfg.batch)
     n_steps = cfg.epochs * per_epoch
     step, correct, seen, t0 = 0, 0.0, 0, time.time()
+    inputs = LayerInputCache(images, lower, cfg)
     for ids in _batches(len(images), cfg.batch, cfg.epochs, gen):
-        x = layer_input(images[ids], lower, cfg)
+        x = inputs(ids)
         c = conv2d(x, w, padding=w.shape[-1] // 2)
         bm, bv = c.mean((0, 2, 3)), c.var((0, 2, 3), unbiased=False)
         if step == 0:
